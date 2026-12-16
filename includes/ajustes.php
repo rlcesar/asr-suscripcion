@@ -5,6 +5,7 @@
  * Opciones: asr_sus_responsable, asr_sus_responsable_nif, asr_sus_responsable_direccion,
  * asr_sus_remitente_nombre, asr_sus_remitente_email, asr_sus_version_texto,
  * asr_sus_lote_tamano, asr_sus_lote_pausa (envío por lotes, S3),
+ * asr_sus_baja_dias, asr_sus_retencion_envios (retención, S4),
  * asr_sus_borrar_al_desinstalar. El SMTP lo pondrá asr-nucleo (N4): aquí solo wp_mail().
  *
  * @package Asr_Suscripcion
@@ -32,6 +33,8 @@ function asr_sus_ajuste( string $clave ): string {
 		'tope_global'           => '60',
 		'lote_tamano'           => '20',
 		'lote_pausa'            => '5',
+		'baja_dias'             => '0',
+		'retencion_envios'      => '12',
 	);
 	$valor    = get_option( 'asr_sus_' . $clave, $defectos[ $clave ] ?? '' );
 	return is_string( $valor ) ? $valor : '';
@@ -94,6 +97,16 @@ function asr_sus_campos_ajustes(): array {
 			'tipo'     => 'number',
 			'ayuda'    => __( 'Espera entre un lote y el siguiente (1–120). Valor provisional, igual que el tamaño del lote.', 'asr-suscripcion' ),
 		),
+		'baja_dias'             => array(
+			'etiqueta' => __( 'Días hasta borrar a quien se da de baja', 'asr-suscripcion' ),
+			'tipo'     => 'number',
+			'ayuda'    => __( '0 = al instante. Al borrar solo se conserva el hash del correo (con sal propia) y la fecha de baja, para no volver a escribirle.', 'asr-suscripcion' ),
+		),
+		'retencion_envios'      => array(
+			'etiqueta' => __( 'Meses que se guardan los registros de envío', 'asr-suscripcion' ),
+			'tipo'     => 'number',
+			'ayuda'    => __( 'Pasado ese plazo se borran las filas de envío ya terminadas (enviado, error u omitido). Por defecto, 12.', 'asr-suscripcion' ),
+		),
 	);
 }
 
@@ -106,7 +119,7 @@ add_action(
 				'asr_sus_' . $clave,
 				array(
 					'type'              => 'string',
-					'sanitize_callback' => 'remitente_email' === $clave ? 'sanitize_email' : ( in_array( $clave, array( 'tope_global', 'lote_tamano', 'lote_pausa' ), true ) ? 'absint' : ( 'proxies_confianza' === $clave ? 'asr_sus_sanear_proxies' : 'sanitize_text_field' ) ),
+					'sanitize_callback' => 'remitente_email' === $clave ? 'sanitize_email' : ( in_array( $clave, array( 'tope_global', 'lote_tamano', 'lote_pausa', 'baja_dias', 'retencion_envios' ), true ) ? 'absint' : ( 'proxies_confianza' === $clave ? 'asr_sus_sanear_proxies' : 'sanitize_text_field' ) ),
 					'default'           => '',
 				)
 			);

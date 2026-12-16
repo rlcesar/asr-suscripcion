@@ -208,9 +208,10 @@ function asr_sus_iniciar_envio( int $post_id ): void {
 	// La clave única (comunicado, suscriptor) impide duplicados.
 	$wpdb->query(
 		$wpdb->prepare(
-			'INSERT IGNORE INTO ' . asr_sus_tabla_envios() . ' (comunicado_id, suscriptor_id, estado) SELECT %d, id, %s FROM ' . asr_sus_tabla() . " WHERE estado = 'activo' AND idioma = %s",
+			'INSERT IGNORE INTO ' . asr_sus_tabla_envios() . ' (comunicado_id, suscriptor_id, estado, fecha_creacion) SELECT %d, id, %s, %s FROM ' . asr_sus_tabla() . " WHERE estado = 'activo' AND idioma = %s",
 			$post_id,
 			'pendiente',
+			current_time( 'mysql', true ),
 			asr_sus_idioma_de_entrada( $post_id )
 		)
 	);

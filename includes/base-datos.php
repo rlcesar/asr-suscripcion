@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-const ASR_SUS_ESQUEMA = 2;
+const ASR_SUS_ESQUEMA = 3;
 
 /**
  * Nombre de la tabla de suscriptores.
@@ -38,6 +38,16 @@ function asr_sus_tabla_envios(): string {
 }
 
 /**
+ * Nombre de la tabla de supresión (hash del email de quien se dio de baja).
+ *
+ * @return string
+ */
+function asr_sus_tabla_supresion(): string {
+	global $wpdb;
+	return $wpdb->prefix . 'asr_sus_supresion';
+}
+
+/**
  * Crea o actualiza las tablas si la versión del esquema ha cambiado.
  */
 function asr_sus_instalar_esquema(): void {
@@ -46,6 +56,7 @@ function asr_sus_instalar_esquema(): void {
 	$cotejamiento = $wpdb->get_charset_collate();
 	$sus          = asr_sus_tabla();
 	$env          = asr_sus_tabla_envios();
+	$sup          = asr_sus_tabla_supresion();
 
 	dbDelta(
 		"CREATE TABLE {$sus} (
@@ -62,6 +73,7 @@ function asr_sus_instalar_esquema(): void {
 			texto_version varchar(20) NOT NULL DEFAULT '',
 			origen varchar(40) NOT NULL DEFAULT 'web',
 			ultimo_correo datetime DEFAULT NULL,
+			consentimiento_ref varchar(190) NOT NULL DEFAULT '',
 			PRIMARY KEY  (id),
 			UNIQUE KEY email (email),
 			KEY token_hash (token_hash),
@@ -79,11 +91,23 @@ function asr_sus_instalar_esquema(): void {
 			fecha_envio datetime DEFAULT NULL,
 			proximo_intento datetime DEFAULT NULL,
 			ultimo_error varchar(80) NOT NULL DEFAULT '',
+			fecha_creacion datetime DEFAULT NULL,
 			PRIMARY KEY  (id),
 			UNIQUE KEY comunicado_suscriptor (comunicado_id,suscriptor_id),
 			KEY estado_intento (estado,proximo_intento)
 		) {$cotejamiento};"
 	);
+
+	dbDelta(
+		"CREATE TABLE {$sup} (
+			email_hash char(64) NOT NULL,
+			fecha_baja datetime NOT NULL,
+			PRIMARY KEY  (email_hash)
+		) {$cotejamiento};"
+	);
+
+	// Esquema 3: las filas de envío anteriores toman la fecha de envío (o la de hoy) para la purga.
+	$wpdb->query( "UPDATE {$env} SET fecha_creacion = COALESCE( fecha_envio, UTC_TIMESTAMP() ) WHERE fecha_creacion IS NULL" );
 
 	update_option( 'asr_sus_esquema', ASR_SUS_ESQUEMA, false );
 }
