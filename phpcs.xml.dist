@@ -1,0 +1,45 @@
+<?xml version="1.0"?>
+<!--
+	Reglas de lint (WPCS) de asr-suscripcion: text domain asr-suscripcion, prefijo asr_sus. Solo de desarrollo.
+-->
+<ruleset name="Proyecto WordPress">
+	<description>WordPress Coding Standards</description>
+
+	<file>.</file>
+	<exclude-pattern>/vendor/*</exclude-pattern>
+	<exclude-pattern>/node_modules/*</exclude-pattern>
+	<exclude-pattern>/build/*</exclude-pattern>
+	<exclude-pattern>/\.git/*</exclude-pattern>
+	<exclude-pattern>*.min.js</exclude-pattern>
+	<exclude-pattern>/languages/*</exclude-pattern>
+	<exclude-pattern>*.asset.php</exclude-pattern>
+
+	<arg name="extensions" value="php"/>
+	<arg name="colors"/>
+	<arg value="sp"/>
+
+	<config name="minimum_wp_version" value="6.5"/>
+
+	<rule ref="WordPress"/>
+
+	<!-- Text domain del proyecto -->
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="asr-suscripcion"/>
+			</property>
+		</properties>
+	</rule>
+
+	<!-- Prefijo obligatorio para funciones, hooks y globales -->
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties>
+			<property name="prefixes" type="array">
+				<element value="asr_sus"/>
+				<element value="ASR_SUS"/>
+			</property>
+		</properties>
+		<!-- Se excluye ShortPrefixPassed por si el sniff mide el prefijo corto; es convención fija del proyecto. -->
+		<exclude name="WordPress.NamingConventions.PrefixAllGlobals.ShortPrefixPassed"/>
+	</rule>
+</ruleset>

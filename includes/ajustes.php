@@ -1,0 +1,152 @@
+<?php
+/**
+ * Ajustes del plugin (Ajustes > Suscripción) y valores por defecto.
+ *
+ * Opciones: asr_sus_responsable, asr_sus_responsable_nif, asr_sus_responsable_direccion,
+ * asr_sus_remitente_nombre, asr_sus_remitente_email, asr_sus_version_texto,
+ * asr_sus_borrar_al_desinstalar. El SMTP lo pondrá asr-nucleo (N4): aquí solo wp_mail().
+ *
+ * @package Asr_Suscripcion
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/**
+ * Valor de un ajuste de texto, con su valor por defecto.
+ *
+ * @param string $clave Clave sin prefijo.
+ * @return string
+ */
+function asr_sus_ajuste( string $clave ): string {
+	$defectos = array(
+		'responsable'           => 'ASR Tyres', // Pendiente de confirmar la razón social.
+		'responsable_nif'       => '',
+		'responsable_direccion' => '',
+		'remitente_nombre'      => 'Kumho Motorsport Europe',
+		'remitente_email'       => '',
+		'version_texto'         => '1',
+	);
+	$valor    = get_option( 'asr_sus_' . $clave, $defectos[ $clave ] ?? '' );
+	return is_string( $valor ) ? $valor : '';
+}
+
+/**
+ * Definición de los campos de ajustes.
+ *
+ * @return array<string, array{etiqueta:string, tipo:string, ayuda:string}>
+ */
+function asr_sus_campos_ajustes(): array {
+	return array(
+		'responsable'           => array(
+			'etiqueta' => __( 'Responsable del tratamiento', 'asr-suscripcion' ),
+			'tipo'     => 'text',
+			'ayuda'    => __( 'Razón social que aparece en el pie legal del formulario.', 'asr-suscripcion' ),
+		),
+		'responsable_nif'       => array(
+			'etiqueta' => __( 'NIF del responsable', 'asr-suscripcion' ),
+			'tipo'     => 'text',
+			'ayuda'    => '',
+		),
+		'responsable_direccion' => array(
+			'etiqueta' => __( 'Dirección del responsable', 'asr-suscripcion' ),
+			'tipo'     => 'text',
+			'ayuda'    => '',
+		),
+		'remitente_nombre'      => array(
+			'etiqueta' => __( 'Nombre del remitente', 'asr-suscripcion' ),
+			'tipo'     => 'text',
+			'ayuda'    => '',
+		),
+		'remitente_email'       => array(
+			'etiqueta' => __( 'Correo del remitente', 'asr-suscripcion' ),
+			'tipo'     => 'email',
+			'ayuda'    => __( 'Vacío: se usa el remitente por defecto de WordPress.', 'asr-suscripcion' ),
+		),
+		'version_texto'         => array(
+			'etiqueta' => __( 'Versión del texto legal', 'asr-suscripcion' ),
+			'tipo'     => 'text',
+			'ayuda'    => __( 'Súbela al cambiar el texto legal: se guarda con cada consentimiento.', 'asr-suscripcion' ),
+		),
+	);
+}
+
+add_action(
+	'admin_init',
+	static function (): void {
+		foreach ( array_keys( asr_sus_campos_ajustes() ) as $clave ) {
+			register_setting(
+				'asr_sus',
+				'asr_sus_' . $clave,
+				array(
+					'type'              => 'string',
+					'sanitize_callback' => 'remitente_email' === $clave ? 'sanitize_email' : 'sanitize_text_field',
+					'default'           => '',
+				)
+			);
+		}
+		register_setting(
+			'asr_sus',
+			'asr_sus_borrar_al_desinstalar',
+			array(
+				'type'              => 'boolean',
+				'sanitize_callback' => static fn( $v ): int => empty( $v ) ? 0 : 1,
+				'default'           => 0,
+			)
+		);
+	}
+);
+
+add_action(
+	'admin_menu',
+	static function (): void {
+		add_options_page(
+			__( 'Suscripción a comunicados', 'asr-suscripcion' ),
+			__( 'Suscripción', 'asr-suscripcion' ),
+			'manage_options',
+			'asr-suscripcion',
+			'asr_sus_pagina_ajustes'
+		);
+	}
+);
+
+/**
+ * Pinta la página de ajustes.
+ */
+function asr_sus_pagina_ajustes(): void {
+	if ( ! current_user_can( 'manage_options' ) ) {
+		return;
+	}
+	?>
+	<div class="wrap">
+		<h1><?php echo esc_html( get_admin_page_title() ); ?></h1>
+		<form method="post" action="options.php">
+			<?php settings_fields( 'asr_sus' ); ?>
+			<table class="form-table" role="presentation">
+				<?php foreach ( asr_sus_campos_ajustes() as $clave => $campo ) : ?>
+					<tr>
+						<th scope="row"><label for="asr_sus_<?php echo esc_attr( $clave ); ?>"><?php echo esc_html( $campo['etiqueta'] ); ?></label></th>
+						<td>
+							<input class="regular-text" type="<?php echo esc_attr( $campo['tipo'] ); ?>" id="asr_sus_<?php echo esc_attr( $clave ); ?>" name="asr_sus_<?php echo esc_attr( $clave ); ?>" value="<?php echo esc_attr( asr_sus_ajuste( $clave ) ); ?>">
+							<?php if ( '' !== $campo['ayuda'] ) : ?>
+								<p class="description"><?php echo esc_html( $campo['ayuda'] ); ?></p>
+							<?php endif; ?>
+						</td>
+					</tr>
+				<?php endforeach; ?>
+				<tr>
+					<th scope="row"><?php esc_html_e( 'Al desinstalar', 'asr-suscripcion' ); ?></th>
+					<td>
+						<label>
+							<input type="checkbox" name="asr_sus_borrar_al_desinstalar" value="1" <?php checked( (bool) get_option( 'asr_sus_borrar_al_desinstalar', 0 ) ); ?>>
+							<?php esc_html_e( 'Borrar también las tablas de suscriptores y envíos', 'asr-suscripcion' ); ?>
+						</label>
+					</td>
+				</tr>
+			</table>
+			<?php submit_button(); ?>
+		</form>
+	</div>
+	<?php
+}
