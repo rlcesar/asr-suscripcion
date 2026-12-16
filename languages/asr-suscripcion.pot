@@ -2,14 +2,14 @@
 # This file is distributed under the same license as the ASR Racing — Suscripción a comunicados plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: ASR Racing — Suscripción a comunicados 0.1.0\n"
+"Project-Id-Version: ASR Racing — Suscripción a comunicados 0.2.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/asr-suscripcion\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-16T09:10:18+00:00\n"
+"POT-Creation-Date: 2026-12-16T09:46:28+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: asr-suscripcion\n"
@@ -29,87 +29,109 @@ msgstr ""
 msgid "César Rodríguez López"
 msgstr ""
 
-#: includes/ajustes.php:45
+#: includes/ajustes.php:48
 msgid "Responsable del tratamiento"
 msgstr ""
 
-#: includes/ajustes.php:47
+#: includes/ajustes.php:50
 msgid "Razón social que aparece en el pie legal del formulario."
 msgstr ""
 
-#: includes/ajustes.php:50
+#: includes/ajustes.php:53
 msgid "NIF del responsable"
 msgstr ""
 
-#: includes/ajustes.php:55
+#: includes/ajustes.php:58
 msgid "Dirección del responsable"
 msgstr ""
 
-#: includes/ajustes.php:60
+#: includes/ajustes.php:63
 msgid "Nombre del remitente"
 msgstr ""
 
-#: includes/ajustes.php:65
+#: includes/ajustes.php:68
 msgid "Correo del remitente"
 msgstr ""
 
-#: includes/ajustes.php:67
+#: includes/ajustes.php:70
 msgid "Vacío: se usa el remitente por defecto de WordPress."
 msgstr ""
 
-#: includes/ajustes.php:70
+#: includes/ajustes.php:73
 msgid "Versión del texto legal"
 msgstr ""
 
-#: includes/ajustes.php:72
+#: includes/ajustes.php:75
 msgid "Súbela al cambiar el texto legal: se guarda con cada consentimiento."
 msgstr ""
 
-#: includes/ajustes.php:75
+#: includes/ajustes.php:78
 msgid "Proxies de confianza"
 msgstr ""
 
-#: includes/ajustes.php:77
+#: includes/ajustes.php:80
 msgid "IPs o rangos CIDR separados por comas. Solo si la conexión llega desde uno de ellos se usa X-Forwarded-For para el límite por IP. Vacío por defecto."
 msgstr ""
 
-#: includes/ajustes.php:80
+#: includes/ajustes.php:83
 msgid "Tope global de altas por hora"
 msgstr ""
 
-#: includes/ajustes.php:82
+#: includes/ajustes.php:85
 msgid "Límite total de altas por hora, para frenar el envío masivo de correos de confirmación."
 msgstr ""
 
-#: includes/ajustes.php:117
+#: includes/ajustes.php:88
+msgid "Correos por lote"
+msgstr ""
+
+#: includes/ajustes.php:90
+msgid "Cuántos comunicados se envían de una vez (1–500). Valor provisional: se recalculará con los límites de correo del hosting, hoy sin confirmar."
+msgstr ""
+
+#: includes/ajustes.php:93
+msgid "Pausa entre lotes (minutos)"
+msgstr ""
+
+#: includes/ajustes.php:95
+msgid "Espera entre un lote y el siguiente (1–120). Valor provisional, igual que el tamaño del lote."
+msgstr ""
+
+#. translators: %s: entradas descartadas.
+#: includes/ajustes.php:149
+#, php-format
+msgid "Proxies descartados por no ser válidos: %s"
+msgstr ""
+
+#: includes/ajustes.php:161
 msgid "Suscripción a comunicados"
 msgstr ""
 
-#: includes/ajustes.php:118
+#: includes/ajustes.php:162
 msgid "Suscripción"
 msgstr ""
 
-#: includes/ajustes.php:151
+#: includes/ajustes.php:195
 msgid "Al desinstalar"
 msgstr ""
 
-#: includes/ajustes.php:155
+#: includes/ajustes.php:199
 msgid "Borrar también las tablas de suscriptores y envíos"
 msgstr ""
 
-#: includes/alta.php:173
+#: includes/alta.php:204
 msgid "Te hemos enviado un correo para confirmar la suscripción. Hasta que lo confirmes no recibirás nada."
 msgstr ""
 
-#: includes/alta.php:177
+#: includes/alta.php:208
 msgid "Escribe un correo electrónico válido."
 msgstr ""
 
-#: includes/alta.php:180
+#: includes/alta.php:211
 msgid "Marca la casilla para poder suscribirte."
 msgstr ""
 
-#: includes/alta.php:184
+#: includes/alta.php:215
 msgid "Demasiados intentos. Prueba de nuevo más tarde."
 msgstr ""
 
@@ -143,6 +165,53 @@ msgstr ""
 
 #: includes/confirmacion.php:125
 msgid "Ir a la web"
+msgstr ""
+
+#: includes/correo-comunicado.php:108
+msgid "Kumho Motorsport Europe"
+msgstr ""
+
+#: includes/correo-comunicado.php:188
+msgid "ASR Tyres & Motorsport"
+msgstr ""
+
+#: includes/correo-comunicado.php:193
+#: includes/correo-comunicado.php:247
+msgid "Ver la galería"
+msgstr ""
+
+#: includes/correo-comunicado.php:195
+#: includes/correo-comunicado.php:249
+msgid "Leer el comunicado en la web"
+msgstr ""
+
+#: includes/correo-comunicado.php:202
+#: includes/correo-comunicado.php:203
+#: includes/correo-comunicado.php:259
+msgid "Política de privacidad"
+msgstr ""
+
+#: includes/correo-comunicado.php:205
+#: includes/correo-comunicado.php:252
+msgid "Recibes este correo porque te suscribiste a los comunicados de Kumho Motorsport Europe."
+msgstr ""
+
+#. translators: %s: responsable del tratamiento.
+#: includes/correo-comunicado.php:206
+#: includes/correo-comunicado.php:255
+#, php-format
+msgid "Responsable del tratamiento: %s."
+msgstr ""
+
+#. translators: %s: responsable del tratamiento.
+#: includes/correo-comunicado.php:207
+#: includes/correo-comunicado.php:257
+msgid "Darme de baja"
+msgstr ""
+
+#: includes/correo-comunicado.php:208
+#: includes/correo-comunicado.php:261
+msgid "¿Prefieres recibirlos en otro idioma? Responde a este correo."
 msgstr ""
 
 #: includes/correos.php:57
@@ -207,6 +276,54 @@ msgstr ""
 
 #: includes/formulario.php:70
 msgid "Para suscribirte necesitas activar JavaScript."
+msgstr ""
+
+#: includes/metabox-envio.php:17
+msgid "Sala de prensa: envío por correo"
+msgstr ""
+
+#. translators: %s: fecha y hora.
+#: includes/metabox-envio.php:37
+#, php-format
+msgid "Programado para el %s."
+msgstr ""
+
+#: includes/metabox-envio.php:40
+msgid "Para cancelarlo, elige «No enviar» y pulsa Actualizar."
+msgstr ""
+
+#: includes/metabox-envio.php:42
+msgid "No se enviará."
+msgstr ""
+
+#: includes/metabox-envio.php:46
+msgid "Enviado."
+msgstr ""
+
+#: includes/metabox-envio.php:46
+msgid "Enviando…"
+msgstr ""
+
+#. translators: 1: enviados, 2: pendientes, 3: con error.
+#: includes/metabox-envio.php:50
+#, php-format
+msgid "Enviados: %1$d · pendientes: %2$d · con error: %3$d."
+msgstr ""
+
+#: includes/metabox-envio.php:57
+msgid "Al publicar por primera vez se enviará a los suscriptores de este idioma. Actualizar después nunca reenvía."
+msgstr ""
+
+#: includes/metabox-envio.php:63
+msgid "A los 30 minutos de publicar"
+msgstr ""
+
+#: includes/metabox-envio.php:65
+msgid "A las"
+msgstr ""
+
+#: includes/metabox-envio.php:68
+msgid "No enviar"
 msgstr ""
 
 #: includes/textos.php:18

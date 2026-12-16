@@ -2,6 +2,12 @@
 
 ## [Sin publicar]
 
+## [0.3.0] - 2026-12-16
+- S3: envío programado de comunicados. Programación al publicar por primera vez (30 min u hora elegida, o no enviar) con panel «Sala de prensa», cancelable hasta que empieza; actualizar no reenvía.
+- Cola por idioma en `asr_sus_envios` (esquema 2: `proximo_intento`, `ultimo_error`), lotes con WP-Cron (tamaño y pausa como ajustes, provisionales), 3 reintentos con espera y registro sin emails.
+- Correo HTML multipart del comunicado (cabecera con logos y franja, texto completo, foto en JPG, botones, pie con baja), `List-Unsubscribe` y `List-Unsubscribe-Post`; enlace de baja con HMAC sin estado.
+- WP-CLI `wp asr suscripcion enviar-prueba` y `cola [--simular]`; `wpml-config.xml`; textos EN.
+
 ## [0.2.1] - 2026-12-16
 - Validación de proxies de confianza (IP válida, prefijo numérico 1–32/128, sin /0), también al guardar el ajuste.
 - Anotado como riesgo conocido: ~30 ms de diferencia de tiempos entre pendiente reciente y nuevo/activo (mitigación futura: cola con `wp_schedule_single_event`, S3) y la nota de despliegue con proxies.

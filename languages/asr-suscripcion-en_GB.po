@@ -4,16 +4,107 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ASR Racing — Suscripción a comunicados 0.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/asr-suscripcion\n"
+"POT-Creation-Date: 2026-12-16T09:46:28+00:00\n"
+"PO-Revision-Date: 2026-12-16T09:30:00+00:00\n"
 "Last-Translator: ASR Racing\n"
 "Language-Team: English (UK)\n"
 "Language: en_GB\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-16T09:10:18+00:00\n"
-"PO-Revision-Date: 2026-12-16T09:30:00+00:00\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: asr-suscripcion\n"
+
+msgid "Correos por lote"
+msgstr "Emails per batch"
+
+msgid ""
+"Cuántos comunicados se envían de una vez (1–500). Valor provisional: se "
+"recalculará con los límites de correo del hosting, hoy sin confirmar."
+msgstr ""
+"How many press releases are sent at once (1–500). Provisional value: it will "
+"be recalculated with the hosting email limits, not yet confirmed."
+
+msgid "Pausa entre lotes (minutos)"
+msgstr "Pause between batches (minutes)"
+
+msgid ""
+"Espera entre un lote y el siguiente (1–120). Valor provisional, igual que el "
+"tamaño del lote."
+msgstr ""
+"Wait between one batch and the next (1–120). Provisional value, like the "
+"batch size."
+
+msgid "Proxies descartados por no ser válidos: %s"
+msgstr "Proxies discarded as invalid: %s"
+
+msgid "Kumho Motorsport Europe"
+msgstr "Kumho Motorsport Europe"
+
+msgid "ASR Tyres & Motorsport"
+msgstr "ASR Tyres & Motorsport"
+
+msgid "Ver la galería"
+msgstr "View the gallery"
+
+msgid "Leer el comunicado en la web"
+msgstr "Read the press release on the website"
+
+msgid "Política de privacidad"
+msgstr "Privacy policy"
+
+msgid ""
+"Recibes este correo porque te suscribiste a los comunicados de Kumho "
+"Motorsport Europe."
+msgstr ""
+"You are receiving this email because you subscribed to Kumho Motorsport "
+"Europe press releases."
+
+msgid "Responsable del tratamiento: %s."
+msgstr "Data controller: %s."
+
+msgid "Darme de baja"
+msgstr "Unsubscribe"
+
+msgid "¿Prefieres recibirlos en otro idioma? Responde a este correo."
+msgstr "Prefer to receive them in another language? Reply to this email."
+
+msgid "Sala de prensa: envío por correo"
+msgstr "Press room: email delivery"
+
+msgid "Programado para el %s."
+msgstr "Scheduled for %s."
+
+msgid "Para cancelarlo, elige «No enviar» y pulsa Actualizar."
+msgstr "To cancel it, choose “Do not send” and click Update."
+
+msgid "No se enviará."
+msgstr "It will not be sent."
+
+msgid "Enviado."
+msgstr "Sent."
+
+msgid "Enviando…"
+msgstr "Sending…"
+
+msgid "Enviados: %1$d · pendientes: %2$d · con error: %3$d."
+msgstr "Sent: %1$d · pending: %2$d · failed: %3$d."
+
+msgid ""
+"Al publicar por primera vez se enviará a los suscriptores de este idioma. "
+"Actualizar después nunca reenvía."
+msgstr ""
+"When first published it will be sent to the subscribers of this language. "
+"Updating afterwards never resends it."
+
+msgid "A los 30 minutos de publicar"
+msgstr "30 minutes after publishing"
+
+msgid "A las"
+msgstr "At"
+
+msgid "No enviar"
+msgstr "Do not send"
 
 #. Plugin Name of the plugin
 #: asr-suscripcion.php
@@ -22,95 +113,111 @@ msgstr "ASR Racing — Subscription to press releases"
 
 #. Description of the plugin
 #: asr-suscripcion.php
-msgid "Suscripción por correo a los comunicados de prensa de Kumho Motorsport Europe con doble confirmación (RGPD), por idioma."
-msgstr "Email subscription to the Kumho Motorsport Europe press releases with double opt-in (GDPR), by language."
+msgid ""
+"Suscripción por correo a los comunicados de prensa de Kumho Motorsport "
+"Europe con doble confirmación (RGPD), por idioma."
+msgstr ""
+"Email subscription to the Kumho Motorsport Europe press releases with double "
+"opt-in (GDPR), by language."
 
 #. Author of the plugin
 #: asr-suscripcion.php
 msgid "César Rodríguez López"
 msgstr "César Rodríguez López"
 
-#: includes/ajustes.php:45
+#: includes/ajustes.php:48
 msgid "Responsable del tratamiento"
 msgstr "Data controller"
 
-#: includes/ajustes.php:47
+#: includes/ajustes.php:50
 msgid "Razón social que aparece en el pie legal del formulario."
 msgstr "Company name shown in the legal footer of the form."
 
-#: includes/ajustes.php:50
+#: includes/ajustes.php:53
 msgid "NIF del responsable"
 msgstr "Controller's tax ID"
 
-#: includes/ajustes.php:55
+#: includes/ajustes.php:58
 msgid "Dirección del responsable"
 msgstr "Controller's address"
 
-#: includes/ajustes.php:60
+#: includes/ajustes.php:63
 msgid "Nombre del remitente"
 msgstr "Sender name"
 
-#: includes/ajustes.php:65
+#: includes/ajustes.php:68
 msgid "Correo del remitente"
 msgstr "Sender email"
 
-#: includes/ajustes.php:67
+#: includes/ajustes.php:70
 msgid "Vacío: se usa el remitente por defecto de WordPress."
 msgstr "Empty: the WordPress default sender is used."
 
-#: includes/ajustes.php:70
+#: includes/ajustes.php:73
 msgid "Versión del texto legal"
 msgstr "Legal text version"
 
-#: includes/ajustes.php:72
-msgid "Súbela al cambiar el texto legal: se guarda con cada consentimiento."
-msgstr "Increase it when the legal text changes: it is stored with each consent."
-
 #: includes/ajustes.php:75
+msgid "Súbela al cambiar el texto legal: se guarda con cada consentimiento."
+msgstr ""
+"Increase it when the legal text changes: it is stored with each consent."
+
+#: includes/ajustes.php:78
 msgid "Proxies de confianza"
 msgstr "Trusted proxies"
 
-#: includes/ajustes.php:77
-msgid "IPs o rangos CIDR separados por comas. Solo si la conexión llega desde uno de ellos se usa X-Forwarded-For para el límite por IP. Vacío por defecto."
-msgstr "IPs or CIDR ranges separated by commas. X-Forwarded-For is used for the per-IP limit only if the connection comes from one of them. Empty by default."
-
 #: includes/ajustes.php:80
+msgid ""
+"IPs o rangos CIDR separados por comas. Solo si la conexión llega desde uno "
+"de ellos se usa X-Forwarded-For para el límite por IP. Vacío por defecto."
+msgstr ""
+"IPs or CIDR ranges separated by commas. X-Forwarded-For is used for the per-"
+"IP limit only if the connection comes from one of them. Empty by default."
+
+#: includes/ajustes.php:83
 msgid "Tope global de altas por hora"
 msgstr "Global sign-ups limit per hour"
 
-#: includes/ajustes.php:82
-msgid "Límite total de altas por hora, para frenar el envío masivo de correos de confirmación."
-msgstr "Total sign-ups allowed per hour, to curb mass sending of confirmation emails."
+#: includes/ajustes.php:85
+msgid ""
+"Límite total de altas por hora, para frenar el envío masivo de correos de "
+"confirmación."
+msgstr ""
+"Total sign-ups allowed per hour, to curb mass sending of confirmation emails."
 
-#: includes/ajustes.php:117
+#: includes/ajustes.php:161
 msgid "Suscripción a comunicados"
 msgstr "Press release subscription"
 
-#: includes/ajustes.php:118
+#: includes/ajustes.php:162
 msgid "Suscripción"
 msgstr "Subscription"
 
-#: includes/ajustes.php:151
+#: includes/ajustes.php:195
 msgid "Al desinstalar"
 msgstr "On uninstall"
 
-#: includes/ajustes.php:155
+#: includes/ajustes.php:199
 msgid "Borrar también las tablas de suscriptores y envíos"
 msgstr "Also delete the subscribers and deliveries tables"
 
-#: includes/alta.php:173
-msgid "Te hemos enviado un correo para confirmar la suscripción. Hasta que lo confirmes no recibirás nada."
-msgstr "We have sent you an email to confirm your subscription. You will not receive anything until you confirm it."
+#: includes/alta.php:204
+msgid ""
+"Te hemos enviado un correo para confirmar la suscripción. Hasta que lo "
+"confirmes no recibirás nada."
+msgstr ""
+"We have sent you an email to confirm your subscription. You will not receive "
+"anything until you confirm it."
 
-#: includes/alta.php:177
+#: includes/alta.php:208
 msgid "Escribe un correo electrónico válido."
 msgstr "Enter a valid email address."
 
-#: includes/alta.php:180
+#: includes/alta.php:211
 msgid "Marca la casilla para poder suscribirte."
 msgstr "Tick the box to subscribe."
 
-#: includes/alta.php:184
+#: includes/alta.php:215
 msgid "Demasiados intentos. Prueba de nuevo más tarde."
 msgstr "Too many attempts. Please try again later."
 
@@ -119,24 +226,36 @@ msgid "Suscripción confirmada"
 msgstr "Subscription confirmed"
 
 #: includes/confirmacion.php:97
-msgid "Gracias. A partir de ahora recibirás los comunicados de prensa de Kumho Motorsport Europe."
-msgstr "Thank you. From now on you will receive the Kumho Motorsport Europe press releases."
+msgid ""
+"Gracias. A partir de ahora recibirás los comunicados de prensa de Kumho "
+"Motorsport Europe."
+msgstr ""
+"Thank you. From now on you will receive the Kumho Motorsport Europe press "
+"releases."
 
 #: includes/confirmacion.php:99
 msgid "Confirma tu suscripción"
 msgstr "Confirm your subscription"
 
 #: includes/confirmacion.php:100
-msgid "Pulsa el botón para confirmar que quieres recibir los comunicados de prensa de Kumho Motorsport Europe."
-msgstr "Press the button to confirm that you want to receive the Kumho Motorsport Europe press releases."
+msgid ""
+"Pulsa el botón para confirmar que quieres recibir los comunicados de prensa "
+"de Kumho Motorsport Europe."
+msgstr ""
+"Press the button to confirm that you want to receive the Kumho Motorsport "
+"Europe press releases."
 
 #: includes/confirmacion.php:102
 msgid "Enlace no válido"
 msgstr "Invalid link"
 
 #: includes/confirmacion.php:103
-msgid "Este enlace ya se ha usado o ha caducado. Si quieres suscribirte, vuelve a rellenar el formulario."
-msgstr "This link has already been used or has expired. If you want to subscribe, fill in the form again."
+msgid ""
+"Este enlace ya se ha usado o ha caducado. Si quieres suscribirte, vuelve a "
+"rellenar el formulario."
+msgstr ""
+"This link has already been used or has expired. If you want to subscribe, "
+"fill in the form again."
 
 #: includes/confirmacion.php:122
 msgid "Confirmar suscripción"
@@ -156,7 +275,8 @@ msgstr "Confirm your subscription to Kumho Motorsport Europe press releases"
 msgid ""
 "Hola:\n"
 "\n"
-"Se ha pedido recibir por correo los comunicados de prensa de Kumho Motorsport Europe con esta dirección.\n"
+"Se ha pedido recibir por correo los comunicados de prensa de Kumho "
+"Motorsport Europe con esta dirección.\n"
 "\n"
 "Para confirmar la suscripción, abre este enlace (caduca en %2$d días):\n"
 "\n"
@@ -165,7 +285,19 @@ msgid ""
 "Si no has sido tú, ignora este mensaje: no recibirás nada.\n"
 "\n"
 "Responsable: %3$s.%4$s"
-msgstr "Hello,\n\nSomeone asked to receive the Kumho Motorsport Europe press releases by email with this address.\n\nTo confirm the subscription, open this link (it expires in %2$d days):\n\n%1$s\n\nIf it was not you, ignore this message: you will not receive anything.\n\nController: %3$s.%4$s"
+msgstr ""
+"Hello,\n"
+"\n"
+"Someone asked to receive the Kumho Motorsport Europe press releases by email "
+"with this address.\n"
+"\n"
+"To confirm the subscription, open this link (it expires in %2$d days):\n"
+"\n"
+"%1$s\n"
+"\n"
+"If it was not you, ignore this message: you will not receive anything.\n"
+"\n"
+"Controller: %3$s.%4$s"
 
 #. translators: %s: URL.
 #: includes/correos.php:68
@@ -181,10 +313,17 @@ msgstr "You are already subscribed to Kumho Motorsport Europe press releases"
 msgid ""
 "Hola:\n"
 "\n"
-"Has pedido suscribirte a los comunicados de prensa de Kumho Motorsport Europe, pero esta dirección ya estaba suscrita. No tienes que hacer nada.\n"
+"Has pedido suscribirte a los comunicados de prensa de Kumho Motorsport "
+"Europe, pero esta dirección ya estaba suscrita. No tienes que hacer nada.\n"
 "\n"
 "Si no has sido tú, ignora este mensaje."
-msgstr "Hello,\n\nYou asked to subscribe to the Kumho Motorsport Europe press releases, but this address was already subscribed. You do not need to do anything.\n\nIf it was not you, ignore this message."
+msgstr ""
+"Hello,\n"
+"\n"
+"You asked to subscribe to the Kumho Motorsport Europe press releases, but "
+"this address was already subscribed. You do not need to do anything.\n"
+"\n"
+"If it was not you, ignore this message."
 
 #: includes/formulario.php:50
 msgid "Algo ha fallado. Inténtalo de nuevo."
@@ -211,7 +350,9 @@ msgid "Para suscribirte necesitas activar JavaScript."
 msgstr "You need to enable JavaScript to subscribe."
 
 #: includes/textos.php:18
-msgid "Quiero recibir por correo los comunicados de prensa de Kumho Motorsport Europe."
+msgid ""
+"Quiero recibir por correo los comunicados de prensa de Kumho Motorsport "
+"Europe."
 msgstr "I want to receive the Kumho Motorsport Europe press releases by email."
 
 #: includes/textos.php:61
@@ -221,8 +362,12 @@ msgstr "privacy policy"
 #. translators: 1: razón social del responsable, 2: enlace a la política de privacidad.
 #: includes/textos.php:68
 #, php-format
-msgid "Responsable: %1$s. Finalidad: enviarte los comunicados. Derechos e información en la %2$s."
-msgstr "Controller: %1$s. Purpose: sending you the press releases. Rights and information in the %2$s."
+msgid ""
+"Responsable: %1$s. Finalidad: enviarte los comunicados. Derechos e "
+"información en la %2$s."
+msgstr ""
+"Controller: %1$s. Purpose: sending you the press releases. Rights and "
+"information in the %2$s."
 
 #: blocks/formulario/block.json
 msgctxt "block title"
@@ -231,5 +376,7 @@ msgstr "Press release subscription"
 
 #: blocks/formulario/block.json
 msgctxt "block description"
-msgid "Formulario de suscripción por correo a los comunicados de prensa (doble confirmación)."
+msgid ""
+"Formulario de suscripción por correo a los comunicados de prensa (doble "
+"confirmación)."
 msgstr "Email subscription form for press releases (double opt-in)."
