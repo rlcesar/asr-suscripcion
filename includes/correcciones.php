@@ -26,10 +26,11 @@ add_action( 'asr_sus_iniciar_correccion', 'asr_sus_iniciar_correccion' );
 /**
  * Condiciones de una corrección sobre una entrada (decisión 4), sin permisos.
  *
- * @param int $post_id ID del comunicado.
+ * @param int         $post_id ID del comunicado.
+ * @param string|null $corte   Corte guardado de la corrección (UTC); null = el de ahora.
  * @return true|WP_Error
  */
-function asr_sus_requisitos_correccion( int $post_id ) {
+function asr_sus_requisitos_correccion( int $post_id, ?string $corte = null ) {
 	if ( ! asr_sus_esquema_ok() ) {
 		return new WP_Error( 'asr_sus_corr_esquema', __( 'Los envíos están detenidos: la actualización de la base de datos (esquema 5) no se ha completado.', 'asr-suscripcion' ) );
 	}
@@ -44,7 +45,7 @@ function asr_sus_requisitos_correccion( int $post_id ) {
 	if ( ! in_array( $estado, array( 'enviando', 'enviado' ), true ) ) {
 		return new WP_Error( 'asr_sus_corr_no_enviado', __( 'El envío original aún no ha empezado: si todavía no se ha enviado, basta con editar la entrada.', 'asr-suscripcion' ) );
 	}
-	if ( 0 === asr_sus_destinatarios_correccion( $post_id ) ) {
+	if ( 0 === asr_sus_destinatarios_correccion( $post_id, $corte ) ) {
 		global $wpdb;
 		if ( 'enviando' === $estado ) {
 			return new WP_Error( 'asr_sus_corr_sin_destinatarios', __( 'Todavía no hay destinatarios: nadie ha recibido el original antes de la última edición de la entrada (quien aún no lo ha recibido lo recibirá ya corregido).', 'asr-suscripcion' ) );
@@ -146,30 +147,49 @@ function asr_sus_puede_corregir( int $post_id, int $usuario = 0 ) {
  * @param int $post_id ID del comunicado.
  * @return string Ya preparado.
  */
-function asr_sus_sql_destinatarios_correccion( int $post_id ): string {
+function asr_sus_sql_destinatarios_correccion( int $post_id, ?string $corte = null ): string {
 	global $wpdb;
-	$sql = $wpdb->prepare(
+	$corte = $corte ?? asr_sus_corte_correccion( $post_id );
+	$sql   = $wpdb->prepare(
 		' FROM ' . asr_sus_tabla_envios() . ' e JOIN ' . asr_sus_tabla() . " s ON s.id = e.suscriptor_id WHERE e.comunicado_id = %d AND e.revision = 0 AND e.estado = 'enviado' AND s.estado = 'activo'",
 		$post_id
 	);
-	if ( 'enviando' === get_post_meta( $post_id, 'asr_sus_estado_envio', true ) ) {
-		// Original en curso: quien lo recibe DESPUÉS de la última edición ya lo recibe
-		// corregido. Solo cuenta quien lo recibió antes (sin fecha de envío, no cuenta).
-		$post = get_post( $post_id );
-		$sql .= $wpdb->prepare( ' AND e.fecha_envio IS NOT NULL AND e.fecha_envio < %s', $post ? $post->post_modified_gmt : '0000-00-00 00:00:00' );
+	// Siempre la misma regla: recibió el original ANTES del corte. Las filas `enviado`
+	// sin fecha (envíos antiguos) solo cuentan si el original ya está `enviado`.
+	if ( 'enviado' === get_post_meta( $post_id, 'asr_sus_estado_envio', true ) ) {
+		return $sql . $wpdb->prepare( ' AND ( e.fecha_envio IS NULL OR e.fecha_envio < %s )', $corte );
 	}
-	return $sql;
+	return $sql . $wpdb->prepare( ' AND e.fecha_envio IS NOT NULL AND e.fecha_envio < %s', $corte );
+}
+
+/**
+ * Corte (UTC) de una corrección nueva: quien recibió el original ANTES del corte
+ * es destinatario; quien lo recibe después ya lo recibe corregido. Con el original
+ * `enviando` es la última modificación de la entrada; con `enviado` es ahora (todos
+ * los que lo recibieron). Se congela al crear la corrección (columna `corte`).
+ *
+ * @param int $post_id ID del comunicado.
+ * @return string Fecha UTC `Y-m-d H:i:s`.
+ */
+function asr_sus_corte_correccion( int $post_id ): string {
+	$post = get_post( $post_id );
+	if ( 'enviado' !== get_post_meta( $post_id, 'asr_sus_estado_envio', true ) && $post && '0000-00-00 00:00:00' !== $post->post_modified_gmt ) {
+		return $post->post_modified_gmt;
+	}
+	// Con `enviado` ya no se envía más: +1 s para incluir lo enviado en este mismo segundo (la regla es `<`).
+	return gmdate( 'Y-m-d H:i:s', time() + 1 );
 }
 
 /**
  * Nº de destinatarios de una corrección (decisión 5).
  *
- * @param int $post_id ID del comunicado.
+ * @param int         $post_id ID del comunicado.
+ * @param string|null $corte   Corte guardado (UTC); null = el de ahora.
  * @return int
  */
-function asr_sus_destinatarios_correccion( int $post_id ): int {
+function asr_sus_destinatarios_correccion( int $post_id, ?string $corte = null ): int {
 	global $wpdb;
-	return (int) $wpdb->get_var( 'SELECT COUNT(DISTINCT e.suscriptor_id)' . asr_sus_sql_destinatarios_correccion( $post_id ) );
+	return (int) $wpdb->get_var( 'SELECT COUNT(DISTINCT e.suscriptor_id)' . asr_sus_sql_destinatarios_correccion( $post_id, $corte ) );
 }
 
 /**
@@ -245,6 +265,7 @@ function asr_sus_crear_correccion( int $post_id, string $nota, string $cambios, 
 		if ( is_wp_error( $ok ) ) {
 			return $ok;
 		}
+		$corte    = asr_sus_corte_correccion( $post_id );
 		$revision = 1 + (int) $wpdb->get_var( $wpdb->prepare( 'SELECT MAX(revision) FROM ' . asr_sus_tabla_correcciones() . ' WHERE comunicado_id = %d', $post_id ) );
 		$ahora    = time();
 		$inicio   = $ahora + (int) apply_filters( 'asr_sus_correccion_espera', ASR_SUS_CORRECCION_ESPERA );
@@ -258,7 +279,8 @@ function asr_sus_crear_correccion( int $post_id, string $nota, string $cambios, 
 				'cambios'          => '' === $cambios ? null : $cambios,
 				'autor_id'         => $usuario,
 				'estado'           => 'programada',
-				'destinatarios'    => asr_sus_destinatarios_correccion( $post_id ),
+				'destinatarios'    => asr_sus_destinatarios_correccion( $post_id, $corte ),
+				'corte'            => $corte,
 				'fecha_creacion'   => gmdate( 'Y-m-d H:i:s', $ahora ),
 				'fecha_programada' => gmdate( 'Y-m-d H:i:s', $inicio ),
 			)
@@ -359,7 +381,9 @@ function asr_sus_poblar_correccion( object $corr ): void {
 	global $wpdb;
 	$tabla   = asr_sus_tabla_correcciones();
 	$post_id = (int) $corr->comunicado_id;
-	if ( is_wp_error( asr_sus_requisitos_correccion( $post_id ) ) ) {
+	// Corte congelado al crear (las correcciones anteriores a la columna usan su fecha de creación).
+	$corte = ! empty( $corr->corte ) ? (string) $corr->corte : (string) $corr->fecha_creacion;
+	if ( is_wp_error( asr_sus_requisitos_correccion( $post_id, $corte ) ) ) {
 		$wpdb->query( $wpdb->prepare( "UPDATE {$tabla} SET estado = 'cancelada', fecha_fin = %s WHERE id = %d AND estado = 'enviando'", gmdate( 'Y-m-d H:i:s' ), (int) $corr->id ) );
 		return;
 	}
@@ -369,7 +393,7 @@ function asr_sus_poblar_correccion( object $corr ): void {
 			(int) $corr->revision,
 			'pendiente',
 			current_time( 'mysql', true )
-		) . asr_sus_sql_destinatarios_correccion( $post_id )
+		) . asr_sus_sql_destinatarios_correccion( $post_id, $corte )
 	);
 }
 

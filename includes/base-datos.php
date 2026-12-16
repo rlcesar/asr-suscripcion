@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-const ASR_SUS_ESQUEMA = 5;
+const ASR_SUS_ESQUEMA = 6;
 
 /**
  * Nombre de la tabla de suscriptores.
@@ -131,6 +131,45 @@ function asr_sus_migrar_5(): bool {
 }
 
 /**
+ * ¿Tiene la tabla de correcciones la columna `corte` (esquema 6)? Sin tabla
+ * (instalación limpia, aún no creada) devuelve null.
+ *
+ * @return bool|null
+ */
+function asr_sus_correcciones_esquema_6_ok(): ?bool {
+	global $wpdb;
+	$tabla = asr_sus_tabla_correcciones();
+	if ( null === asr_sus_indices_tabla( $tabla ) ) {
+		return null;
+	}
+	return 'corte' === $wpdb->get_var( $wpdb->prepare( "SHOW COLUMNS FROM {$tabla} LIKE %s", 'corte' ) );
+}
+
+/**
+ * Migración al esquema 6 (idempotente): columna `corte` (UTC) en las
+ * correcciones. Las ya creadas toman su fecha de creación como corte (no cambia
+ * sus destinatarios: el original ya había terminado).
+ *
+ * @return bool True si queda en esquema 6 (o no hay tabla que migrar).
+ */
+function asr_sus_migrar_6(): bool {
+	global $wpdb;
+	$ok = asr_sus_correcciones_esquema_6_ok();
+	if ( null === $ok ) {
+		return true; // Instalación limpia: dbDelta la creará con `corte`.
+	}
+	$tabla = asr_sus_tabla_correcciones();
+	if ( ! $ok ) {
+		$wpdb->query( "ALTER TABLE {$tabla} ADD COLUMN corte datetime DEFAULT NULL AFTER fecha_programada" );
+	}
+	if ( true !== asr_sus_correcciones_esquema_6_ok() ) {
+		return false;
+	}
+	$wpdb->query( "UPDATE {$tabla} SET corte = fecha_creacion WHERE corte IS NULL" );
+	return true;
+}
+
+/**
  * Anota el fallo de migración (opción para el aviso del Resumen) y lo registra
  * en `error_log` solo si el mensaje cambia, para no repetirlo en cada carga.
  *
@@ -171,6 +210,11 @@ function asr_sus_instalar_esquema(): void {
 	// Esquema 5: migrar la cola ANTES de dbDelta. Si falla, el esquema no sube.
 	if ( ! asr_sus_migrar_5() ) {
 		asr_sus_registrar_fallo_migracion( 'la migración del esquema 5 (asr_sus_envios) ha fallado; el esquema sigue en ' . (int) get_option( 'asr_sus_esquema', 0 ) . '. ' . $wpdb->last_error );
+		return;
+	}
+	// Esquema 6: columna `corte` de las correcciones (si la tabla ya existe).
+	if ( ! asr_sus_migrar_6() ) {
+		asr_sus_registrar_fallo_migracion( 'la migración del esquema 6 (asr_sus_correcciones.corte) ha fallado; el esquema sigue en ' . (int) get_option( 'asr_sus_esquema', 0 ) . '. ' . $wpdb->last_error );
 		return;
 	}
 
@@ -239,6 +283,7 @@ function asr_sus_instalar_esquema(): void {
 			destinatarios int(10) unsigned NOT NULL DEFAULT 0,
 			fecha_creacion datetime NOT NULL,
 			fecha_programada datetime DEFAULT NULL,
+			corte datetime DEFAULT NULL,
 			fecha_fin datetime DEFAULT NULL,
 			PRIMARY KEY  (id),
 			UNIQUE KEY comunicado_revision (comunicado_id,revision),
@@ -250,10 +295,11 @@ function asr_sus_instalar_esquema(): void {
 	$wpdb->query( "UPDATE {$env} SET fecha_creacion = COALESCE( fecha_envio, UTC_TIMESTAMP() ) WHERE fecha_creacion IS NULL" );
 
 	// El esquema solo sube si la cola y la tabla de correcciones quedan bien.
-	if ( ! asr_sus_cola_esquema_5_ok() || null === asr_sus_indices_tabla( $cor ) ) {
-		asr_sus_registrar_fallo_migracion( 'el esquema 5 no ha quedado completo tras dbDelta; no se sube la versión del esquema.' );
+	if ( ! asr_sus_cola_esquema_5_ok() || true !== asr_sus_correcciones_esquema_6_ok() ) {
+		asr_sus_registrar_fallo_migracion( 'el esquema 6 no ha quedado completo tras dbDelta; no se sube la versión del esquema.' );
 		return;
 	}
+	$wpdb->query( "UPDATE {$cor} SET corte = fecha_creacion WHERE corte IS NULL" );
 
 	delete_option( 'asr_sus_migracion_error' );
 	update_option( 'asr_sus_esquema', ASR_SUS_ESQUEMA, false );
