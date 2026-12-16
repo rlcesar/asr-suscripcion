@@ -93,7 +93,7 @@ add_action(
 				'asr_sus_' . $clave,
 				array(
 					'type'              => 'string',
-					'sanitize_callback' => 'remitente_email' === $clave ? 'sanitize_email' : ( 'tope_global' === $clave ? 'absint' : 'sanitize_text_field' ),
+					'sanitize_callback' => 'remitente_email' === $clave ? 'sanitize_email' : ( 'tope_global' === $clave ? 'absint' : ( 'proxies_confianza' === $clave ? 'asr_sus_sanear_proxies' : 'sanitize_text_field' ) ),
 					'default'           => '',
 				)
 			);
@@ -109,6 +109,37 @@ add_action(
 		);
 	}
 );
+
+/**
+ * Sanea la lista de proxies: descarta las entradas inválidas y avisa.
+ *
+ * @param mixed $valor Valor enviado.
+ * @return string Entradas válidas separadas por comas.
+ */
+function asr_sus_sanear_proxies( $valor ): string {
+	$lista    = preg_split( '/[\s,]+/', sanitize_text_field( (string) $valor ) );
+	$validas  = array();
+	$rechazos = array();
+	foreach ( is_array( $lista ) ? array_filter( $lista ) : array() as $item ) {
+		if ( function_exists( 'asr_sus_entrada_proxy' ) && null === asr_sus_entrada_proxy( $item ) ) {
+			$rechazos[] = $item;
+		} else {
+			$validas[] = $item;
+		}
+	}
+	if ( $rechazos ) {
+		add_settings_error(
+			'asr_sus_proxies_confianza',
+			'asr_sus_proxies',
+			sprintf(
+				/* translators: %s: entradas descartadas. */
+				__( 'Proxies descartados por no ser válidos: %s', 'asr-suscripcion' ),
+				implode( ', ', $rechazos )
+			)
+		);
+	}
+	return implode( ', ', $validas );
+}
 
 add_action(
 	'admin_menu',

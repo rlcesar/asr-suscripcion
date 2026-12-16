@@ -1,6 +1,10 @@
 # Registro de cambios
 
 ## [Sin publicar]
+
+## [0.2.1] - 2026-12-16
+- Validación de proxies de confianza (IP válida, prefijo numérico 1–32/128, sin /0), también al guardar el ajuste.
+- Anotado como riesgo conocido: ~30 ms de diferencia de tiempos entre pendiente reciente y nuevo/activo (mitigación futura: cola con `wp_schedule_single_event`, S3) y la nota de despliegue con proxies.
 - Revisión: trabajo del alta diferido y aviso a activos (sin enumeración por tiempos), IP con proxies de confianza y tope global, ultimo_correo solo si wp_mail va bien, respaldo sin página de privacidad, mensaje de red por gettext.
 
 ## [0.1.0] - 2026-12-16

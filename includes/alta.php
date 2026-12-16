@@ -54,17 +54,16 @@ function asr_sus_registrar_ruta(): void {
  */
 function asr_sus_ip_en_lista( string $ip, array $lista ): bool {
 	$bin = inet_pton( $ip );
-	if ( false === $bin ) {
+	if ( false === $bin || false === filter_var( $ip, FILTER_VALIDATE_IP ) ) {
 		return false;
 	}
 	foreach ( $lista as $item ) {
-		$partes = explode( '/', trim( $item ), 2 );
-		$red    = inet_pton( $partes[0] );
-		if ( false === $red || strlen( $red ) !== strlen( $bin ) ) {
+		$entrada = asr_sus_entrada_proxy( (string) $item );
+		if ( null === $entrada || strlen( $entrada['red'] ) !== strlen( $bin ) ) {
 			continue;
 		}
-		$bits  = isset( $partes[1] ) ? (int) $partes[1] : strlen( $red ) * 8;
-		$bits  = max( 0, min( $bits, strlen( $red ) * 8 ) );
+		$red   = $entrada['red'];
+		$bits  = $entrada['bits'];
 		$bytes = intdiv( $bits, 8 );
 		$resto = $bits % 8;
 		if ( substr( $bin, 0, $bytes ) !== substr( $red, 0, $bytes ) ) {
@@ -79,6 +78,38 @@ function asr_sus_ip_en_lista( string $ip, array $lista ): bool {
 		}
 	}
 	return false;
+}
+
+/**
+ * Valida una entrada de la lista de proxies (IP o IP/prefijo). El prefijo debe
+ * ser numérico y estar entre 1 y 32 (IPv4) o 1 y 128 (IPv6); /0 no se admite.
+ *
+ * @param string $item Entrada.
+ * @return array{red:string, bits:int}|null Null si no es válida.
+ */
+function asr_sus_entrada_proxy( string $item ): ?array {
+	$partes = explode( '/', trim( $item ), 2 );
+	if ( false === filter_var( $partes[0], FILTER_VALIDATE_IP ) ) {
+		return null;
+	}
+	$red = inet_pton( $partes[0] );
+	if ( false === $red ) {
+		return null;
+	}
+	$max = strlen( $red ) * 8;
+	if ( ! isset( $partes[1] ) ) {
+		return array(
+			'red'  => $red,
+			'bits' => $max,
+		);
+	}
+	if ( ! ctype_digit( $partes[1] ) || (int) $partes[1] < 1 || (int) $partes[1] > $max ) {
+		return null;
+	}
+	return array(
+		'red'  => $red,
+		'bits' => (int) $partes[1],
+	);
 }
 
 /**
