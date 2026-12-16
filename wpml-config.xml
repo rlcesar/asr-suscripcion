@@ -1,0 +1,11 @@
+<wpml-config>
+	<!-- El estado de envío es por entrada: no se copia a las traducciones. -->
+	<custom-fields>
+		<custom-field action="ignore">asr_sus_estado_envio</custom-field>
+		<custom-field action="ignore">asr_sus_envio_ts</custom-field>
+		<custom-field action="ignore">asr_sus_envio_modo</custom-field>
+		<custom-field action="ignore">asr_sus_envio_hora</custom-field>
+		<custom-field action="ignore">asr_sus_publicado_ts</custom-field>
+		<custom-field action="ignore">asr_sus_envio_fin</custom-field>
+	</custom-fields>
+</wpml-config>
