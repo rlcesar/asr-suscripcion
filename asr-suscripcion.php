@@ -33,6 +33,7 @@ require_once ASR_SUS_PLUGIN_DIR . 'includes/correo-comunicado.php';
 require_once ASR_SUS_PLUGIN_DIR . 'includes/correo-baja.php';
 require_once ASR_SUS_PLUGIN_DIR . 'includes/retencion.php';
 require_once ASR_SUS_PLUGIN_DIR . 'includes/envio.php';
+require_once ASR_SUS_PLUGIN_DIR . 'includes/correcciones.php';
 require_once ASR_SUS_PLUGIN_DIR . 'includes/metabox-envio.php';
 require_once ASR_SUS_PLUGIN_DIR . 'includes/alta.php';
 require_once ASR_SUS_PLUGIN_DIR . 'includes/confirmacion.php';

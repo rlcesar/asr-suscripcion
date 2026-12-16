@@ -1,0 +1,253 @@
+<?php
+/**
+ * Correcciones de un comunicado ya enviado (S6c): capa de dominio, sin pantalla.
+ *
+ * Una corrección reenvía el comunicado SOLO a quienes recibieron el original
+ * (filas de revisión 0 en `enviado`) y siguen activos. Se registra en
+ * `asr_sus_correcciones` (solo panel; nada público, ni REST ni MCP) y sus filas
+ * de cola llevan `revision = N`. Nada se engancha a `save_post` ni a la REST:
+ * solo se crea desde una acción explícita de una persona con permiso.
+ *
+ * @package Asr_Suscripcion
+ */
+
+// Consultas directas a tablas propias: no hay API del núcleo para ellas.
+// phpcs:disable WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/** Segundos entre crear la corrección y empezar el envío (ventana para cancelar). */
+const ASR_SUS_CORRECCION_ESPERA = 600;
+
+add_action( 'asr_sus_iniciar_correccion', 'asr_sus_iniciar_correccion' );
+
+/**
+ * Condiciones de una corrección sobre una entrada (decisión 4), sin permisos.
+ *
+ * @param int $post_id ID del comunicado.
+ * @return true|WP_Error
+ */
+function asr_sus_requisitos_correccion( int $post_id ) {
+	$post = $post_id > 0 ? get_post( $post_id ) : null;
+	if ( ! $post || 'post' !== $post->post_type || 'publish' !== $post->post_status ) {
+		return new WP_Error( 'asr_sus_corr_no_publicada', __( 'La entrada no está publicada.', 'asr-suscripcion' ) );
+	}
+	if ( 'enviado' !== get_post_meta( $post_id, 'asr_sus_estado_envio', true ) ) {
+		return new WP_Error( 'asr_sus_corr_no_enviado', __( 'El envío original no ha terminado: si aún no se ha enviado, basta con editar la entrada.', 'asr-suscripcion' ) );
+	}
+	if ( 0 === asr_sus_destinatarios_correccion( $post_id ) ) {
+		return new WP_Error( 'asr_sus_corr_sin_destinatarios', __( 'No hay destinatarios: nadie recibió el original y sigue suscrito (o el registro del envío ya se borró por retención).', 'asr-suscripcion' ) );
+	}
+	return true;
+}
+
+/**
+ * ¿Puede corregir este comunicado? Requisitos de la decisión 4, permiso
+ * (`publish_posts` + `edit_post`, DUDA 58) y ninguna corrección abierta.
+ *
+ * @param int $post_id ID del comunicado.
+ * @param int $usuario ID del usuario; 0 = el actual.
+ * @return true|WP_Error
+ */
+function asr_sus_puede_corregir( int $post_id, int $usuario = 0 ) {
+	$usuario = $usuario > 0 ? $usuario : get_current_user_id();
+	if ( $usuario < 1 || ! user_can( $usuario, 'publish_posts' ) || ! user_can( $usuario, 'edit_post', $post_id ) ) {
+		return new WP_Error( 'asr_sus_corr_permiso', __( 'No tienes permiso para enviar una corrección de esta entrada.', 'asr-suscripcion' ) );
+	}
+	$req = asr_sus_requisitos_correccion( $post_id );
+	if ( is_wp_error( $req ) ) {
+		return $req;
+	}
+	if ( asr_sus_correccion_abierta( $post_id ) ) {
+		return new WP_Error( 'asr_sus_corr_abierta', __( 'Ya hay una corrección programada o en curso para esta entrada.', 'asr-suscripcion' ) );
+	}
+	return true;
+}
+
+/**
+ * Fragmento SQL (FROM…WHERE) de los destinatarios de una corrección: filas de
+ * revisión 0 en `enviado` cuyo suscriptor sigue `activo` (el mismo ID).
+ *
+ * @param int $post_id ID del comunicado.
+ * @return string Ya preparado.
+ */
+function asr_sus_sql_destinatarios_correccion( int $post_id ): string {
+	global $wpdb;
+	return $wpdb->prepare(
+		' FROM ' . asr_sus_tabla_envios() . ' e JOIN ' . asr_sus_tabla() . " s ON s.id = e.suscriptor_id WHERE e.comunicado_id = %d AND e.revision = 0 AND e.estado = 'enviado' AND s.estado = 'activo'",
+		$post_id
+	);
+}
+
+/**
+ * Nº de destinatarios de una corrección (decisión 5).
+ *
+ * @param int $post_id ID del comunicado.
+ * @return int
+ */
+function asr_sus_destinatarios_correccion( int $post_id ): int {
+	global $wpdb;
+	return (int) $wpdb->get_var( 'SELECT COUNT(DISTINCT e.suscriptor_id)' . asr_sus_sql_destinatarios_correccion( $post_id ) );
+}
+
+/**
+ * Corrección abierta (`programada` o `enviando`) de un comunicado.
+ *
+ * @param int $post_id ID del comunicado.
+ * @return object|null
+ */
+function asr_sus_correccion_abierta( int $post_id ) {
+	global $wpdb;
+	return $wpdb->get_row( $wpdb->prepare( 'SELECT * FROM ' . asr_sus_tabla_correcciones() . " WHERE comunicado_id = %d AND estado IN ('programada','enviando') ORDER BY revision DESC LIMIT 1", $post_id ) );
+}
+
+/**
+ * Corrección por ID.
+ *
+ * @param int $id ID de la corrección.
+ * @return object|null
+ */
+function asr_sus_obtener_correccion( int $id ) {
+	global $wpdb;
+	return $wpdb->get_row( $wpdb->prepare( 'SELECT * FROM ' . asr_sus_tabla_correcciones() . ' WHERE id = %d', $id ) );
+}
+
+/**
+ * Asunto de la corrección: titular en UNA línea (sin saltos ni control) con marca de idioma.
+ *
+ * @param string $titulo Titular.
+ * @param string $idioma `es` o `en`.
+ * @return string
+ */
+function asr_sus_asunto_correccion( string $titulo, string $idioma ): string {
+	$titulo = trim( (string) preg_replace( '/[\x00-\x1F\x7F\s]+/u', ' ', wp_strip_all_tags( $titulo ) ) );
+	return ( 'en' === $idioma ? 'Correction: ' : 'Corrección: ' ) . $titulo;
+}
+
+/**
+ * Crea y programa una corrección. El número de revisión lo calcula el servidor
+ * y «ninguna abierta» se comprueba bajo un bloqueo por comunicado (GET_LOCK),
+ * con la clave única (comunicado, revisión) como red de seguridad.
+ *
+ * @param int    $post_id ID del comunicado.
+ * @param string $nota    Nota para el lector (20-600 caracteres, sin HTML).
+ * @param string $cambios Qué ha cambiado (opcional, máx. 600).
+ * @param int    $usuario ID del usuario que la envía (se comprueba su permiso).
+ * @return int|WP_Error ID de la corrección.
+ */
+function asr_sus_crear_correccion( int $post_id, string $nota, string $cambios, int $usuario ) {
+	global $wpdb;
+	$nota    = trim( sanitize_textarea_field( $nota ) );
+	$cambios = trim( sanitize_textarea_field( $cambios ) );
+	$largo   = mb_strlen( $nota );
+	if ( $largo < 20 || $largo > 600 ) {
+		return new WP_Error( 'asr_sus_corr_nota', __( 'La nota debe tener entre 20 y 600 caracteres.', 'asr-suscripcion' ) );
+	}
+	if ( mb_strlen( $cambios ) > 600 ) {
+		return new WP_Error( 'asr_sus_corr_cambios', __( 'El resumen de cambios admite como máximo 600 caracteres.', 'asr-suscripcion' ) );
+	}
+
+	$bloqueo = 'asr_sus_corr_' . $wpdb->prefix . $post_id;
+	if ( 1 !== (int) $wpdb->get_var( $wpdb->prepare( 'SELECT GET_LOCK( %s, 5 )', $bloqueo ) ) ) {
+		return new WP_Error( 'asr_sus_corr_ocupado', __( 'Hay otra operación en curso sobre esta entrada. Inténtalo de nuevo.', 'asr-suscripcion' ) );
+	}
+	try {
+		$ok = asr_sus_puede_corregir( $post_id, $usuario );
+		if ( is_wp_error( $ok ) ) {
+			return $ok;
+		}
+		$revision = 1 + (int) $wpdb->get_var( $wpdb->prepare( 'SELECT MAX(revision) FROM ' . asr_sus_tabla_correcciones() . ' WHERE comunicado_id = %d', $post_id ) );
+		$ahora    = time();
+		$inicio   = $ahora + (int) apply_filters( 'asr_sus_correccion_espera', ASR_SUS_CORRECCION_ESPERA );
+		$inserta  = $wpdb->insert(
+			asr_sus_tabla_correcciones(),
+			array(
+				'comunicado_id'    => $post_id,
+				'revision'         => $revision,
+				'idioma'           => asr_sus_idioma_de_entrada( $post_id ),
+				'nota'             => $nota,
+				'cambios'          => '' === $cambios ? null : $cambios,
+				'autor_id'         => $usuario,
+				'estado'           => 'programada',
+				'destinatarios'    => asr_sus_destinatarios_correccion( $post_id ),
+				'fecha_creacion'   => gmdate( 'Y-m-d H:i:s', $ahora ),
+				'fecha_programada' => gmdate( 'Y-m-d H:i:s', $inicio ),
+			)
+		);
+		if ( 1 !== $inserta ) {
+			return new WP_Error( 'asr_sus_corr_bd', __( 'No se ha podido registrar la corrección.', 'asr-suscripcion' ) );
+		}
+		$id = (int) $wpdb->insert_id;
+		wp_schedule_single_event( $inicio, 'asr_sus_iniciar_correccion', array( $id ) );
+		return $id;
+	} finally {
+		$wpdb->get_var( $wpdb->prepare( 'SELECT RELEASE_LOCK( %s )', $bloqueo ) );
+	}
+}
+
+/**
+ * Cancela una corrección: `programada` (antes de que empiece) o `enviando`
+ * (las filas aún pendientes pasan a `omitido`/`cancelado`; las ya enviadas no se deshacen).
+ *
+ * @param int $id ID de la corrección.
+ * @return bool True si se canceló.
+ */
+function asr_sus_cancelar_correccion( int $id ): bool {
+	global $wpdb;
+	$corr = asr_sus_obtener_correccion( $id );
+	if ( ! $corr ) {
+		return false;
+	}
+	$ahora = gmdate( 'Y-m-d H:i:s' );
+	$tabla = asr_sus_tabla_correcciones();
+	if ( 'programada' === $corr->estado ) {
+		$n = (int) $wpdb->query( $wpdb->prepare( "UPDATE {$tabla} SET estado = 'cancelada', fecha_fin = %s WHERE id = %d AND estado = 'programada'", $ahora, $id ) );
+		wp_clear_scheduled_hook( 'asr_sus_iniciar_correccion', array( $id ) );
+		return 1 === $n;
+	}
+	if ( 'enviando' === $corr->estado ) {
+		$n = (int) $wpdb->query( $wpdb->prepare( "UPDATE {$tabla} SET estado = 'cancelada', fecha_fin = %s WHERE id = %d AND estado = 'enviando'", $ahora, $id ) );
+		if ( 1 === $n ) {
+			$wpdb->query( $wpdb->prepare( 'UPDATE ' . asr_sus_tabla_envios() . " SET estado = 'omitido', ultimo_error = 'cancelado' WHERE comunicado_id = %d AND revision = %d AND estado = 'pendiente'", (int) $corr->comunicado_id, (int) $corr->revision ) );
+		}
+		return 1 === $n;
+	}
+	return false;
+}
+
+/**
+ * Evento `asr_sus_iniciar_correccion`: pasa a `enviando` (solo uno gana),
+ * revalida los requisitos (si ya no se cumplen, cancela) y mete en la cola a
+ * los destinatarios con `revision = N`. Después activa la cola y el latido.
+ *
+ * @param int $id ID de la corrección.
+ */
+function asr_sus_iniciar_correccion( int $id ): void {
+	global $wpdb;
+	$corr = asr_sus_obtener_correccion( $id );
+	if ( ! $corr || 'programada' !== $corr->estado ) {
+		return;
+	}
+	$tabla = asr_sus_tabla_correcciones();
+	if ( 1 !== (int) $wpdb->query( $wpdb->prepare( "UPDATE {$tabla} SET estado = 'enviando' WHERE id = %d AND estado = 'programada'", $id ) ) ) {
+		return;
+	}
+	$post_id = (int) $corr->comunicado_id;
+	if ( is_wp_error( asr_sus_requisitos_correccion( $post_id ) ) ) {
+		$wpdb->query( $wpdb->prepare( "UPDATE {$tabla} SET estado = 'cancelada', fecha_fin = %s WHERE id = %d", gmdate( 'Y-m-d H:i:s' ), $id ) );
+		return;
+	}
+	$n = (int) $wpdb->query(
+		$wpdb->prepare(
+			'INSERT IGNORE INTO ' . asr_sus_tabla_envios() . ' (comunicado_id, revision, suscriptor_id, estado, fecha_creacion) SELECT e.comunicado_id, %d, e.suscriptor_id, %s, %s',
+			(int) $corr->revision,
+			'pendiente',
+			current_time( 'mysql', true )
+		) . asr_sus_sql_destinatarios_correccion( $post_id )
+	);
+	$wpdb->query( $wpdb->prepare( "UPDATE {$tabla} SET destinatarios = %d WHERE id = %d", $n, $id ) );
+	asr_sus_programar_lote( time() );
+	asr_sus_asegurar_latido();
+}
