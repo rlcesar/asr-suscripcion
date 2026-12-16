@@ -1,0 +1,11 @@
+/* Panel de Suscripción: estilos mínimos propios (sin recursos externos). */
+.asr-sus-admin .asr-sus-tabla-corta { max-width: 520px; }
+.asr-sus-admin .asr-sus-form-linea { display: inline-block; margin: 0 4px 4px 0; }
+.asr-sus-admin .asr-sus-confirmar { background: #fff; border: 1px solid #c3c4c7; border-left: 4px solid #d63638; padding: 12px 20px 20px; max-width: 640px; margin-top: 20px; }
+.asr-sus-admin .asr-sus-lista-corta { list-style: disc; margin-left: 20px; }
+.asr-sus-admin .asr-sus-filtros { margin-bottom: 6px; }
+.asr-sus-admin .asr-sus-grupo { margin-right: 16px; }
+.asr-sus-admin .asr-sus-activo { font-weight: 600; color: #1d2327; text-decoration: none; }
+.asr-sus-admin .column-consentimiento_ref { width: 14%; }
+.asr-sus-admin a:focus-visible, .asr-sus-admin button:focus-visible { outline: 2px solid #2271b1; outline-offset: 2px; }
+.asr-sus-admin .column-email { width: 22%; word-break: break-all; }

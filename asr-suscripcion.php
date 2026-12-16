@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       ASR Racing — Suscripción a comunicados
  * Description:       Suscripción por correo a los comunicados de prensa de Kumho Motorsport Europe con doble confirmación (RGPD), por idioma.
- * Version:           0.4.0
+ * Version:           0.5.0
  * Requires at least: 6.5
  * Requires PHP:      8.0
  * Author:            César Rodríguez López
@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ASR_SUS_VERSION', '0.4.0' );
+define( 'ASR_SUS_VERSION', '0.5.0' );
 define( 'ASR_SUS_PLUGIN_FILE', __FILE__ );
 define( 'ASR_SUS_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'ASR_SUS_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
@@ -38,6 +38,13 @@ require_once ASR_SUS_PLUGIN_DIR . 'includes/alta.php';
 require_once ASR_SUS_PLUGIN_DIR . 'includes/confirmacion.php';
 require_once ASR_SUS_PLUGIN_DIR . 'includes/baja.php';
 require_once ASR_SUS_PLUGIN_DIR . 'includes/formulario.php';
+
+if ( is_admin() ) {
+	require_once ASR_SUS_PLUGIN_DIR . 'includes/admin.php';
+	require_once ASR_SUS_PLUGIN_DIR . 'includes/admin-suscriptores.php';
+	require_once ASR_SUS_PLUGIN_DIR . 'includes/admin-envios.php';
+	require_once ASR_SUS_PLUGIN_DIR . 'includes/admin-exportar.php';
+}
 
 if ( defined( 'WP_CLI' ) && WP_CLI ) {
 	require_once ASR_SUS_PLUGIN_DIR . 'includes/class-asr-sus-cli.php';

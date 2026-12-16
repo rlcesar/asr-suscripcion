@@ -1,6 +1,6 @@
 <?php
 /**
- * Ajustes del plugin (Ajustes > Suscripción) y valores por defecto.
+ * Ajustes del plugin (pestaña Ajustes del panel Suscripción) y valores por defecto.
  *
  * Opciones: asr_sus_responsable, asr_sus_responsable_nif, asr_sus_responsable_direccion,
  * asr_sus_remitente_nombre, asr_sus_remitente_email, asr_sus_version_texto,
@@ -165,59 +165,6 @@ function asr_sus_sanear_proxies( $valor ): string {
 		);
 	}
 	return implode( ', ', $validas );
-}
-
-add_action(
-	'admin_menu',
-	static function (): void {
-		add_options_page(
-			__( 'Suscripción a comunicados', 'asr-suscripcion' ),
-			__( 'Suscripción', 'asr-suscripcion' ),
-			'manage_options',
-			'asr-suscripcion',
-			'asr_sus_pagina_ajustes'
-		);
-	}
-);
-
-/**
- * Pinta la página de ajustes.
- */
-function asr_sus_pagina_ajustes(): void {
-	if ( ! current_user_can( 'manage_options' ) ) {
-		return;
-	}
-	?>
-	<div class="wrap">
-		<h1><?php echo esc_html( get_admin_page_title() ); ?></h1>
-		<form method="post" action="options.php">
-			<?php settings_fields( 'asr_sus' ); ?>
-			<table class="form-table" role="presentation">
-				<?php foreach ( asr_sus_campos_ajustes() as $clave => $campo ) : ?>
-					<tr>
-						<th scope="row"><label for="asr_sus_<?php echo esc_attr( $clave ); ?>"><?php echo esc_html( $campo['etiqueta'] ); ?></label></th>
-						<td>
-							<input class="regular-text" type="<?php echo esc_attr( $campo['tipo'] ); ?>" id="asr_sus_<?php echo esc_attr( $clave ); ?>" name="asr_sus_<?php echo esc_attr( $clave ); ?>" value="<?php echo esc_attr( asr_sus_ajuste( $clave ) ); ?>">
-							<?php if ( '' !== $campo['ayuda'] ) : ?>
-								<p class="description"><?php echo esc_html( $campo['ayuda'] ); ?></p>
-							<?php endif; ?>
-						</td>
-					</tr>
-				<?php endforeach; ?>
-				<tr>
-					<th scope="row"><?php esc_html_e( 'Al desinstalar', 'asr-suscripcion' ); ?></th>
-					<td>
-						<label>
-							<input type="checkbox" name="asr_sus_borrar_al_desinstalar" value="1" <?php checked( (bool) get_option( 'asr_sus_borrar_al_desinstalar', 0 ) ); ?>>
-							<?php esc_html_e( 'Borrar también las tablas de suscriptores y envíos (la lista de supresión y su sal se conservan siempre)', 'asr-suscripcion' ); ?>
-						</label>
-					</td>
-				</tr>
-			</table>
-			<?php submit_button(); ?>
-		</form>
-	</div>
-	<?php
 }
 
 /**
