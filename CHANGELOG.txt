@@ -2,6 +2,14 @@
 
 ## [Sin publicar]
 
+## [0.4.0] - 2026-12-16
+- S4: baja en un clic `/suscripcion/baja/<id>.<hmac>/` (GET con botón, POST = baja inmediata, válido para One-Click), página y correo de confirmación de baja ES/EN con «Volver a suscribirme»; token inválido con mensaje neutro y límite por IP.
+- Baja alternativa por correo (`/suscripcion/baja/`): envía un enlace de baja si el email está activo, misma respuesta siempre.
+- Anonimización: tabla de supresión (hash con sal propia + fecha), borrado de la fila en la ventana `asr_sus_baja_dias` (0 = al instante); la importación respeta la supresión; reconfirmar el alta la retira.
+- Retención: cron diario `asr_sus_retencion` (pendientes a 7 días, bajas, envíos a `asr_sus_retencion_envios` meses, 12 por defecto).
+- Exportador y borrador de datos personales de WordPress; la tabla no se expone por REST.
+- WP-CLI `importar <csv>` (simulación por defecto, `--ejecutar` con `--origen=importado`, `--consentimiento` y volcado `asr-pre-importar-*.sql` de hoy). Esquema 3.
+
 ## [0.3.1] - 2026-12-16
 - Revisión S3: `List-Unsubscribe` íntegro (PHPMailer propio, solo https), cola robusta (reprograma al empezar, reclamo condicional, try/catch, latido, cierre `enviando`→`enviado`), cerrojo condicional, modo hora sin hora avisa, enlaces solo http(s).
 
