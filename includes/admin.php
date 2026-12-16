@@ -239,7 +239,6 @@ function asr_sus_recuentos(): array {
  * @return string[]
  */
 function asr_sus_avisos_cron(): array {
-	global $wpdb;
 	$av    = array();
 	$ahora = time();
 
@@ -262,7 +261,6 @@ function asr_sus_avisos_cron(): array {
 			break;
 		}
 	}
-	unset( $wpdb );
 	return array_values( array_unique( $av ) );
 }
 

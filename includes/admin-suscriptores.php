@@ -144,6 +144,50 @@ function asr_sus_ids_enviados( $valor ): array {
 	return array_slice( array_values( array_unique( array_filter( $ids ) ) ), 0, ASR_SUS_TOPE_MASA );
 }
 
+add_action( 'load-toplevel_page_asr-suscripcion', 'asr_sus_recibir_masa' );
+
+/**
+ * Acción en masa del listado: no cambia nada. Comprueba permiso y el nonce de
+ * la tabla y redirige (PRG) a la pantalla de confirmación; la ejecución real
+ * va por admin-post con `asr_sus_nonce`.
+ */
+function asr_sus_recibir_masa(): void {
+	if ( ! isset( $_SERVER['REQUEST_METHOD'] ) || 'POST' !== $_SERVER['REQUEST_METHOD'] ) {
+		return;
+	}
+	asr_sus_exigir_permiso();
+	check_admin_referer( 'bulk-suscriptores' );
+	// phpcs:disable WordPress.Security.NonceVerification.Missing, WordPress.Security.NonceVerification.Recommended -- comprobado arriba con check_admin_referer.
+	$accion = '';
+	foreach ( array( 'action', 'action2' ) as $campo ) {
+		$valor = isset( $_POST[ $campo ] ) ? sanitize_key( wp_unslash( $_POST[ $campo ] ) ) : '';
+		if ( '' !== $valor && '-1' !== $valor ) {
+			$accion = $valor;
+			break;
+		}
+	}
+	$ids    = isset( $_POST['ids'] ) ? asr_sus_ids_enviados( wp_unslash( $_POST['ids'] ) ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- se sanea en la función.
+	$filtro = asr_sus_filtros( $_GET ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- se sanea en la función.
+	// phpcs:enable WordPress.Security.NonceVerification.Missing, WordPress.Security.NonceVerification.Recommended
+	$extra = array_filter( $filtro, 'strlen' );
+	if ( ! $ids || ! in_array( $accion, array( 'baja', 'borrar', 'reenviar' ), true ) ) {
+		asr_sus_volver( 'suscriptores', 'nada', 0, $extra );
+	}
+	wp_safe_redirect(
+		asr_sus_url_panel(
+			'suscriptores',
+			array_merge(
+				$extra,
+				array(
+					'confirmar' => $accion,
+					'ids'       => implode( ',', $ids ),
+				)
+			)
+		)
+	);
+	exit;
+}
+
 add_action( 'admin_post_asr_sus_accion', 'asr_sus_admin_accion' );
 
 /**
@@ -354,14 +398,7 @@ function asr_sus_pintar_suscriptores(): void {
 			<input type="hidden" name="idioma" value="<?php echo esc_attr( $filtro['idioma'] ); ?>">
 		<?php endif; ?>
 	</form>
-	<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
-		<input type="hidden" name="action" value="asr_sus_accion">
-		<?php foreach ( $filtro as $k => $v ) : ?>
-			<?php if ( '' !== $v ) : ?>
-				<input type="hidden" name="<?php echo esc_attr( $k ); ?>" value="<?php echo esc_attr( $v ); ?>">
-			<?php endif; ?>
-		<?php endforeach; ?>
-		<?php wp_nonce_field( 'asr_sus_accion', 'asr_sus_nonce' ); ?>
+	<form method="post" action="<?php echo esc_url( asr_sus_url_panel( 'suscriptores', array_filter( $filtro, 'strlen' ) ) ); ?>">
 		<?php $lista->display(); ?>
 	</form>
 

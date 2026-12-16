@@ -65,6 +65,12 @@ function asr_sus_admin_exportar(): void {
 	$filtro['buscar'] = '';
 	$where            = asr_sus_where( $filtro );
 
+	// Se registra antes de emitir: si se corta la descarga, queda constancia igualmente.
+	$esperadas = (int) $wpdb->get_var( 'SELECT COUNT(*) FROM ' . asr_sus_tabla() . " WHERE {$where}" );
+	asr_sus_registrar_exportacion( $esperadas, $filtro );
+	ignore_user_abort( true );
+	set_time_limit( 300 ); // phpcs:ignore Squiz.PHP.DiscouragedFunctions.Discouraged -- exportaciones grandes, ya por bloques de 1000.
+
 	nocache_headers();
 	header( 'Content-Type: text/csv; charset=utf-8' );
 	header( 'Content-Disposition: attachment; filename="suscriptores-' . gmdate( 'Ymd-His' ) . '.csv"' );
@@ -76,7 +82,6 @@ function asr_sus_admin_exportar(): void {
 	fputcsv( $salida, $cabecera, ',', '"', '' );
 
 	$leidas = 0;
-	$total  = 0;
 	$ultimo = 0;
 	do {
 		$filas = (array) $wpdb->get_results(
@@ -89,13 +94,11 @@ function asr_sus_admin_exportar(): void {
 				$celdas[] = asr_sus_celda_csv( (string) $fila->$columna );
 			}
 			fputcsv( $salida, $celdas, ',', '"', '' );
-			++$total;
 		}
 		$leidas = count( $filas );
 	} while ( 1000 === $leidas );
 	fclose( $salida ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- flujo de salida.
 
-	asr_sus_registrar_exportacion( $total, $filtro );
 	exit;
 }
 
