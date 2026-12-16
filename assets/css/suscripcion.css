@@ -1,0 +1,165 @@
+/*
+ * ASR Suscripción: formulario y páginas de confirmación.
+ * Tokens del tema oscuro de ASR (theme.json); fuentes autoalojadas del tema.
+ * Contrastes: texto #eceded sobre #141517 = 15,6:1; atenuado #b6b9be = 9,3:1;
+ * foco rojo claro #ff3b41 = 5,2:1; error #ff8a8e sobre #141517 = 7,7:1.
+ */
+.asr-sus {
+	--asr-sus-fondo: var(--wp--preset--color--fondo-2, #141517);
+	--asr-sus-fondo-2: var(--wp--preset--color--fondo, #0b0b0c);
+	--asr-sus-filete: var(--wp--preset--color--filete, #26282c);
+	--asr-sus-texto: var(--wp--preset--color--texto, #eceded);
+	--asr-sus-atenuado: var(--wp--preset--color--atenuado, #b6b9be);
+	--asr-sus-rojo: var(--wp--preset--color--rojo-asr, #d8232a);
+	--asr-sus-rojo-claro: var(--wp--preset--color--rojo-claro, #ff3b41);
+	--asr-sus-titulares: var(--wp--preset--font-family--titulares, 'Saira Extra Condensed', 'Arial Narrow', sans-serif);
+	--asr-sus-cuerpo: var(--wp--preset--font-family--cuerpo, Archivo, system-ui, sans-serif);
+
+	box-sizing: border-box;
+	max-width: 32rem;
+	padding: 1.5rem;
+	background: var(--asr-sus-fondo);
+	border: 1px solid var(--asr-sus-filete);
+	border-top: 3px solid var(--asr-sus-rojo);
+	font-family: var(--asr-sus-cuerpo);
+	font-size: 1rem;
+	line-height: 1.5;
+	color: var(--asr-sus-texto);
+}
+
+.asr-sus *,
+.asr-sus *::before,
+.asr-sus *::after {
+	box-sizing: border-box;
+}
+
+.asr-sus-campo {
+	margin-bottom: 1rem;
+}
+
+.asr-sus-campo label {
+	display: block;
+	margin-bottom: 0.25rem;
+	font-weight: 600;
+}
+
+.asr-sus input[type='email'],
+.asr-sus input[type='text'] {
+	width: 100%;
+	padding: 0.65rem 0.75rem;
+	background: var(--asr-sus-fondo-2);
+	color: var(--asr-sus-texto);
+	border: 1px solid var(--asr-sus-atenuado);
+	border-radius: 0;
+	font: inherit;
+}
+
+.asr-sus input[aria-invalid='true'] {
+	border-color: #ff8a8e;
+}
+
+.asr-sus input:focus-visible,
+.asr-sus-boton:focus-visible,
+.asr-sus a:focus-visible {
+	outline: 3px solid var(--asr-sus-rojo-claro);
+	outline-offset: 2px;
+}
+
+.asr-sus-casilla {
+	display: flex;
+	gap: 0.75rem;
+	align-items: flex-start;
+}
+
+.asr-sus-casilla input {
+	flex: none;
+	width: 1.25rem;
+	height: 1.25rem;
+	margin-top: 0.15rem;
+	accent-color: var(--asr-sus-rojo);
+}
+
+.asr-sus-casilla label {
+	margin: 0;
+	font-weight: 400;
+}
+
+/* Campo trampa: fuera de pantalla, no display:none (algunos bots lo detectan). */
+.asr-sus-trampa {
+	position: absolute;
+	left: -9999px;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+}
+
+.asr-sus-legal {
+	margin: 0 0 1rem;
+	font-size: 0.875rem;
+	color: var(--asr-sus-atenuado);
+}
+
+.asr-sus a {
+	color: var(--asr-sus-texto);
+	text-underline-offset: 0.2em;
+}
+
+.asr-sus-boton,
+.asr-sus a.asr-sus-boton {
+	display: inline-block;
+	padding: 0.7rem 1.5rem;
+	background: var(--asr-sus-rojo);
+	color: #fff;
+	border: 0;
+	border-radius: 0;
+	font-family: var(--asr-sus-titulares);
+	font-size: 1.125rem;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	text-decoration: none;
+	text-transform: uppercase;
+	cursor: pointer;
+}
+
+.asr-sus-boton:hover {
+	background: #b81c22;
+}
+
+.asr-sus-boton:disabled {
+	opacity: 0.6;
+	cursor: wait;
+}
+
+.asr-sus-estado {
+	min-height: 1.5em;
+	margin: 1rem 0 0;
+}
+
+.asr-sus-estado.asr-sus-error {
+	color: #ff8a8e;
+}
+
+/* Página autónoma de confirmación. */
+.asr-sus-pagina {
+	margin: 0;
+	padding: 1rem;
+	background: #0b0b0c;
+}
+
+.asr-sus-aviso {
+	margin: 10vh auto 0;
+}
+
+.asr-sus-aviso h1 {
+	margin: 0 0 0.75rem;
+	font-family: var(--asr-sus-titulares);
+	font-size: 2rem;
+	line-height: 1.1;
+	text-transform: uppercase;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.asr-sus * {
+		transition: none !important;
+	}
+}

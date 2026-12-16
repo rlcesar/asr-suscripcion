@@ -1,0 +1,14 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "asr-suscripcion/formulario",
+	"title": "Suscripción a comunicados",
+	"category": "widgets",
+	"description": "Formulario de suscripción por correo a los comunicados de prensa (doble confirmación).",
+	"textdomain": "asr-suscripcion",
+	"supports": {
+		"html": false,
+		"multiple": true
+	},
+	"editorScript": "asr-suscripcion-editor"
+}

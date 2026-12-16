@@ -1,0 +1,19 @@
+# CLAUDE.md
+
+Plugin `asr-suscripcion` (ASR Racing): suscripción por correo a los comunicados con doble opt-in (RGPD), por idioma (ES `/`, EN `/en/`, WPML). Hito S del PLAN (S1, S2 y la parte de idioma de W12). El SMTP no es de este plugin: lo pone `asr-nucleo` (N4); aquí solo `wp_mail()` con remitente configurable.
+
+## Convenciones
+- Prefijo `asr_sus_` / `ASR_SUS_`, clases CSS `asr-sus-`, text domain `asr-suscripcion`. Comentarios y textos en castellano; EN en `languages/` (en_GB; regenerar con `wp i18n make-pot/make-mo/make-php`).
+- WPCS estricto: `phpcs -n` y `phpcs` desde la raíz. Sin build, sin recursos externos.
+- Cada cambio, una línea en `CHANGELOG.txt`.
+
+## Decisiones
+- La web se llama **Kumho Motorsport Europe** (lo que ve el suscriptor); el **responsable** es el ajuste `asr_sus_responsable` («ASR Tyres», pendiente de confirmar razón social, NIF y dirección).
+- Alta: REST pública `POST /wp-json/asr-sus/v1/alta`. Siempre la misma respuesta exista o no el email; errores solo de formato/casilla. Trampa `web`, tiempo mínimo `ms` (medido por JS, 3 s), 5 altas por hora y hash de IP (HMAC; la IP no se guarda), 10 min entre correos al mismo email. Un activo no recibe nada.
+- Token: 48 hex aleatorios, solo se guarda el SHA-256 (`token_hash`), caduca a los 7 días y se borra al confirmar.
+- Confirmación: `/suscripcion/confirmar/?t=` (regla de reescritura `asr_sus`, sin páginas en la BD). GET muestra un botón; el POST confirma (así un previsualizador de enlaces no confirma por la persona). Ruta pensada para añadir `baja` en S4.
+- Idioma: el de la página del formulario (hidden `data-idioma`, lista blanca es|en); `asr_sus_en_idioma()` cambia locale, gettext y WPML (`en-us`) para correos y página de confirmación.
+- Consentimiento: `texto_version` (ajuste `asr_sus_version_texto`), `idioma`, `fecha_alta` y `fecha_confirmacion`.
+
+## Pendiente (S3–S5)
+Envío de comunicados, baja y retención, privacidad (exportar/borrar), admin del listado. Página de privacidad EN (hoy el enlace cae a la ES si no hay traducción).

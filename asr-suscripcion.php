@@ -25,6 +25,11 @@ define( 'ASR_SUS_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 require_once ASR_SUS_PLUGIN_DIR . 'includes/ajustes.php';
 require_once ASR_SUS_PLUGIN_DIR . 'includes/idioma.php';
 require_once ASR_SUS_PLUGIN_DIR . 'includes/base-datos.php';
+require_once ASR_SUS_PLUGIN_DIR . 'includes/textos.php';
+require_once ASR_SUS_PLUGIN_DIR . 'includes/correos.php';
+require_once ASR_SUS_PLUGIN_DIR . 'includes/alta.php';
+require_once ASR_SUS_PLUGIN_DIR . 'includes/confirmacion.php';
+require_once ASR_SUS_PLUGIN_DIR . 'includes/formulario.php';
 
 register_activation_hook( __FILE__, 'asr_sus_activar' );
 register_deactivation_hook( __FILE__, 'flush_rewrite_rules' );

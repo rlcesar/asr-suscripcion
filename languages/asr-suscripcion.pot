@@ -1,0 +1,196 @@
+# Copyright (C) 2026 César Rodríguez López
+# This file is distributed under the same license as the ASR Racing — Suscripción a comunicados plugin.
+msgid ""
+msgstr ""
+"Project-Id-Version: ASR Racing — Suscripción a comunicados 0.1.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/asr-suscripcion\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-16T09:07:00+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: asr-suscripcion\n"
+
+#. Plugin Name of the plugin
+#: asr-suscripcion.php
+msgid "ASR Racing — Suscripción a comunicados"
+msgstr ""
+
+#. Description of the plugin
+#: asr-suscripcion.php
+msgid "Suscripción por correo a los comunicados de prensa de Kumho Motorsport Europe con doble confirmación (RGPD), por idioma."
+msgstr ""
+
+#. Author of the plugin
+#: asr-suscripcion.php
+msgid "César Rodríguez López"
+msgstr ""
+
+#: includes/ajustes.php:43
+msgid "Responsable del tratamiento"
+msgstr ""
+
+#: includes/ajustes.php:45
+msgid "Razón social que aparece en el pie legal del formulario."
+msgstr ""
+
+#: includes/ajustes.php:48
+msgid "NIF del responsable"
+msgstr ""
+
+#: includes/ajustes.php:53
+msgid "Dirección del responsable"
+msgstr ""
+
+#: includes/ajustes.php:58
+msgid "Nombre del remitente"
+msgstr ""
+
+#: includes/ajustes.php:63
+msgid "Correo del remitente"
+msgstr ""
+
+#: includes/ajustes.php:65
+msgid "Vacío: se usa el remitente por defecto de WordPress."
+msgstr ""
+
+#: includes/ajustes.php:68
+msgid "Versión del texto legal"
+msgstr ""
+
+#: includes/ajustes.php:70
+msgid "Súbela al cambiar el texto legal: se guarda con cada consentimiento."
+msgstr ""
+
+#: includes/ajustes.php:105
+msgid "Suscripción a comunicados"
+msgstr ""
+
+#: includes/ajustes.php:106
+msgid "Suscripción"
+msgstr ""
+
+#: includes/ajustes.php:139
+msgid "Al desinstalar"
+msgstr ""
+
+#: includes/ajustes.php:143
+msgid "Borrar también las tablas de suscriptores y envíos"
+msgstr ""
+
+#: includes/alta.php:107
+msgid "Te hemos enviado un correo para confirmar la suscripción. Hasta que lo confirmes no recibirás nada."
+msgstr ""
+
+#: includes/alta.php:111
+msgid "Escribe un correo electrónico válido."
+msgstr ""
+
+#: includes/alta.php:114
+msgid "Marca la casilla para poder suscribirte."
+msgstr ""
+
+#: includes/alta.php:118
+msgid "Demasiados intentos. Prueba de nuevo más tarde."
+msgstr ""
+
+#: includes/confirmacion.php:96
+msgid "Suscripción confirmada"
+msgstr ""
+
+#: includes/confirmacion.php:97
+msgid "Gracias. A partir de ahora recibirás los comunicados de prensa de Kumho Motorsport Europe."
+msgstr ""
+
+#: includes/confirmacion.php:99
+msgid "Confirma tu suscripción"
+msgstr ""
+
+#: includes/confirmacion.php:100
+msgid "Pulsa el botón para confirmar que quieres recibir los comunicados de prensa de Kumho Motorsport Europe."
+msgstr ""
+
+#: includes/confirmacion.php:102
+msgid "Enlace no válido"
+msgstr ""
+
+#: includes/confirmacion.php:103
+msgid "Este enlace ya se ha usado o ha caducado. Si quieres suscribirte, vuelve a rellenar el formulario."
+msgstr ""
+
+#: includes/confirmacion.php:122
+msgid "Confirmar suscripción"
+msgstr ""
+
+#: includes/confirmacion.php:125
+msgid "Ir a la web"
+msgstr ""
+
+#: includes/correos.php:57
+msgid "Confirma tu suscripción a los comunicados de Kumho Motorsport Europe"
+msgstr ""
+
+#. translators: 1: enlace de confirmación, 2: días de caducidad, 3: responsable, 4: política de privacidad.
+#: includes/correos.php:60
+#, php-format
+msgid ""
+"Hola:\n"
+"\n"
+"Se ha pedido recibir por correo los comunicados de prensa de Kumho Motorsport Europe con esta dirección.\n"
+"\n"
+"Para confirmar la suscripción, abre este enlace (caduca en %2$d días):\n"
+"\n"
+"%1$s\n"
+"\n"
+"Si no has sido tú, ignora este mensaje: no recibirás nada.\n"
+"\n"
+"Responsable: %3$s.\n"
+"Política de privacidad: %4$s"
+msgstr ""
+
+#: includes/formulario.php:52
+msgid "Correo electrónico"
+msgstr ""
+
+#: includes/formulario.php:56
+msgid "Medio (opcional)"
+msgstr ""
+
+#: includes/formulario.php:60
+msgid "No rellenes este campo"
+msgstr ""
+
+#: includes/formulario.php:68
+msgid "Suscribirme"
+msgstr ""
+
+#: includes/formulario.php:70
+msgid "Para suscribirte necesitas activar JavaScript."
+msgstr ""
+
+#: includes/textos.php:18
+msgid "Quiero recibir por correo los comunicados de prensa de Kumho Motorsport Europe."
+msgstr ""
+
+#: includes/textos.php:61
+msgid "política de privacidad"
+msgstr ""
+
+#. translators: 1: razón social del responsable, 2: enlace a la política de privacidad.
+#: includes/textos.php:68
+#, php-format
+msgid "Responsable: %1$s. Finalidad: enviarte los comunicados. Derechos e información en la %2$s."
+msgstr ""
+
+#: blocks/formulario/block.json
+msgctxt "block title"
+msgid "Suscripción a comunicados"
+msgstr ""
+
+#: blocks/formulario/block.json
+msgctxt "block description"
+msgid "Formulario de suscripción por correo a los comunicados de prensa (doble confirmación)."
+msgstr ""

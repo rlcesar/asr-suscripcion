@@ -1,0 +1,7 @@
+# Registro de cambios
+
+## [Sin publicar]
+
+## [0.1.0] - 2026-12-16
+- S1: tablas `asr_sus_suscriptores` y `asr_sus_envios` (dbDelta, versión de esquema 1), columna `idioma` es|en, ajustes (responsable «ASR Tyres» pendiente de confirmar, NIF, dirección, remitente, versión del texto legal) y desinstalación opcional de las tablas.
+- S2 + parte de idioma de W12: formulario (bloque `asr-suscripcion/formulario` y shortcode `[asr_suscripcion]`), endpoint REST `asr-sus/v1/alta` (campo trampa, tiempo mínimo, límite por hash de IP, misma respuesta exista o no el email), correo de confirmación con token de un solo uso (7 días) y página `/suscripcion/confirmar/` (con `/en/`). Textos ES base y EN (en_GB).
