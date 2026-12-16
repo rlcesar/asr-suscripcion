@@ -958,3 +958,16 @@ msgstr "Press release subscription"
 msgctxt "block description"
 msgid "Formulario de suscripción por correo a los comunicados de prensa (doble confirmación)."
 msgstr "Email subscription form for press releases (double opt-in)."
+
+#: includes/correo-comunicado.php
+#. translators: %s: fecha de la corrección.
+msgid "Corrección del %s"
+msgstr "Correction, %s"
+
+#: includes/correo-comunicado.php
+msgid "Este comunicado se ha corregido. Te enviamos la versión actualizada."
+msgstr "This press release has been corrected. Here is the updated version."
+
+#: includes/correo-comunicado.php
+msgid "Qué ha cambiado"
+msgstr "What has changed"

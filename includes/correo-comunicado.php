@@ -230,13 +230,13 @@ function asr_sus_html_comunicado( array $d ): string {
 		. '<br><a href="' . esc_url( $d['url_baja'] ) . '" class="t-l" style="color:#b01a20;text-decoration:underline">' . esc_html__( 'Darme de baja', 'asr-suscripcion' ) . '</a> &middot; ' . $pol
 		. '<br>' . esc_html__( '¿Prefieres recibirlos en otro idioma? Responde a este correo.', 'asr-suscripcion' );
 
-	return '<!doctype html><html lang="' . esc_attr( $d['idioma'] ) . '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="supported-color-schemes" content="light dark"><title>' . esc_html( $d['titular'] ) . '</title><style>' . asr_sus_css_correo() . '</style></head>'
+	return '<!doctype html><html lang="' . esc_attr( $d['idioma'] ) . '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="supported-color-schemes" content="light dark"><title>' . esc_html( $d['titular'] ) . '</title><style>' . asr_sus_css_correo() . ( isset( $d['correccion'] ) ? asr_sus_css_aviso_correccion() : '' ) . '</style></head>'
 		. '<body class="bg-o" style="margin:0;padding:0;background-color:#f3f2ef"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="bg-o" bgcolor="#f3f2ef" style="background-color:#f3f2ef"><tr><td align="center" style="padding:0">'
 		. '<div style="display:none;max-height:0;overflow:hidden;font-size:1px;line-height:1px;color:#f3f2ef">' . esc_html( $d['preheader'] ) . '</div>'
 		. '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;width:100%">'
 		. asr_sus_html_cabecera_correo( $d['url_inicio'] )
 		. '<tr><td class="bg-c" bgcolor="#ffffff" style="background-color:#ffffff;padding:0"><img src="' . esc_url( $d['foto']['url'] ) . '" width="600" alt="' . esc_attr( $d['foto']['alt'] ) . '" style="display:block;width:100%;max-width:600px;height:auto;border:0;background-color:#0b0b0c;color:#ffffff;font-family:' . $f . ';font-size:14px">'
-		. '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td class="px" style="padding:36px 36px">' . $meta
+		. '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td class="px" style="padding:36px 36px">' . ( isset( $d['correccion'] ) ? asr_sus_html_aviso_correccion( $d['correccion'] ) : '' ) . $meta
 		. '<h1 class="t-i h1" style="font-family:' . $t . ';font-weight:900;text-transform:uppercase;letter-spacing:.5px;color:#111111;margin:0;font-size:36px;line-height:38px">' . esc_html( $d['titular'] ) . '</h1>'
 		. $cuerpo . asr_sus_html_espacio( 14 ) . $botones . '</td></tr></table></td></tr>'
 		. '<tr><td class="px t-p" style="padding:20px 36px 28px;font-family:' . $f . ';font-size:13px;line-height:20px;color:#4a4d54">' . $pie . '</td></tr>'
@@ -253,6 +253,10 @@ function asr_sus_texto_comunicado( array $d ): string {
 	$l   = array();
 	$l[] = 'KUMHO MOTORSPORT EUROPE';
 	$l[] = '';
+	if ( isset( $d['correccion'] ) ) {
+		$l[] = asr_sus_texto_aviso_correccion( $d['correccion'] );
+		$l[] = '';
+	}
 	if ( '' !== $d['meta'] ) {
 		$l[] = $d['meta'];
 	}
@@ -303,19 +307,24 @@ function asr_sus_cabeceras_comunicado( string $url_baja ): array {
 /**
  * Construye asunto, HTML, texto y cabeceras del comunicado en el idioma dado.
  *
- * @param WP_Post $post          Comunicado.
- * @param string  $idioma        `es` o `en`.
- * @param int     $suscriptor_id ID del suscriptor (0 si no hay alta).
- * @param int     $revision      0 = original; N = corrección N (asunto marcado; la nota llega en S6e).
+ * @param WP_Post           $post          Comunicado.
+ * @param string            $idioma        `es` o `en`.
+ * @param int               $suscriptor_id ID del suscriptor (0 si no hay alta).
+ * @param object|array|null $correccion Fila de la corrección (null = envío original; no cambia nada).
  * @return array{asunto:string, html:string, texto:string, cabeceras:string[]}
  */
-function asr_sus_construir_comunicado( WP_Post $post, string $idioma, int $suscriptor_id, int $revision = 0 ): array {
+function asr_sus_construir_comunicado( WP_Post $post, string $idioma, int $suscriptor_id, $correccion = null ): array {
 	return asr_sus_en_idioma(
 		$idioma,
-		static function () use ( $post, $suscriptor_id, $revision, $idioma ): array {
+		static function () use ( $post, $suscriptor_id, $correccion, $idioma ): array {
 			$d = asr_sus_datos_correo( $post, $suscriptor_id );
+			if ( null !== $correccion ) {
+				$d['correccion'] = asr_sus_datos_aviso_correccion( (object) (array) $correccion, $idioma );
+				$resumen         = trim( (string) preg_replace( '/\s+/u', ' ', $d['correccion']['nota'] ) );
+				$d['preheader']  = mb_strlen( $resumen ) > 110 ? mb_substr( $resumen, 0, 110 ) . '…' : $resumen;
+			}
 			return array(
-				'asunto'    => $revision > 0 ? asr_sus_asunto_correccion( $d['titular'], $idioma ) : str_replace( array( "\r", "\n" ), ' ', $d['titular'] ),
+				'asunto'    => null !== $correccion ? asr_sus_asunto_correccion( $d['titular'], $idioma ) : str_replace( array( "\r", "\n" ), ' ', $d['titular'] ),
 				'html'      => asr_sus_html_comunicado( $d ),
 				'texto'     => asr_sus_texto_comunicado( $d ),
 				'cabeceras' => asr_sus_cabeceras_comunicado( $d['url_baja'] ),
@@ -327,16 +336,16 @@ function asr_sus_construir_comunicado( WP_Post $post, string $idioma, int $suscr
 /**
  * Envía un comunicado a una dirección (HTML + texto plano).
  *
- * @param WP_Post $post          Comunicado.
- * @param string  $email         Destinatario.
- * @param string  $idioma        `es` o `en`.
- * @param int     $suscriptor_id ID del suscriptor (0 si no hay alta).
- * @param string  $error         Salida: motivo del fallo, sin el email.
- * @param int     $revision      0 = original; N = corrección N (S6e añade la nota).
+ * @param WP_Post           $post          Comunicado.
+ * @param string            $email         Destinatario.
+ * @param string            $idioma        `es` o `en`.
+ * @param int               $suscriptor_id ID del suscriptor (0 si no hay alta).
+ * @param string            $error         Salida: motivo del fallo, sin el email.
+ * @param object|array|null $correccion Fila de la corrección (null = envío original).
  * @return bool
  */
-function asr_sus_enviar_comunicado( WP_Post $post, string $email, string $idioma, int $suscriptor_id, string &$error = '', int $revision = 0 ): bool {
-	$c = asr_sus_construir_comunicado( $post, $idioma, $suscriptor_id, $revision );
+function asr_sus_enviar_comunicado( WP_Post $post, string $email, string $idioma, int $suscriptor_id, string &$error = '', $correccion = null ): bool {
+	$c = asr_sus_construir_comunicado( $post, $idioma, $suscriptor_id, $correccion );
 
 	$alterno = static function ( $phpmailer ) use ( $c ): void {
 		$phpmailer->AltBody = $c['texto'];// phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- propiedad de PHPMailer.
@@ -362,4 +371,94 @@ function asr_sus_enviar_comunicado( WP_Post $post, string $email, string $idioma
 		$error = 'wp_mail';
 	}
 	return (bool) $ok;
+}
+
+/**
+ * Fecha del aviso de corrección según el idioma (sin depender del paquete de idioma de WP).
+ *
+ * @param int    $ts     Marca de tiempo UTC.
+ * @param string $idioma `es` o `en`.
+ * @return string `16/12/2026` o `16 December 2026`.
+ */
+function asr_sus_fecha_aviso_correccion( int $ts, string $idioma ): string {
+	$f = ( new DateTimeImmutable( '@' . $ts ) )->setTimezone( wp_timezone() );
+	if ( 'en' === $idioma ) {
+		$meses = array( 'January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December' );
+		return $f->format( 'j' ) . ' ' . $meses[ (int) $f->format( 'n' ) - 1 ] . ' ' . $f->format( 'Y' );
+	}
+	return $f->format( 'd/m/Y' );
+}
+
+/**
+ * Datos del aviso de una corrección (texto ya en el idioma activo, SIN escapar:
+ * cada salida escapa la suya). Llamar dentro de asr_sus_en_idioma().
+ *
+ * @param object $corr   Fila de la corrección (nota, cambios, fecha_creacion).
+ * @param string $idioma `es` o `en`.
+ * @return array{titulo:string, intro:string, nota:string, cambios:string, etiqueta_cambios:string}
+ */
+function asr_sus_datos_aviso_correccion( object $corr, string $idioma ): array {
+	$ts     = (int) strtotime( (string) ( $corr->fecha_creacion ?? '' ) . ' UTC' );
+	$fecha  = asr_sus_fecha_aviso_correccion( $ts > 0 ? $ts : time(), $idioma );
+	$limpio = static fn( $v ): string => trim( str_replace( "\r", '', (string) wp_check_invalid_utf8( (string) $v, true ) ) );
+	return array(
+		/* translators: %s: fecha de la corrección. */
+		'titulo'           => sprintf( __( 'Corrección del %s', 'asr-suscripcion' ), $fecha ),
+		'intro'            => __( 'Este comunicado se ha corregido. Te enviamos la versión actualizada.', 'asr-suscripcion' ),
+		'nota'             => $limpio( $corr->nota ?? '' ),
+		'cambios'          => $limpio( $corr->cambios ?? '' ),
+		'etiqueta_cambios' => __( 'Qué ha cambiado', 'asr-suscripcion' ),
+	);
+}
+
+/**
+ * CSS extra del aviso de corrección (modo oscuro), solo en correos de corrección.
+ *
+ * @return string
+ */
+function asr_sus_css_aviso_correccion(): string {
+	return '@media (prefers-color-scheme: dark){.bg-av{background-color:#2a1819!important}.bd-av{border-left-color:#ff6a6f!important}}';
+}
+
+/**
+ * Aviso destacado de corrección (tabla, sin imágenes). Todo escapado; la nota
+ * y los cambios son texto libre: `esc_html` y después `nl2br`.
+ *
+ * @param array<string, string> $a Datos de asr_sus_datos_aviso_correccion().
+ * @return string
+ */
+function asr_sus_html_aviso_correccion( array $a ): string {
+	$f      = ASR_SUS_FUENTE;
+	$cambio = '' !== $a['cambios']
+		? '<p class="t-i" style="margin:14px 0 4px;font-family:' . $f . ';font-size:13px;line-height:19px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:#111111">' . esc_html( $a['etiqueta_cambios'] ) . '</p>'
+		. '<p class="t-2" style="margin:0;font-family:' . $f . ';font-size:16px;line-height:24px;color:#2b2d31">' . nl2br( esc_html( $a['cambios'] ), false ) . '</p>'
+		: '';
+	return '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 24px"><tr><td class="bd-av bg-av" bgcolor="#fbeeee" style="background-color:#fbeeee;border-left:6px solid #b01a20;padding:16px 18px">'
+		. '<p class="t-l" style="margin:0 0 8px;font-family:' . $f . ';font-size:13px;line-height:19px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:#b01a20">' . esc_html( $a['titulo'] ) . '</p>'
+		. '<p class="t-i" style="margin:0 0 10px;font-family:' . $f . ';font-size:16px;line-height:24px;font-weight:700;color:#111111">' . esc_html( $a['intro'] ) . '</p>'
+		. '<p class="t-2" style="margin:0;font-family:' . $f . ';font-size:16px;line-height:24px;color:#2b2d31">' . nl2br( esc_html( $a['nota'] ), false ) . '</p>'
+		. $cambio
+		. '</td></tr></table>';
+}
+
+/**
+ * Aviso de corrección en texto plano, entre líneas separadoras.
+ *
+ * @param array<string, string> $a Datos de asr_sus_datos_aviso_correccion().
+ * @return string
+ */
+function asr_sus_texto_aviso_correccion( array $a ): string {
+	$l   = array();
+	$l[] = '==========';
+	$l[] = mb_strtoupper( $a['titulo'] );
+	$l[] = $a['intro'];
+	$l[] = '';
+	$l[] = $a['nota'];
+	if ( '' !== $a['cambios'] ) {
+		$l[] = '';
+		$l[] = mb_strtoupper( $a['etiqueta_cambios'] ) . ':';
+		$l[] = $a['cambios'];
+	}
+	$l[] = '==========';
+	return implode( "\n", $l );
 }

@@ -328,6 +328,7 @@ function asr_sus_enviar_fila( object $fila ): void {
 			return;
 		}
 		$revision = (int) $fila->revision;
+		$corr     = null;
 		if ( $revision > 0 ) {
 			// Una corrección cancelada (o desaparecida) no envía nada más.
 			$corr = asr_sus_correccion_de( (int) $fila->comunicado_id, $revision );
@@ -343,7 +344,7 @@ function asr_sus_enviar_fila( object $fila ): void {
 				return;
 			}
 		}
-		$ok = asr_sus_enviar_comunicado( $post, (string) $fila->email, (string) $fila->idioma, (int) $fila->suscriptor_id, $error, $revision );
+		$ok = asr_sus_enviar_comunicado( $post, (string) $fila->email, (string) $fila->idioma, (int) $fila->suscriptor_id, $error, $corr );
 	} catch ( Throwable $e ) {
 		$ok    = false;
 		$error = get_class( $e ) . ': ' . str_ireplace( (string) $fila->email, '[email]', $e->getMessage() );
