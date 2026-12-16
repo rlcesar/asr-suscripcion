@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-const ASR_SUS_ESQUEMA = 1;
+const ASR_SUS_ESQUEMA = 2;
 
 /**
  * Nombre de la tabla de suscriptores.
@@ -77,9 +77,11 @@ function asr_sus_instalar_esquema(): void {
 			estado varchar(10) NOT NULL DEFAULT 'pendiente',
 			intentos smallint(5) unsigned NOT NULL DEFAULT 0,
 			fecha_envio datetime DEFAULT NULL,
+			proximo_intento datetime DEFAULT NULL,
+			ultimo_error varchar(80) NOT NULL DEFAULT '',
 			PRIMARY KEY  (id),
 			UNIQUE KEY comunicado_suscriptor (comunicado_id,suscriptor_id),
-			KEY estado (estado)
+			KEY estado_intento (estado,proximo_intento)
 		) {$cotejamiento};"
 	);
 

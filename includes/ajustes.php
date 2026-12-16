@@ -4,6 +4,7 @@
  *
  * Opciones: asr_sus_responsable, asr_sus_responsable_nif, asr_sus_responsable_direccion,
  * asr_sus_remitente_nombre, asr_sus_remitente_email, asr_sus_version_texto,
+ * asr_sus_lote_tamano, asr_sus_lote_pausa (envío por lotes, S3),
  * asr_sus_borrar_al_desinstalar. El SMTP lo pondrá asr-nucleo (N4): aquí solo wp_mail().
  *
  * @package Asr_Suscripcion
@@ -29,6 +30,8 @@ function asr_sus_ajuste( string $clave ): string {
 		'version_texto'         => '1',
 		'proxies_confianza'     => '',
 		'tope_global'           => '60',
+		'lote_tamano'           => '20',
+		'lote_pausa'            => '5',
 	);
 	$valor    = get_option( 'asr_sus_' . $clave, $defectos[ $clave ] ?? '' );
 	return is_string( $valor ) ? $valor : '';
@@ -81,6 +84,16 @@ function asr_sus_campos_ajustes(): array {
 			'tipo'     => 'number',
 			'ayuda'    => __( 'Límite total de altas por hora, para frenar el envío masivo de correos de confirmación.', 'asr-suscripcion' ),
 		),
+		'lote_tamano'           => array(
+			'etiqueta' => __( 'Correos por lote', 'asr-suscripcion' ),
+			'tipo'     => 'number',
+			'ayuda'    => __( 'Cuántos comunicados se envían de una vez (1–500). Valor provisional: se recalculará con los límites de correo del hosting, hoy sin confirmar.', 'asr-suscripcion' ),
+		),
+		'lote_pausa'            => array(
+			'etiqueta' => __( 'Pausa entre lotes (minutos)', 'asr-suscripcion' ),
+			'tipo'     => 'number',
+			'ayuda'    => __( 'Espera entre un lote y el siguiente (1–120). Valor provisional, igual que el tamaño del lote.', 'asr-suscripcion' ),
+		),
 	);
 }
 
@@ -93,7 +106,7 @@ add_action(
 				'asr_sus_' . $clave,
 				array(
 					'type'              => 'string',
-					'sanitize_callback' => 'remitente_email' === $clave ? 'sanitize_email' : ( 'tope_global' === $clave ? 'absint' : ( 'proxies_confianza' === $clave ? 'asr_sus_sanear_proxies' : 'sanitize_text_field' ) ),
+					'sanitize_callback' => 'remitente_email' === $clave ? 'sanitize_email' : ( in_array( $clave, array( 'tope_global', 'lote_tamano', 'lote_pausa' ), true ) ? 'absint' : ( 'proxies_confianza' === $clave ? 'asr_sus_sanear_proxies' : 'sanitize_text_field' ) ),
 					'default'           => '',
 				)
 			);
@@ -192,4 +205,16 @@ function asr_sus_pagina_ajustes(): void {
 		</form>
 	</div>
 	<?php
+}
+
+/**
+ * Tamaño de lote del envío (1–500) y pausa entre lotes en segundos (60–7200).
+ *
+ * @return array{tamano:int, pausa:int}
+ */
+function asr_sus_ajustes_lote(): array {
+	return array(
+		'tamano' => max( 1, min( 500, (int) asr_sus_ajuste( 'lote_tamano' ) ) ),
+		'pausa'  => max( 1, min( 120, (int) asr_sus_ajuste( 'lote_pausa' ) ) ) * MINUTE_IN_SECONDS,
+	);
 }
