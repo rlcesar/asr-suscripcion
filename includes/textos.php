@@ -10,15 +10,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Texto de la casilla de consentimiento.
- *
- * @return string
- */
-function asr_sus_texto_casilla(): string {
-	return __( 'Quiero recibir por correo los comunicados de prensa de Kumho Motorsport Europe.', 'asr-suscripcion' );
-}
-
-/**
  * URL de la página de privacidad en el idioma actual (WPML), o cadena vacía.
  *
  * @return string
@@ -52,7 +43,8 @@ function asr_sus_responsable_linea(): string {
 }
 
 /**
- * Pie legal del formulario, en HTML seguro (con el enlace a la privacidad).
+ * Texto informativo bajo el botón, en HTML seguro (con el enlace a la privacidad,
+ * o sin enlace si no existe la página). NIF y dirección solo si están configurados.
  *
  * @return string
  */
@@ -65,14 +57,14 @@ function asr_sus_pie_legal_html(): string {
 
 	return sprintf(
 		/* translators: 1: razón social del responsable, 2: enlace a la política de privacidad. */
-		esc_html__( 'Responsable: %1$s. Finalidad: enviarte los comunicados. Derechos e información en la %2$s.', 'asr-suscripcion' ),
+		esc_html__( 'Al suscribirte, recibirás por correo los comunicados de prensa de Kumho Motorsport Europe. Responsable: %1$s. Finalidad: enviarte los comunicados. Derechos e información en la %2$s.', 'asr-suscripcion' ),
 		esc_html( asr_sus_responsable_linea() ),
 		$enlace // Ya escapado arriba.
 	);
 }
 
 /**
- * Versión del texto legal vigente (se guarda con cada consentimiento).
+ * Versión del texto legal vigente (se guarda con cada alta).
  *
  * @return string
  */

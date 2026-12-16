@@ -60,12 +60,8 @@ function asr_sus_render_formulario(): string {
 			<label for="<?php echo esc_attr( $p ); ?>web"><?php esc_html_e( 'No rellenes este campo', 'asr-suscripcion' ); ?></label>
 			<input type="text" id="<?php echo esc_attr( $p ); ?>web" name="web" tabindex="-1" autocomplete="off">
 		</div>
-		<div class="asr-sus-campo asr-sus-casilla">
-			<input type="checkbox" id="<?php echo esc_attr( $p ); ?>consentimiento" name="consentimiento" value="1" required>
-			<label for="<?php echo esc_attr( $p ); ?>consentimiento"><?php echo esc_html( asr_sus_texto_casilla() ); ?></label>
-		</div>
-		<p class="asr-sus-legal"><?php echo wp_kses( asr_sus_pie_legal_html(), array( 'a' => array( 'href' => array() ) ) ); ?></p>
-		<button type="submit" class="asr-sus-boton"><?php esc_html_e( 'Suscribirme', 'asr-suscripcion' ); ?></button>
+		<button type="submit" class="asr-sus-boton" aria-describedby="<?php echo esc_attr( $p ); ?>legal"><?php esc_html_e( 'Suscribirme', 'asr-suscripcion' ); ?></button>
+		<p class="asr-sus-legal" id="<?php echo esc_attr( $p ); ?>legal"><?php echo wp_kses( asr_sus_pie_legal_html(), array( 'a' => array( 'href' => array() ) ) ); ?></p>
 		<p class="asr-sus-estado" role="status" aria-live="polite" data-asr-sus-estado></p>
 		<noscript><p class="asr-sus-legal"><?php esc_html_e( 'Para suscribirte necesitas activar JavaScript.', 'asr-suscripcion' ); ?></p></noscript>
 	</form>

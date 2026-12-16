@@ -2,16 +2,16 @@
 # This file is distributed under the same license as the ASR Racing — Suscripción a comunicados plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: ASR Racing — Suscripción a comunicados 0.1.0\n"
+"Project-Id-Version: ASR Racing — Suscripción a comunicados 0.5.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/asr-suscripcion\n"
-"POT-Creation-Date: 2026-12-16T10:33:45+00:00\n"
-"PO-Revision-Date: 2026-12-16T09:30:00+00:00\n"
 "Last-Translator: ASR Racing\n"
 "Language-Team: English (UK)\n"
 "Language: en_GB\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-16T10:47:04+00:00\n"
+"PO-Revision-Date: 2026-12-16T12:00:00+00:00\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: asr-suscripcion\n"
 
@@ -78,19 +78,24 @@ msgstr "Sending status of each press release"
 msgid "Comunicado"
 msgstr "Press release"
 
-#: includes/admin-envios.php:195 includes/admin-exportar.php:128
-#: includes/admin-suscriptores.php:440 includes/class-asr-sus-lista.php:53
+#: includes/admin-envios.php:195
+#: includes/admin-exportar.php:128
+#: includes/admin-suscriptores.php:440
+#: includes/class-asr-sus-lista.php:53
 #: includes/retencion.php:289
 msgid "Idioma"
 msgstr "Language"
 
-#: includes/admin-envios.php:196 includes/admin-exportar.php:121
-#: includes/admin.php:362 includes/class-asr-sus-lista.php:54
+#: includes/admin-envios.php:196
+#: includes/admin-exportar.php:121
+#: includes/admin.php:362
+#: includes/class-asr-sus-lista.php:54
 #: includes/retencion.php:288
 msgid "Estado"
 msgstr "Status"
 
-#: includes/admin-envios.php:197 includes/admin.php:316
+#: includes/admin-envios.php:197
+#: includes/admin.php:316
 msgid "Pendientes"
 msgstr "Pending"
 
@@ -122,7 +127,8 @@ msgstr "Export to CSV"
 msgid "Exporta con el estado y el idioma elegidos. No incluye la referencia del consentimiento. Cada exportación queda registrada (quién y cuándo)."
 msgstr "Exports with the chosen status and language. It does not include the consent reference. Each export is logged (who and when)."
 
-#: includes/admin-exportar.php:123 includes/admin-exportar.php:130
+#: includes/admin-exportar.php:123
+#: includes/admin-exportar.php:130
 #: includes/class-asr-sus-lista.php:154
 msgid "Todos"
 msgstr "All"
@@ -149,7 +155,8 @@ msgstr "Active"
 msgid "Pendiente"
 msgstr "Pending"
 
-#: includes/admin-suscriptores.php:96 includes/class-asr-sus-lista.php:59
+#: includes/admin-suscriptores.php:96
+#: includes/class-asr-sus-lista.php:59
 msgid "Baja"
 msgstr "Unsubscribed"
 
@@ -163,7 +170,8 @@ msgstr "Invalid action."
 msgid "¿Dar de baja a %d suscriptor(es)? Se guardará solo la huella en la lista de supresión y se borrarán sus datos."
 msgstr "Unsubscribe %d subscriber(s)? Only the fingerprint is kept in the suppression list and their data is deleted."
 
-#: includes/admin-suscriptores.php:342 includes/class-asr-sus-lista.php:109
+#: includes/admin-suscriptores.php:342
+#: includes/class-asr-sus-lista.php:109
 #: includes/class-asr-sus-lista.php:193
 msgid "Dar de baja"
 msgstr "Unsubscribe"
@@ -174,7 +182,8 @@ msgstr "Unsubscribe"
 msgid "¿Borrar definitivamente a %d suscriptor(es) y sus registros de envío? No se puede deshacer."
 msgstr "Permanently delete %d subscriber(s) and their sending records? This cannot be undone."
 
-#: includes/admin-suscriptores.php:347 includes/class-asr-sus-lista.php:111
+#: includes/admin-suscriptores.php:347
+#: includes/class-asr-sus-lista.php:111
 msgid "Borrar definitivamente"
 msgstr "Delete permanently"
 
@@ -184,12 +193,14 @@ msgstr "Delete permanently"
 msgid "¿Reenviar la confirmación a %1$d pendiente(s)? Se respeta la espera de 10 minutos entre correos y salen como mucho %2$d por vez."
 msgstr "Resend the confirmation to %1$d pending subscriber(s)? The 10-minute wait between emails is respected and at most %2$d go out at a time."
 
-#: includes/admin-suscriptores.php:352 includes/class-asr-sus-lista.php:110
+#: includes/admin-suscriptores.php:352
+#: includes/class-asr-sus-lista.php:110
 #: includes/class-asr-sus-lista.php:190
 msgid "Reenviar confirmación"
 msgstr "Resend confirmation"
 
-#: includes/admin-suscriptores.php:356 includes/admin.php:160
+#: includes/admin-suscriptores.php:356
+#: includes/admin.php:160
 msgid "No se ha seleccionado ningún suscriptor."
 msgstr "No subscriber selected."
 
@@ -213,16 +224,19 @@ msgstr "Add a subscriber manually"
 msgid "Solo si ya tienes su consentimiento verificado (por ejemplo, un correo guardado). Se añade como activo, con origen «manual». No se envía ningún correo."
 msgstr "Only if you already have their verified consent (for example, a saved email). They are added as active, with origin “manual”. No email is sent."
 
-#: includes/admin-suscriptores.php:432 includes/class-asr-sus-lista.php:51
+#: includes/admin-suscriptores.php:432
+#: includes/class-asr-sus-lista.php:51
 msgid "Correo"
 msgstr "Email"
 
-#: includes/admin-suscriptores.php:436 includes/class-asr-sus-lista.php:52
+#: includes/admin-suscriptores.php:436
+#: includes/class-asr-sus-lista.php:52
 #: includes/retencion.php:287
 msgid "Medio"
 msgstr "Media outlet"
 
-#: includes/admin-suscriptores.php:449 includes/retencion.php:295
+#: includes/admin-suscriptores.php:449
+#: includes/retencion.php:295
 msgid "Referencia del consentimiento"
 msgstr "Consent reference"
 
@@ -246,7 +260,8 @@ msgstr "Add active subscriber"
 msgid "Resumen"
 msgstr "Summary"
 
-#: includes/admin.php:24 includes/admin.php:358
+#: includes/admin.php:24
+#: includes/admin.php:358
 msgid "Suscriptores"
 msgstr "Subscribers"
 
@@ -262,13 +277,17 @@ msgstr "Settings"
 msgid "No tienes permiso para hacer esto."
 msgstr "You do not have permission to do this."
 
-#: includes/admin.php:75 includes/admin.php:199 includes/retencion.php:255
-#: includes/retencion.php:265 includes/retencion.php:311
+#: includes/admin.php:75
+#: includes/admin.php:199
+#: includes/retencion.php:255
+#: includes/retencion.php:265
+#: includes/retencion.php:311
 #: includes/retencion.php:319
 msgid "Suscripción a comunicados"
 msgstr "Press release subscription"
 
-#: includes/admin.php:76 includes/baja.php:217
+#: includes/admin.php:76
+#: includes/baja.php:217
 msgid "Suscripción"
 msgstr "Subscription"
 
@@ -468,8 +487,8 @@ msgid "Versión del texto legal"
 msgstr "Legal text version"
 
 #: includes/ajustes.php:78
-msgid "Súbela al cambiar el texto legal: se guarda con cada consentimiento."
-msgstr "Increase it when the legal text changes: it is stored with each consent."
+msgid "Súbela al cambiar el texto legal: se guarda con cada alta."
+msgstr "Increase it when the legal text changes: it is stored with each sign-up."
 
 #: includes/ajustes.php:81
 msgid "Proxies de confianza"
@@ -525,23 +544,21 @@ msgstr "After that period, finished send rows (sent, error or skipped) are delet
 msgid "Proxies descartados por no ser válidos: %s"
 msgstr "Proxies discarded as invalid: %s"
 
-#: includes/alta.php:204
+#: includes/alta.php:203
 msgid "Te hemos enviado un correo para confirmar la suscripción. Hasta que lo confirmes no recibirás nada."
 msgstr "We have sent you an email to confirm your subscription. You will not receive anything until you confirm it."
 
-#: includes/alta.php:208 includes/baja.php:208
+#: includes/alta.php:207
+#: includes/baja.php:208
 msgid "Escribe un correo electrónico válido."
 msgstr "Enter a valid email address."
 
 #: includes/alta.php:211
-msgid "Marca la casilla para poder suscribirte."
-msgstr "Tick the box to subscribe."
-
-#: includes/alta.php:215
 msgid "Demasiados intentos. Prueba de nuevo más tarde."
 msgstr "Too many attempts. Please try again later."
 
-#: includes/baja.php:189 includes/correo-baja.php:72
+#: includes/baja.php:189
+#: includes/correo-baja.php:72
 msgid "Te has dado de baja"
 msgstr "You've unsubscribed"
 
@@ -574,8 +591,10 @@ msgid "Prueba de nuevo más tarde."
 msgstr "Please try again later."
 
 #. translators: %s: responsable del tratamiento.
-#: includes/baja.php:206 includes/baja.php:225
-#: includes/correo-comunicado.php:230 includes/correo-comunicado.php:276
+#: includes/baja.php:206
+#: includes/baja.php:225
+#: includes/correo-comunicado.php:230
+#: includes/correo-comunicado.php:276
 msgid "Darme de baja"
 msgstr "Unsubscribe"
 
@@ -583,7 +602,8 @@ msgstr "Unsubscribe"
 msgid "Escribe tu correo y, si está suscrito, te enviaremos un enlace para darte de baja."
 msgstr "Enter your email and, if it is subscribed, we will send you a link to unsubscribe."
 
-#: includes/baja.php:211 includes/confirmacion.php:118
+#: includes/baja.php:211
+#: includes/confirmacion.php:118
 msgid "Enlace no válido"
 msgstr "Invalid link"
 
@@ -591,11 +611,14 @@ msgstr "Invalid link"
 msgid "Este enlace no es válido o ya no funciona. Si quieres darte de baja, pide un enlace nuevo con tu correo."
 msgstr "This link is not valid or no longer works. To unsubscribe, request a new link with your email."
 
-#: includes/baja.php:230 includes/formulario.php:52 includes/retencion.php:286
+#: includes/baja.php:230
+#: includes/formulario.php:52
+#: includes/retencion.php:286
 msgid "Correo electrónico"
 msgstr "Email address"
 
-#: includes/baja.php:234 includes/formulario.php:60
+#: includes/baja.php:234
+#: includes/formulario.php:60
 msgid "No rellenes este campo"
 msgstr "Leave this field empty"
 
@@ -603,12 +626,15 @@ msgstr "Leave this field empty"
 msgid "Enviar enlace de baja"
 msgstr "Send unsubscribe link"
 
-#: includes/baja.php:241 includes/correo-baja.php:53
+#: includes/baja.php:241
+#: includes/correo-baja.php:53
 #: includes/correo-baja.php:84
 msgid "Volver a suscribirme"
 msgstr "Subscribe again"
 
-#: includes/baja.php:244 includes/baja.php:249 includes/confirmacion.php:131
+#: includes/baja.php:244
+#: includes/baja.php:249
+#: includes/confirmacion.php:131
 msgid "Ir a la web"
 msgstr "Go to the website"
 
@@ -682,15 +708,18 @@ msgstr "This link has already been used or has expired. If you want to subscribe
 msgid "Confirmar suscripción"
 msgstr "Confirm subscription"
 
-#: includes/correo-baja.php:50 includes/correo-baja.php:81
+#: includes/correo-baja.php:50
+#: includes/correo-baja.php:81
 msgid "Hemos eliminado esta dirección de la lista de comunicados de Kumho Motorsport Europe. No recibirás más correos."
 msgstr "We have removed this address from the Kumho Motorsport Europe press release list. You will not receive any more emails."
 
-#: includes/correo-baja.php:51 includes/correo-baja.php:82
+#: includes/correo-baja.php:51
+#: includes/correo-baja.php:82
 msgid "¿Ha sido un error? Puedes volver a suscribirte cuando quieras desde la web."
 msgstr "Was it a mistake? You can subscribe again at any time from the website."
 
-#: includes/correo-baja.php:55 includes/correo-baja.php:86
+#: includes/correo-baja.php:55
+#: includes/correo-baja.php:86
 msgid "Si no fuiste tú quien se dio de baja, no tienes que hacer nada."
 msgstr "If you didn't unsubscribe, you don't need to do anything."
 
@@ -719,16 +748,7 @@ msgid ""
 "%s\n"
 "\n"
 "Si no has sido tú, ignora este mensaje: seguirás suscrito."
-msgstr ""
-"Hello,\n"
-"\n"
-"A link has been requested to stop receiving Kumho Motorsport Europe press releases with this address.\n"
-"\n"
-"To unsubscribe, open this link:\n"
-"\n"
-"%s\n"
-"\n"
-"If it wasn't you, ignore this message: you will stay subscribed."
+msgstr "Hello,\n\nA link has been requested to stop receiving Kumho Motorsport Europe press releases with this address.\n\nTo unsubscribe, open this link:\n\n%s\n\nIf it wasn't you, ignore this message: you will stay subscribed."
 
 #: includes/correo-comunicado.php:108
 msgid "Kumho Motorsport Europe"
@@ -738,30 +758,36 @@ msgstr "Kumho Motorsport Europe"
 msgid "ASR Tyres & Motorsport"
 msgstr "ASR Tyres & Motorsport"
 
-#: includes/correo-comunicado.php:216 includes/correo-comunicado.php:266
+#: includes/correo-comunicado.php:216
+#: includes/correo-comunicado.php:266
 msgid "Ver la galería"
 msgstr "View the gallery"
 
-#: includes/correo-comunicado.php:218 includes/correo-comunicado.php:268
+#: includes/correo-comunicado.php:218
+#: includes/correo-comunicado.php:268
 msgid "Leer el comunicado en la web"
 msgstr "Read the press release on the website"
 
-#: includes/correo-comunicado.php:225 includes/correo-comunicado.php:226
+#: includes/correo-comunicado.php:225
+#: includes/correo-comunicado.php:226
 #: includes/correo-comunicado.php:278
 msgid "Política de privacidad"
 msgstr "Privacy policy"
 
-#: includes/correo-comunicado.php:228 includes/correo-comunicado.php:271
+#: includes/correo-comunicado.php:228
+#: includes/correo-comunicado.php:271
 msgid "Recibes este correo porque te suscribiste a los comunicados de Kumho Motorsport Europe."
 msgstr "You are receiving this email because you subscribed to Kumho Motorsport Europe press releases."
 
 #. translators: %s: responsable del tratamiento.
-#: includes/correo-comunicado.php:229 includes/correo-comunicado.php:274
+#: includes/correo-comunicado.php:229
+#: includes/correo-comunicado.php:274
 #, php-format
 msgid "Responsable del tratamiento: %s."
 msgstr "Data controller: %s."
 
-#: includes/correo-comunicado.php:231 includes/correo-comunicado.php:280
+#: includes/correo-comunicado.php:231
+#: includes/correo-comunicado.php:280
 msgid "¿Prefieres recibirlos en otro idioma? Responde a este correo."
 msgstr "Prefer to receive them in another language? Reply to this email."
 
@@ -777,25 +803,14 @@ msgid ""
 "\n"
 "Se ha pedido recibir por correo los comunicados de prensa de Kumho Motorsport Europe con esta dirección.\n"
 "\n"
-"Para confirmar la suscripción, abre este enlace (caduca en %2$d días):\n"
+"Para confirmar la suscripción y empezar a recibir esos comunicados, abre este enlace (caduca en %2$d días):\n"
 "\n"
 "%1$s\n"
 "\n"
 "Si no has sido tú, ignora este mensaje: no recibirás nada.\n"
 "\n"
 "Responsable: %3$s.%4$s"
-msgstr ""
-"Hello,\n"
-"\n"
-"Someone asked to receive the Kumho Motorsport Europe press releases by email with this address.\n"
-"\n"
-"To confirm the subscription, open this link (it expires in %2$d days):\n"
-"\n"
-"%1$s\n"
-"\n"
-"If it was not you, ignore this message: you will not receive anything.\n"
-"\n"
-"Controller: %3$s.%4$s"
+msgstr "Hello,\n\nSomeone asked to receive the Kumho Motorsport Europe press releases by email with this address.\n\nTo confirm the subscription and start receiving those press releases, open this link (it expires in %2$d days):\n\n%1$s\n\nIf it was not you, ignore this message: you will not receive anything.\n\nController: %3$s.%4$s"
 
 #. translators: %s: URL.
 #: includes/correos.php:68
@@ -814,12 +829,7 @@ msgid ""
 "Has pedido suscribirte a los comunicados de prensa de Kumho Motorsport Europe, pero esta dirección ya estaba suscrita. No tienes que hacer nada.\n"
 "\n"
 "Si no has sido tú, ignora este mensaje."
-msgstr ""
-"Hello,\n"
-"\n"
-"You asked to subscribe to the Kumho Motorsport Europe press releases, but this address was already subscribed. You do not need to do anything.\n"
-"\n"
-"If it was not you, ignore this message."
+msgstr "Hello,\n\nYou asked to subscribe to the Kumho Motorsport Europe press releases, but this address was already subscribed. You do not need to do anything.\n\nIf it was not you, ignore this message."
 
 #: includes/formulario.php:50
 msgid "Algo ha fallado. Inténtalo de nuevo."
@@ -829,11 +839,11 @@ msgstr "Something went wrong. Please try again."
 msgid "Medio (opcional)"
 msgstr "Media outlet (optional)"
 
-#: includes/formulario.php:68
+#: includes/formulario.php:63
 msgid "Suscribirme"
 msgstr "Subscribe"
 
-#: includes/formulario.php:70
+#: includes/formulario.php:66
 msgid "Para suscribirte necesitas activar JavaScript."
 msgstr "You need to enable JavaScript to subscribe."
 
@@ -929,19 +939,15 @@ msgstr "Only an encrypted fingerprint of the address is kept, so we never write 
 msgid "Se conserva solo una huella cifrada de la dirección (hash con sal propia) y la fecha, para no volver a escribirle."
 msgstr "Only an encrypted fingerprint of the address (hash with its own salt) and the date are kept, so we never write to it again."
 
-#: includes/textos.php:18
-msgid "Quiero recibir por correo los comunicados de prensa de Kumho Motorsport Europe."
-msgstr "I want to receive the Kumho Motorsport Europe press releases by email."
-
-#: includes/textos.php:61
+#: includes/textos.php:53
 msgid "política de privacidad"
 msgstr "privacy policy"
 
 #. translators: 1: razón social del responsable, 2: enlace a la política de privacidad.
-#: includes/textos.php:68
+#: includes/textos.php:60
 #, php-format
-msgid "Responsable: %1$s. Finalidad: enviarte los comunicados. Derechos e información en la %2$s."
-msgstr "Controller: %1$s. Purpose: sending you the press releases. Rights and information in the %2$s."
+msgid "Al suscribirte, recibirás por correo los comunicados de prensa de Kumho Motorsport Europe. Responsable: %1$s. Finalidad: enviarte los comunicados. Derechos e información en la %2$s."
+msgstr "By subscribing, you will receive the Kumho Motorsport Europe press releases by email. Controller: %1$s. Purpose: sending you the press releases. Rights and information in the %2$s."
 
 #: blocks/formulario/block.json
 msgctxt "block title"
@@ -952,12 +958,3 @@ msgstr "Press release subscription"
 msgctxt "block description"
 msgid "Formulario de suscripción por correo a los comunicados de prensa (doble confirmación)."
 msgstr "Email subscription form for press releases (double opt-in)."
-
-#~ msgid "Borrar también las tablas de suscriptores y envíos"
-#~ msgstr "Also delete the subscribers and deliveries tables"
-
-#~ msgid "Solo se conserva una huella no reversible de la dirección, para no volver a escribirle tras la baja."
-#~ msgstr "Only a non-reversible fingerprint of the address is kept, so we never write to it again after unsubscribing."
-
-#~ msgid "Se conserva solo una huella no reversible de la dirección (hash con sal propia) y la fecha, para no volver a escribirle."
-#~ msgstr "Only a non-reversible fingerprint of the address (hash with its own salt) and the date are kept, so we never write to it again."

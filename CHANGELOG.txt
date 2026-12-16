@@ -2,6 +2,10 @@
 
 ## [Sin publicar]
 
+## [0.5.3] - 2026-12-16
+- Formulario de alta sin casilla de aceptación (es un formulario exclusivo de suscripción): la acción afirmativa es pulsar «Suscribirme» y se mantiene la doble confirmación. Texto informativo bajo el botón (responsable, finalidad, derechos y enlace a privacidad; NIF y dirección solo si están configurados) enlazado con `aria-describedby`.
+- REST `alta`: ya no exige ni lee `consentimiento`/`acepto` (una petición antigua con ellos no falla). Versión del texto legal por defecto: 2. Correo de confirmación más claro sobre qué se confirma. Se retiran la casilla del JS, del CSS y de las cadenas.
+
 ## [0.5.2] - 2026-12-16
 - Revisión S5: la búsqueda (`s`) se conserva tras una acción en masa; los IDs no positivos se descartan antes de `absint`; el nonce de las acciones va ligado a la acción (`asr_sus_accion_{baja|borrar|reenviar}`) con lista blanca.
 

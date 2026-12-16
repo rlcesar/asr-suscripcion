@@ -59,7 +59,7 @@ function asr_sus_enviar_confirmacion( string $email, string $idioma, string $tok
 			$cuerpo  = sprintf(
 				/* translators: 1: enlace de confirmación, 2: días de caducidad, 3: responsable, 4: política de privacidad. */
 				__(
-					"Hola:\n\nSe ha pedido recibir por correo los comunicados de prensa de Kumho Motorsport Europe con esta dirección.\n\nPara confirmar la suscripción, abre este enlace (caduca en %2\$d días):\n\n%1\$s\n\nSi no has sido tú, ignora este mensaje: no recibirás nada.\n\nResponsable: %3\$s.%4\$s",
+					"Hola:\n\nSe ha pedido recibir por correo los comunicados de prensa de Kumho Motorsport Europe con esta dirección.\n\nPara confirmar la suscripción y empezar a recibir esos comunicados, abre este enlace (caduca en %2\$d días):\n\n%1\$s\n\nSi no has sido tú, ignora este mensaje: no recibirás nada.\n\nResponsable: %3\$s.%4\$s",
 					'asr-suscripcion'
 				),
 				asr_sus_url_accion( 'confirmar', $token ),

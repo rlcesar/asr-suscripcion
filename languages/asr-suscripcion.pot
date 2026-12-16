@@ -2,14 +2,14 @@
 # This file is distributed under the same license as the ASR Racing — Suscripción a comunicados plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: ASR Racing — Suscripción a comunicados 0.5.2\n"
+"Project-Id-Version: ASR Racing — Suscripción a comunicados 0.5.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/asr-suscripcion\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-16T10:33:45+00:00\n"
+"POT-Creation-Date: 2026-12-16T10:47:04+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: asr-suscripcion\n"
@@ -486,7 +486,7 @@ msgid "Versión del texto legal"
 msgstr ""
 
 #: includes/ajustes.php:78
-msgid "Súbela al cambiar el texto legal: se guarda con cada consentimiento."
+msgid "Súbela al cambiar el texto legal: se guarda con cada alta."
 msgstr ""
 
 #: includes/ajustes.php:81
@@ -543,20 +543,16 @@ msgstr ""
 msgid "Proxies descartados por no ser válidos: %s"
 msgstr ""
 
-#: includes/alta.php:204
+#: includes/alta.php:203
 msgid "Te hemos enviado un correo para confirmar la suscripción. Hasta que lo confirmes no recibirás nada."
 msgstr ""
 
-#: includes/alta.php:208
+#: includes/alta.php:207
 #: includes/baja.php:208
 msgid "Escribe un correo electrónico válido."
 msgstr ""
 
 #: includes/alta.php:211
-msgid "Marca la casilla para poder suscribirte."
-msgstr ""
-
-#: includes/alta.php:215
 msgid "Demasiados intentos. Prueba de nuevo más tarde."
 msgstr ""
 
@@ -806,7 +802,7 @@ msgid ""
 "\n"
 "Se ha pedido recibir por correo los comunicados de prensa de Kumho Motorsport Europe con esta dirección.\n"
 "\n"
-"Para confirmar la suscripción, abre este enlace (caduca en %2$d días):\n"
+"Para confirmar la suscripción y empezar a recibir esos comunicados, abre este enlace (caduca en %2$d días):\n"
 "\n"
 "%1$s\n"
 "\n"
@@ -842,11 +838,11 @@ msgstr ""
 msgid "Medio (opcional)"
 msgstr ""
 
-#: includes/formulario.php:68
+#: includes/formulario.php:63
 msgid "Suscribirme"
 msgstr ""
 
-#: includes/formulario.php:70
+#: includes/formulario.php:66
 msgid "Para suscribirte necesitas activar JavaScript."
 msgstr ""
 
@@ -942,18 +938,14 @@ msgstr ""
 msgid "Se conserva solo una huella cifrada de la dirección (hash con sal propia) y la fecha, para no volver a escribirle."
 msgstr ""
 
-#: includes/textos.php:18
-msgid "Quiero recibir por correo los comunicados de prensa de Kumho Motorsport Europe."
-msgstr ""
-
-#: includes/textos.php:61
+#: includes/textos.php:53
 msgid "política de privacidad"
 msgstr ""
 
 #. translators: 1: razón social del responsable, 2: enlace a la política de privacidad.
-#: includes/textos.php:68
+#: includes/textos.php:60
 #, php-format
-msgid "Responsable: %1$s. Finalidad: enviarte los comunicados. Derechos e información en la %2$s."
+msgid "Al suscribirte, recibirás por correo los comunicados de prensa de Kumho Motorsport Europe. Responsable: %1$s. Finalidad: enviarte los comunicados. Derechos e información en la %2$s."
 msgstr ""
 
 #: blocks/formulario/block.json

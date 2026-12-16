@@ -65,25 +65,6 @@
 	outline-offset: 2px;
 }
 
-.asr-sus-casilla {
-	display: flex;
-	gap: 0.75rem;
-	align-items: flex-start;
-}
-
-.asr-sus-casilla input {
-	flex: none;
-	width: 1.25rem;
-	height: 1.25rem;
-	margin-top: 0.15rem;
-	accent-color: var(--asr-sus-rojo);
-}
-
-.asr-sus-casilla label {
-	margin: 0;
-	font-weight: 400;
-}
-
 /* Campo trampa: fuera de pantalla, no display:none (algunos bots lo detectan). */
 .asr-sus-trampa {
 	position: absolute;

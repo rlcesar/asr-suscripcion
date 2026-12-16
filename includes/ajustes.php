@@ -28,7 +28,7 @@ function asr_sus_ajuste( string $clave ): string {
 		'responsable_direccion' => '',
 		'remitente_nombre'      => 'Kumho Motorsport Europe',
 		'remitente_email'       => '',
-		'version_texto'         => '1',
+		'version_texto'         => '2',
 		'proxies_confianza'     => '',
 		'tope_global'           => '60',
 		'lote_tamano'           => '20',
@@ -75,7 +75,7 @@ function asr_sus_campos_ajustes(): array {
 		'version_texto'         => array(
 			'etiqueta' => __( 'Versión del texto legal', 'asr-suscripcion' ),
 			'tipo'     => 'text',
-			'ayuda'    => __( 'Súbela al cambiar el texto legal: se guarda con cada consentimiento.', 'asr-suscripcion' ),
+			'ayuda'    => __( 'Súbela al cambiar el texto legal: se guarda con cada alta.', 'asr-suscripcion' ),
 		),
 		'proxies_confianza'     => array(
 			'etiqueta' => __( 'Proxies de confianza', 'asr-suscripcion' ),

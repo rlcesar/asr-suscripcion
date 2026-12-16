@@ -28,7 +28,6 @@
 			var cuerpo = {
 				email: form.elements.email.value,
 				medio: form.elements.medio.value,
-				consentimiento: form.elements.consentimiento.checked,
 				idioma: form.getAttribute( 'data-idioma' ),
 				web: form.elements.web.value,
 				ms: ms,

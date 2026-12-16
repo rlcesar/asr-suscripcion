@@ -31,15 +31,14 @@ function asr_sus_registrar_ruta(): void {
 			'callback'            => 'asr_sus_rest_alta',
 			'permission_callback' => '__return_true', // Pública: se protege con trampa, tiempo y límite.
 			'args'                => array(
-				'email'          => array(
+				'email'  => array(
 					'type'     => 'string',
 					'required' => true,
 				),
-				'medio'          => array( 'type' => 'string' ),
-				'consentimiento' => array( 'type' => 'boolean' ),
-				'idioma'         => array( 'type' => 'string' ),
-				'web'            => array( 'type' => 'string' ),
-				'ms'             => array( 'type' => 'integer' ),
+				'medio'  => array( 'type' => 'string' ),
+				'idioma' => array( 'type' => 'string' ),
+				'web'    => array( 'type' => 'string' ),
+				'ms'     => array( 'type' => 'integer' ),
 			),
 		)
 	);
@@ -206,9 +205,6 @@ function asr_sus_rest_alta( WP_REST_Request $peticion ): WP_REST_Response {
 			$email = sanitize_email( (string) $peticion->get_param( 'email' ) );
 			if ( ! is_email( $email ) || strlen( $email ) > 190 ) {
 				return asr_sus_respuesta( false, __( 'Escribe un correo electrónico válido.', 'asr-suscripcion' ), 400, 'email' );
-			}
-			if ( true !== $peticion->get_param( 'consentimiento' ) ) {
-				return asr_sus_respuesta( false, __( 'Marca la casilla para poder suscribirte.', 'asr-suscripcion' ), 400, 'consentimiento' );
 			}
 
 			if ( asr_sus_limite_superado() ) {
