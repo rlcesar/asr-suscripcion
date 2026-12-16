@@ -255,7 +255,11 @@ class Asr_Sus_Cli {
 		$refuerzo = asr_sus_correccion_requiere_confirmacion( $post_id, $dest );
 		$idioma   = asr_sus_idioma_de_entrada( $post_id );
 		WP_CLI::log( sprintf( 'Entrada %d, idioma %s. Asunto: %s', $post_id, $idioma, asr_sus_asunto_correccion( get_the_title( $post ) ) ) );
-		WP_CLI::log( sprintf( 'Destinatarios: %d (quienes recibieron el original y siguen suscritos).', $dest ) );
+		$en_curso = 'enviando' === get_post_meta( $post_id, 'asr_sus_estado_envio', true );
+		WP_CLI::log( sprintf( 'Destinatarios: %d (quienes recibieron el original%s y siguen suscritos).', $dest, $en_curso ? ' ANTES de la última edición' : '' ) );
+		if ( $en_curso ) {
+			WP_CLI::log( 'El envío original sigue en curso: quien aún no lo ha recibido lo recibirá ya corregido y NO recibirá esta corrección.' );
+		}
 		if ( ! isset( $assoc['yes'] ) ) {
 			WP_CLI::log( 'SIMULACIÓN: no se ha creado nada. Repite con --yes' . ( $refuerzo ? ' --destinatarios=' . $dest : '' ) . ' para programar el envío (empieza a los 10 min).' );
 			return;

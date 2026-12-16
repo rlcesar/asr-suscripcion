@@ -73,6 +73,9 @@ function asr_sus_contar_canceladas( int $post_id ): int {
  */
 function asr_sus_acciones_cola( int $post_id, string $estado, array $cola ): array {
 	$a = array();
+	if ( ! asr_sus_esquema_ok() ) {
+		return $a; // Envíos detenidos: ninguna acción de la cola hasta resolver la migración.
+	}
 	if ( ! empty( $cola['error'] ) && in_array( $estado, array( 'enviando', 'enviado' ), true ) ) {
 		$a[] = 'reintentar';
 	}

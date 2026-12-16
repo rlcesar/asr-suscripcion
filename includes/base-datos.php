@@ -271,7 +271,7 @@ function asr_sus_activar(): void {
 add_action(
 	'plugins_loaded',
 	static function (): void {
-		if ( (int) get_option( 'asr_sus_esquema', 0 ) < ASR_SUS_ESQUEMA ) {
+		if ( (int) get_option( 'asr_sus_esquema', 0 ) < ASR_SUS_ESQUEMA || get_option( 'asr_sus_migracion_error' ) ) {
 			asr_sus_instalar_esquema();
 		}
 	}

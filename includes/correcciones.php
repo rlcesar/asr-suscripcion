@@ -37,11 +37,18 @@ function asr_sus_requisitos_correccion( int $post_id ) {
 	if ( ! $post || 'post' !== $post->post_type || 'publish' !== $post->post_status ) {
 		return new WP_Error( 'asr_sus_corr_no_publicada', __( 'La entrada no está publicada.', 'asr-suscripcion' ) );
 	}
-	if ( 'enviado' !== get_post_meta( $post_id, 'asr_sus_estado_envio', true ) ) {
-		return new WP_Error( 'asr_sus_corr_no_enviado', __( 'El envío original no ha terminado: si aún no se ha enviado, basta con editar la entrada.', 'asr-suscripcion' ) );
+	$estado = (string) get_post_meta( $post_id, 'asr_sus_estado_envio', true );
+	if ( 'cancelado' === $estado ) {
+		return new WP_Error( 'asr_sus_corr_cancelado', __( 'El envío original está cancelado: no se puede enviar una corrección.', 'asr-suscripcion' ) );
+	}
+	if ( ! in_array( $estado, array( 'enviando', 'enviado' ), true ) ) {
+		return new WP_Error( 'asr_sus_corr_no_enviado', __( 'El envío original aún no ha empezado: si todavía no se ha enviado, basta con editar la entrada.', 'asr-suscripcion' ) );
 	}
 	if ( 0 === asr_sus_destinatarios_correccion( $post_id ) ) {
 		global $wpdb;
+		if ( 'enviando' === $estado ) {
+			return new WP_Error( 'asr_sus_corr_sin_destinatarios', __( 'Todavía no hay destinatarios: nadie ha recibido el original antes de la última edición de la entrada (quien aún no lo ha recibido lo recibirá ya corregido).', 'asr-suscripcion' ) );
+		}
 		$hubo = (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM ' . asr_sus_tabla_envios() . " WHERE comunicado_id = %d AND revision = 0 AND estado = 'enviado'", $post_id ) );
 		if ( 0 === $hubo ) {
 			return new WP_Error(
@@ -132,17 +139,26 @@ function asr_sus_puede_corregir( int $post_id, int $usuario = 0 ) {
 
 /**
  * Fragmento SQL (FROM…WHERE) de los destinatarios de una corrección: filas de
- * revisión 0 en `enviado` cuyo suscriptor sigue `activo` (el mismo ID).
+ * revisión 0 en `enviado` cuyo suscriptor sigue `activo` (el mismo ID). Con el
+ * original en `enviando`, solo las enviadas antes de la última modificación de
+ * la entrada (UTC).
  *
  * @param int $post_id ID del comunicado.
  * @return string Ya preparado.
  */
 function asr_sus_sql_destinatarios_correccion( int $post_id ): string {
 	global $wpdb;
-	return $wpdb->prepare(
+	$sql = $wpdb->prepare(
 		' FROM ' . asr_sus_tabla_envios() . ' e JOIN ' . asr_sus_tabla() . " s ON s.id = e.suscriptor_id WHERE e.comunicado_id = %d AND e.revision = 0 AND e.estado = 'enviado' AND s.estado = 'activo'",
 		$post_id
 	);
+	if ( 'enviando' === get_post_meta( $post_id, 'asr_sus_estado_envio', true ) ) {
+		// Original en curso: quien lo recibe DESPUÉS de la última edición ya lo recibe
+		// corregido. Solo cuenta quien lo recibió antes (sin fecha de envío, no cuenta).
+		$post = get_post( $post_id );
+		$sql .= $wpdb->prepare( ' AND e.fecha_envio IS NOT NULL AND e.fecha_envio < %s', $post ? $post->post_modified_gmt : '0000-00-00 00:00:00' );
+	}
+	return $sql;
 }
 
 /**

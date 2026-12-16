@@ -59,7 +59,7 @@ function asr_sus_pintar_metabox( WP_Post $post ): void {
 	} else {
 		echo '<p>' . esc_html__( 'Al publicar por primera vez se enviará a los suscriptores de este idioma. Actualizar después nunca reenvía.', 'asr-suscripcion' ) . '</p>';
 	}
-	if ( 'enviado' === $estado && asr_sus_puede_gestionar_correccion( $post->ID ) ) {
+	if ( in_array( $estado, array( 'enviando', 'enviado' ), true ) && asr_sus_puede_gestionar_correccion( $post->ID ) ) {
 		asr_sus_enlace_correccion_metabox( $post->ID );
 	}
 	if ( $bloqueo ) {

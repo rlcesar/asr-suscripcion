@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-16T19:42:33+00:00\n"
+"POT-Creation-Date: 2026-12-16T19:51:23+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: asr-suscripcion\n"
@@ -40,7 +40,7 @@ msgid "No tienes permiso para hacer esto."
 msgstr ""
 
 #: includes/admin-correccion.php:87
-#: includes/admin-envios.php:358
+#: includes/admin-envios.php:361
 msgid "Petición no válida."
 msgstr ""
 
@@ -128,7 +128,7 @@ msgid "La corrección se está enviando."
 msgstr ""
 
 #: includes/admin-correccion.php:292
-#: includes/admin-envios.php:464
+#: includes/admin-envios.php:467
 #: includes/admin-suscriptores.php:385
 msgid "Cancelar"
 msgstr ""
@@ -141,61 +141,73 @@ msgstr ""
 msgid "La entrada ha cambiado desde la vista previa: genera de nuevo la vista previa."
 msgstr ""
 
+#: includes/admin-correccion.php:308
+msgid "El envío original sigue en curso. Quien aún no lo ha recibido lo recibirá ya corregido y no recibirá esta corrección; la corrección solo va a quien recibió el original antes de la última edición de la entrada."
+msgstr ""
+
 #. translators: %d: número de personas.
-#: includes/admin-correccion.php:311
+#: includes/admin-correccion.php:316
+#, php-format
+msgid "Destinatarios: %d persona (recibió el original antes de la última edición y sigue suscrita)."
+msgid_plural "Destinatarios: %d personas (recibieron el original antes de la última edición y siguen suscritas)."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: número de personas.
+#: includes/admin-correccion.php:324
 #, php-format
 msgid "Destinatarios: %d persona (recibió el original y sigue suscrita)."
 msgid_plural "Destinatarios: %d personas (recibieron el original y siguen suscritas)."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin-correccion.php:321
+#: includes/admin-correccion.php:335
 msgid "Nota para los lectores (obligatoria, 20-600 caracteres, solo texto)"
 msgstr ""
 
-#: includes/admin-correccion.php:323
+#: includes/admin-correccion.php:337
 msgid "Qué ha cambiado (opcional, máx. 600 caracteres)"
 msgstr ""
 
-#: includes/admin-correccion.php:326
-#: includes/admin-correccion.php:331
+#: includes/admin-correccion.php:340
+#: includes/admin-correccion.php:345
 msgid "Vista previa"
 msgstr ""
 
-#: includes/admin-correccion.php:327
+#: includes/admin-correccion.php:341
 msgid "Enviarme una prueba"
 msgstr ""
 
-#: includes/admin-correccion.php:328
+#: includes/admin-correccion.php:342
 msgid "La prueba va solo a tu correo (máximo 5 por hora)."
 msgstr ""
 
 #. translators: %s: asunto del correo.
-#: includes/admin-correccion.php:332
+#: includes/admin-correccion.php:346
 #, php-format
 msgid "Asunto: %s"
 msgstr ""
 
 #. translators: %s: asunto del correo.
-#: includes/admin-correccion.php:333
+#: includes/admin-correccion.php:347
 msgid "Vista previa del correo"
 msgstr ""
 
-#: includes/admin-correccion.php:335
+#: includes/admin-correccion.php:349
 msgid "He revisado la vista previa"
 msgstr ""
 
 #. translators: %d: número de destinatarios.
-#: includes/admin-correccion.php:337
+#: includes/admin-correccion.php:351
 #, php-format
 msgid "Para confirmar, escribe el número de destinatarios (%d):"
 msgstr ""
 
-#: includes/admin-correccion.php:340
+#: includes/admin-correccion.php:354
 msgid "Programar el envío (empieza en 10 minutos)"
 msgstr ""
 
-#: includes/admin-correccion.php:342
+#: includes/admin-correccion.php:356
 msgid "Genera la vista previa para poder programar el envío."
 msgstr ""
 
@@ -204,7 +216,7 @@ msgid "Programado"
 msgstr ""
 
 #: includes/admin-envios.php:27
-#: includes/admin-envios.php:321
+#: includes/admin-envios.php:324
 msgid "Enviando"
 msgstr ""
 
@@ -220,39 +232,39 @@ msgstr ""
 msgid "Con errores"
 msgstr ""
 
-#: includes/admin-envios.php:191
-#: includes/admin-envios.php:388
-#: includes/admin-envios.php:467
+#: includes/admin-envios.php:194
+#: includes/admin-envios.php:391
+#: includes/admin-envios.php:470
 msgid "Reintentar errores"
 msgstr ""
 
-#: includes/admin-envios.php:192
-#: includes/admin-envios.php:389
+#: includes/admin-envios.php:195
+#: includes/admin-envios.php:392
 msgid "Reanudar"
 msgstr ""
 
-#: includes/admin-envios.php:193
-#: includes/admin-envios.php:390
+#: includes/admin-envios.php:196
+#: includes/admin-envios.php:393
 msgid "Cancelar envío"
 msgstr ""
 
-#: includes/admin-envios.php:196
+#: includes/admin-envios.php:199
 msgid "Envíos por comunicado"
 msgstr ""
 
-#: includes/admin-envios.php:197
+#: includes/admin-envios.php:200
 msgid "Cada comunicado se envía solo a los suscriptores activos de su idioma. Reintentar y reanudar nunca vuelven a escribir a quien ya lo recibió."
 msgstr ""
 
-#: includes/admin-envios.php:199
+#: includes/admin-envios.php:202
 msgid "Estado de envío de cada comunicado"
 msgstr ""
 
-#: includes/admin-envios.php:201
+#: includes/admin-envios.php:204
 msgid "Comunicado"
 msgstr ""
 
-#: includes/admin-envios.php:202
+#: includes/admin-envios.php:205
 #: includes/admin-exportar.php:128
 #: includes/admin-suscriptores.php:440
 #: includes/class-asr-sus-lista.php:53
@@ -260,8 +272,8 @@ msgstr ""
 msgid "Idioma"
 msgstr ""
 
-#: includes/admin-envios.php:203
-#: includes/admin-envios.php:409
+#: includes/admin-envios.php:206
+#: includes/admin-envios.php:412
 #: includes/admin-exportar.php:121
 #: includes/admin.php:375
 #: includes/class-asr-sus-lista.php:54
@@ -269,126 +281,126 @@ msgstr ""
 msgid "Estado"
 msgstr ""
 
-#: includes/admin-envios.php:204
-#: includes/admin-envios.php:405
+#: includes/admin-envios.php:207
+#: includes/admin-envios.php:408
 #: includes/admin.php:329
 msgid "Pendientes"
 msgstr ""
 
-#: includes/admin-envios.php:205
-#: includes/admin-envios.php:406
-msgid "Enviados"
-msgstr ""
-
-#: includes/admin-envios.php:206
-#: includes/admin-envios.php:407
-msgid "Errores"
-msgstr ""
-
-#: includes/admin-envios.php:207
-#: includes/admin-envios.php:408
-msgid "Omitidos"
-msgstr ""
-
 #: includes/admin-envios.php:208
-msgid "Correcciones"
+#: includes/admin-envios.php:409
+msgid "Enviados"
 msgstr ""
 
 #: includes/admin-envios.php:209
 #: includes/admin-envios.php:410
+msgid "Errores"
+msgstr ""
+
+#: includes/admin-envios.php:210
+#: includes/admin-envios.php:411
+msgid "Omitidos"
+msgstr ""
+
+#: includes/admin-envios.php:211
+msgid "Correcciones"
+msgstr ""
+
+#: includes/admin-envios.php:212
+#: includes/admin-envios.php:413
 msgid "Acciones"
 msgstr ""
 
-#: includes/admin-envios.php:213
+#: includes/admin-envios.php:216
 msgid "Todavía no hay comunicados con envío."
 msgstr ""
 
 #. translators: %d: número de correcciones.
-#: includes/admin-envios.php:244
+#: includes/admin-envios.php:247
 #, php-format
 msgid "%d corrección: ver historial"
 msgid_plural "%d correcciones: ver historial"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin-envios.php:320
+#: includes/admin-envios.php:323
 msgid "Programada"
 msgstr ""
 
-#: includes/admin-envios.php:322
+#: includes/admin-envios.php:325
 msgid "Enviada"
 msgstr ""
 
-#: includes/admin-envios.php:323
+#: includes/admin-envios.php:326
 msgid "Cancelada"
 msgstr ""
 
-#: includes/admin-envios.php:378
+#: includes/admin-envios.php:381
 msgid "Comunicado no encontrado."
 msgstr ""
 
 #. translators: %s: titular del comunicado.
-#: includes/admin-envios.php:394
+#: includes/admin-envios.php:397
 #, php-format
 msgid "Historial de envíos: %s"
 msgstr ""
 
 #. translators: %s: titular del comunicado.
-#: includes/admin-envios.php:395
+#: includes/admin-envios.php:398
 msgid "Volver a Envíos"
 msgstr ""
 
-#: includes/admin-envios.php:396
+#: includes/admin-envios.php:399
 msgid "Registro interno: no aparece en la web. Cada revisión tiene su propia cola; las acciones de una no tocan las demás."
 msgstr ""
 
-#: includes/admin-envios.php:398
+#: includes/admin-envios.php:401
 msgid "Original y correcciones del comunicado"
 msgstr ""
 
-#: includes/admin-envios.php:400
+#: includes/admin-envios.php:403
 msgid "Envío"
 msgstr ""
 
-#: includes/admin-envios.php:401
+#: includes/admin-envios.php:404
 msgid "Fecha"
 msgstr ""
 
-#: includes/admin-envios.php:402
+#: includes/admin-envios.php:405
 msgid "Autor"
 msgstr ""
 
-#: includes/admin-envios.php:403
+#: includes/admin-envios.php:406
 msgid "Nota"
 msgstr ""
 
-#: includes/admin-envios.php:404
+#: includes/admin-envios.php:407
 msgid "Destinatarios"
 msgstr ""
 
-#: includes/admin-envios.php:414
+#: includes/admin-envios.php:417
 msgid "Original"
 msgstr ""
 
 #. translators: %d: número de la corrección.
-#: includes/admin-envios.php:439
+#: includes/admin-envios.php:442
 #, php-format
 msgid "Corrección %d"
 msgstr ""
 
 #. translators: %s: fecha y hora.
-#: includes/admin-envios.php:442
+#: includes/admin-envios.php:445
 #, php-format
 msgid "Sale: %s"
 msgstr ""
 
 #. translators: %s: fecha y hora.
-#: includes/admin-envios.php:444
+#: includes/admin-envios.php:447
 #, php-format
 msgid "Fin: %s"
 msgstr ""
 
-#: includes/admin-envios.php:451
+#: includes/admin-envios.php:454
 #: includes/correo-comunicado.php:410
 msgid "Qué ha cambiado"
 msgstr ""
@@ -992,48 +1004,56 @@ msgstr ""
 msgid "La entrada no está publicada."
 msgstr ""
 
-#: includes/correcciones.php:41
-msgid "El envío original no ha terminado: si aún no se ha enviado, basta con editar la entrada."
+#: includes/correcciones.php:42
+msgid "El envío original está cancelado: no se puede enviar una corrección."
+msgstr ""
+
+#: includes/correcciones.php:45
+msgid "El envío original aún no ha empezado: si todavía no se ha enviado, basta con editar la entrada."
+msgstr ""
+
+#: includes/correcciones.php:50
+msgid "Todavía no hay destinatarios: nadie ha recibido el original antes de la última edición de la entrada (quien aún no lo ha recibido lo recibirá ya corregido)."
 msgstr ""
 
 #. translators: %d: meses de retención.
-#: includes/correcciones.php:51
+#: includes/correcciones.php:58
 #, php-format
 msgid "No se puede enviar la corrección: el registro de quién recibió el original ya se ha borrado (se conserva %d meses) o no consta ningún envío."
 msgstr ""
 
-#: includes/correcciones.php:56
+#: includes/correcciones.php:63
 msgid "No hay destinatarios: nadie de quienes recibieron el original sigue suscrito."
 msgstr ""
 
-#: includes/correcciones.php:100
+#: includes/correcciones.php:107
 msgid "La nota debe tener entre 20 y 600 caracteres."
 msgstr ""
 
-#: includes/correcciones.php:103
+#: includes/correcciones.php:110
 msgid "El resumen de cambios admite como máximo 600 caracteres."
 msgstr ""
 
-#: includes/correcciones.php:121
-#: includes/correcciones.php:214
+#: includes/correcciones.php:128
+#: includes/correcciones.php:230
 msgid "No tienes permiso para enviar una corrección de esta entrada."
 msgstr ""
 
-#: includes/correcciones.php:128
+#: includes/correcciones.php:135
 msgid "Ya hay una corrección programada o en curso para esta entrada."
 msgstr ""
 
 #. translators: %s: titular del comunicado.
-#: includes/correcciones.php:197
+#: includes/correcciones.php:213
 #, php-format
 msgid "Corrección: %s"
 msgstr ""
 
-#: includes/correcciones.php:225
+#: includes/correcciones.php:241
 msgid "Hay otra operación en curso sobre esta entrada. Inténtalo de nuevo."
 msgstr ""
 
-#: includes/correcciones.php:251
+#: includes/correcciones.php:267
 msgid "No se ha podido registrar la corrección."
 msgstr ""
 

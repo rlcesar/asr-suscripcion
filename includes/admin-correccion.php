@@ -303,15 +303,29 @@ function asr_sus_pagina_correccion(): void {
 				<?php $estado = array_diff_key( $estado, array_flip( array( 'html', 'asunto', 'huella' ) ) ); ?>
 				<div class="notice notice-warning inline"><p><?php esc_html_e( 'La entrada ha cambiado desde la vista previa: genera de nuevo la vista previa.', 'asr-suscripcion' ); ?></p></div>
 			<?php endif; ?>
+			<?php $en_curso = 'enviando' === get_post_meta( $post_id, 'asr_sus_estado_envio', true ); ?>
+			<?php if ( $en_curso ) : ?>
+				<div class="notice notice-warning inline"><p><?php esc_html_e( 'El envío original sigue en curso. Quien aún no lo ha recibido lo recibirá ya corregido y no recibirá esta corrección; la corrección solo va a quien recibió el original antes de la última edición de la entrada.', 'asr-suscripcion' ); ?></p></div>
+			<?php endif; ?>
 			<p><strong>
 				<?php
-				echo esc_html(
-					sprintf(
-						/* translators: %d: número de personas. */
-						_n( 'Destinatarios: %d persona (recibió el original y sigue suscrita).', 'Destinatarios: %d personas (recibieron el original y siguen suscritas).', $destinatarios, 'asr-suscripcion' ),
-						$destinatarios
-					)
-				);
+				if ( $en_curso ) {
+					echo esc_html(
+						sprintf(
+							/* translators: %d: número de personas. */
+							_n( 'Destinatarios: %d persona (recibió el original antes de la última edición y sigue suscrita).', 'Destinatarios: %d personas (recibieron el original antes de la última edición y siguen suscritas).', $destinatarios, 'asr-suscripcion' ),
+							$destinatarios
+						)
+					);
+				} else {
+					echo esc_html(
+						sprintf(
+							/* translators: %d: número de personas. */
+							_n( 'Destinatarios: %d persona (recibió el original y sigue suscrita).', 'Destinatarios: %d personas (recibieron el original y siguen suscritas).', $destinatarios, 'asr-suscripcion' ),
+							$destinatarios
+						)
+					);
+				}
 				?>
 			</strong></p>
 			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
