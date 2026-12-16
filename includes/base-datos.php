@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-const ASR_SUS_ESQUEMA = 3;
+const ASR_SUS_ESQUEMA = 4;
 
 /**
  * Nombre de la tabla de suscriptores.
@@ -94,7 +94,10 @@ function asr_sus_instalar_esquema(): void {
 			fecha_creacion datetime DEFAULT NULL,
 			PRIMARY KEY  (id),
 			UNIQUE KEY comunicado_suscriptor (comunicado_id,suscriptor_id),
-			KEY estado_intento (estado,proximo_intento)
+			KEY estado_intento (estado,proximo_intento),
+			KEY fecha_creacion (fecha_creacion),
+			KEY fecha_envio (fecha_envio),
+			KEY suscriptor_id (suscriptor_id)
 		) {$cotejamiento};"
 	);
 

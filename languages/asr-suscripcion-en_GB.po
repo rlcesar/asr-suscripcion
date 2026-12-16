@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ASR Racing — Suscripción a comunicados 0.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/asr-suscripcion\n"
-"POT-Creation-Date: 2026-12-16T10:08:09+00:00\n"
+"POT-Creation-Date: 2026-12-16T10:12:59+00:00\n"
 "PO-Revision-Date: 2026-12-16T09:30:00+00:00\n"
 "Last-Translator: ASR Racing\n"
 "Language-Team: English (UK)\n"
@@ -126,7 +126,9 @@ msgstr "Days before deleting someone who unsubscribes"
 msgid ""
 "0 = al instante. Al borrar solo se conserva el hash del correo (con sal "
 "propia) y la fecha de baja, para no volver a escribirle."
-msgstr "0 = immediately. When deleting, only the email hash (with its own salt) and the unsubscribe date are kept, so we never write to them again."
+msgstr ""
+"0 = immediately. When deleting, only the email hash (with its own salt) and "
+"the unsubscribe date are kept, so we never write to them again."
 
 #: includes/ajustes.php:106
 msgid "Meses que se guardan los registros de envío"
@@ -136,7 +138,9 @@ msgstr "Months to keep send records"
 msgid ""
 "Pasado ese plazo se borran las filas de envío ya terminadas (enviado, error "
 "u omitido). Por defecto, 12."
-msgstr "After that period, finished send rows (sent, error or skipped) are deleted. Default: 12."
+msgstr ""
+"After that period, finished send rows (sent, error or skipped) are deleted. "
+"Default: 12."
 
 #. translators: %s: entradas descartadas.
 #: includes/ajustes.php:162
@@ -144,13 +148,13 @@ msgstr "After that period, finished send rows (sent, error or skipped) are delet
 msgid "Proxies descartados por no ser válidos: %s"
 msgstr "Proxies discarded as invalid: %s"
 
-#: includes/ajustes.php:174 includes/retencion.php:221
-#: includes/retencion.php:231 includes/retencion.php:277
-#: includes/retencion.php:285
+#: includes/ajustes.php:174 includes/retencion.php:255
+#: includes/retencion.php:265 includes/retencion.php:311
+#: includes/retencion.php:319
 msgid "Suscripción a comunicados"
 msgstr "Press release subscription"
 
-#: includes/ajustes.php:175 includes/baja.php:206
+#: includes/ajustes.php:175 includes/baja.php:217
 msgid "Suscripción"
 msgstr "Subscription"
 
@@ -159,8 +163,10 @@ msgid "Al desinstalar"
 msgstr "On uninstall"
 
 #: includes/ajustes.php:212
-msgid "Borrar también las tablas de suscriptores y envíos"
-msgstr "Also delete the subscribers and deliveries tables"
+msgid ""
+"Borrar también las tablas de suscriptores y envíos (la lista de supresión y "
+"su sal se conservan siempre)"
+msgstr "Also delete the subscribers and sends tables (the suppression list and its salt are always kept)"
 
 #: includes/alta.php:204
 msgid ""
@@ -170,7 +176,7 @@ msgstr ""
 "We have sent you an email to confirm your subscription. You will not receive "
 "anything until you confirm it."
 
-#: includes/alta.php:208 includes/baja.php:197
+#: includes/alta.php:208 includes/baja.php:208
 msgid "Escribe un correo electrónico válido."
 msgstr "Enter a valid email address."
 
@@ -182,94 +188,103 @@ msgstr "Tick the box to subscribe."
 msgid "Demasiados intentos. Prueba de nuevo más tarde."
 msgstr "Too many attempts. Please try again later."
 
-#: includes/baja.php:178 includes/correo-baja.php:72
+#: includes/baja.php:189 includes/correo-baja.php:72
 msgid "Te has dado de baja"
 msgstr "You've unsubscribed"
 
-#: includes/baja.php:179
+#: includes/baja.php:190
 msgid ""
 "Esta dirección ya no recibirá los comunicados de Kumho Motorsport Europe. Te "
 "confirmamos la baja también por correo."
-msgstr "This address will no longer receive Kumho Motorsport Europe press releases. We have also sent you a confirmation by email."
+msgstr ""
+"This address will no longer receive Kumho Motorsport Europe press releases. "
+"We have also sent you a confirmation by email."
 
-#: includes/baja.php:182
+#: includes/baja.php:193
 msgid "Darte de baja de los comunicados"
 msgstr "Unsubscribe from press releases"
 
-#: includes/baja.php:183
+#: includes/baja.php:194
 msgid ""
 "Pulsa el botón para dejar de recibir los comunicados de prensa de Kumho "
 "Motorsport Europe."
-msgstr "Press the button to stop receiving Kumho Motorsport Europe press releases."
+msgstr ""
+"Press the button to stop receiving Kumho Motorsport Europe press releases."
 
-#: includes/baja.php:186
+#: includes/baja.php:197
 msgid "Revisa tu correo"
 msgstr "Check your email"
 
-#: includes/baja.php:187
+#: includes/baja.php:198
 msgid ""
 "Si esta dirección está suscrita, te hemos enviado un enlace para darte de "
 "baja."
 msgstr "If this address is subscribed, we have sent you a link to unsubscribe."
 
-#: includes/baja.php:190
+#: includes/baja.php:201
 msgid "Demasiados intentos"
 msgstr "Too many attempts"
 
-#: includes/baja.php:191
+#: includes/baja.php:202
 msgid "Prueba de nuevo más tarde."
 msgstr "Please try again later."
 
 #. translators: %s: responsable del tratamiento.
-#: includes/baja.php:195 includes/baja.php:214
+#: includes/baja.php:206 includes/baja.php:225
 #: includes/correo-comunicado.php:230 includes/correo-comunicado.php:276
 msgid "Darme de baja"
 msgstr "Unsubscribe"
 
-#: includes/baja.php:196
+#: includes/baja.php:207
 msgid ""
 "Escribe tu correo y, si está suscrito, te enviaremos un enlace para darte de "
 "baja."
-msgstr "Enter your email and, if it is subscribed, we will send you a link to unsubscribe."
+msgstr ""
+"Enter your email and, if it is subscribed, we will send you a link to "
+"unsubscribe."
 
-#: includes/baja.php:200 includes/confirmacion.php:118
+#: includes/baja.php:211 includes/confirmacion.php:118
 msgid "Enlace no válido"
 msgstr "Invalid link"
 
-#: includes/baja.php:201
+#: includes/baja.php:212
 msgid ""
 "Este enlace no es válido o ya no funciona. Si quieres darte de baja, pide un "
 "enlace nuevo con tu correo."
-msgstr "This link is not valid or no longer works. To unsubscribe, request a new link with your email."
+msgstr ""
+"This link is not valid or no longer works. To unsubscribe, request a new "
+"link with your email."
 
-#: includes/baja.php:219 includes/formulario.php:52 includes/retencion.php:252
+#: includes/baja.php:230 includes/formulario.php:52 includes/retencion.php:286
 msgid "Correo electrónico"
 msgstr "Email address"
 
-#: includes/baja.php:223 includes/formulario.php:60
+#: includes/baja.php:234 includes/formulario.php:60
 msgid "No rellenes este campo"
 msgstr "Leave this field empty"
 
-#: includes/baja.php:226
+#: includes/baja.php:237
 msgid "Enviar enlace de baja"
 msgstr "Send unsubscribe link"
 
-#: includes/baja.php:230 includes/correo-baja.php:53
+#: includes/baja.php:241 includes/correo-baja.php:53
 #: includes/correo-baja.php:84
 msgid "Volver a suscribirme"
 msgstr "Subscribe again"
 
-#: includes/baja.php:233 includes/baja.php:238 includes/confirmacion.php:131
+#: includes/baja.php:244 includes/baja.php:249 includes/confirmacion.php:131
 msgid "Ir a la web"
 msgstr "Go to the website"
 
-#: includes/baja.php:234
+#: includes/baja.php:245
 msgid ""
 "¿Te has equivocado de enlace? Vuelve a suscribirte desde la web, será un "
 "proceso nuevo con confirmación por correo."
-msgstr "Followed the wrong link? Subscribe again from the website; it is a new process with email confirmation."
+msgstr ""
+"Followed the wrong link? Subscribe again from the website; it is a new "
+"process with email confirmation."
 
-#: includes/baja.php:236
+#: includes/baja.php:247
 msgid "Pedir un enlace nuevo"
 msgstr "Request a new link"
 
@@ -313,12 +328,15 @@ msgstr "Confirm subscription"
 msgid ""
 "Hemos eliminado esta dirección de la lista de comunicados de Kumho "
 "Motorsport Europe. No recibirás más correos."
-msgstr "We have removed this address from the Kumho Motorsport Europe press release list. You will not receive any more emails."
+msgstr ""
+"We have removed this address from the Kumho Motorsport Europe press release "
+"list. You will not receive any more emails."
 
 #: includes/correo-baja.php:51 includes/correo-baja.php:82
 msgid ""
 "¿Ha sido un error? Puedes volver a suscribirte cuando quieras desde la web."
-msgstr "Was it a mistake? You can subscribe again at any time from the website."
+msgstr ""
+"Was it a mistake? You can subscribe again at any time from the website."
 
 #: includes/correo-baja.php:55 includes/correo-baja.php:86
 msgid "Si no fuiste tú quien se dio de baja, no tienes que hacer nada."
@@ -353,7 +371,8 @@ msgid ""
 msgstr ""
 "Hello,\n"
 "\n"
-"A link has been requested to stop receiving Kumho Motorsport Europe press releases with this address.\n"
+"A link has been requested to stop receiving Kumho Motorsport Europe press "
+"releases with this address.\n"
 "\n"
 "To unsubscribe, open this link:\n"
 "\n"
@@ -536,65 +555,65 @@ msgstr "At"
 msgid "No enviar"
 msgstr "Do not send"
 
-#: includes/retencion.php:253
+#: includes/retencion.php:287
 msgid "Medio"
 msgstr "Media outlet"
 
-#: includes/retencion.php:254
+#: includes/retencion.php:288
 msgid "Estado"
 msgstr "Status"
 
-#: includes/retencion.php:255
+#: includes/retencion.php:289
 msgid "Idioma"
 msgstr "Language"
 
-#: includes/retencion.php:256
+#: includes/retencion.php:290
 msgid "Fecha de alta"
 msgstr "Sign-up date"
 
-#: includes/retencion.php:257
+#: includes/retencion.php:291
 msgid "Fecha de confirmación"
 msgstr "Confirmation date"
 
-#: includes/retencion.php:258
+#: includes/retencion.php:292
 msgid "Fecha de baja"
 msgstr "Unsubscribe date"
 
-#: includes/retencion.php:259
+#: includes/retencion.php:293
 msgid "Versión del texto aceptado"
 msgstr "Accepted text version"
 
-#: includes/retencion.php:260
+#: includes/retencion.php:294
 msgid "Origen del alta"
 msgstr "Sign-up source"
 
-#: includes/retencion.php:261
+#: includes/retencion.php:295
 msgid "Referencia del consentimiento"
 msgstr "Consent reference"
 
-#: includes/retencion.php:264
+#: includes/retencion.php:298
 msgid "Comunicados recibidos (registro de envíos)"
 msgstr "Press releases received (send log)"
 
-#: includes/retencion.php:278
+#: includes/retencion.php:312
 msgid "Datos de la suscripción por correo a los comunicados de prensa."
 msgstr "Data from the email subscription to press releases."
 
-#: includes/retencion.php:289
+#: includes/retencion.php:323
 msgid "Lista de supresión"
 msgstr "Suppression list"
 
-#: includes/retencion.php:290
-msgid ""
-"Solo se conserva una huella no reversible de la dirección, para no volver a "
-"escribirle tras la baja."
-msgstr "Only a non-reversible fingerprint of the address is kept, so we never write to it again after unsubscribing."
-
 #: includes/retencion.php:324
 msgid ""
-"Se conserva solo una huella no reversible de la dirección (hash con sal "
-"propia) y la fecha, para no volver a escribirle."
-msgstr "Only a non-reversible fingerprint of the address (hash with its own salt) and the date are kept, so we never write to it again."
+"Solo se conserva una huella cifrada de la dirección, para no volver a "
+"escribirle tras la baja."
+msgstr "Only an encrypted fingerprint of the address is kept, so we never write to it again after unsubscribing."
+
+#: includes/retencion.php:358
+msgid ""
+"Se conserva solo una huella cifrada de la dirección (hash con sal propia) y "
+"la fecha, para no volver a escribirle."
+msgstr "Only an encrypted fingerprint of the address (hash with its own salt) and the date are kept, so we never write to it again."
 
 #: includes/textos.php:18
 msgid ""
@@ -627,3 +646,20 @@ msgid ""
 "Formulario de suscripción por correo a los comunicados de prensa (doble "
 "confirmación)."
 msgstr "Email subscription form for press releases (double opt-in)."
+
+#~ msgid "Borrar también las tablas de suscriptores y envíos"
+#~ msgstr "Also delete the subscribers and deliveries tables"
+
+#~ msgid ""
+#~ "Solo se conserva una huella no reversible de la dirección, para no volver "
+#~ "a escribirle tras la baja."
+#~ msgstr ""
+#~ "Only a non-reversible fingerprint of the address is kept, so we never "
+#~ "write to it again after unsubscribing."
+
+#~ msgid ""
+#~ "Se conserva solo una huella no reversible de la dirección (hash con sal "
+#~ "propia) y la fecha, para no volver a escribirle."
+#~ msgstr ""
+#~ "Only a non-reversible fingerprint of the address (hash with its own salt) "
+#~ "and the date are kept, so we never write to it again."

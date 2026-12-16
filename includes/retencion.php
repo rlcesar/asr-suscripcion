@@ -22,7 +22,9 @@ const ASR_SUS_PENDIENTE_DIAS = 7; // Días tras los que se borra un alta sin con
 
 /**
  * Sal propia de la lista de supresión (aleatoria, se crea una vez). No deriva de
- * las sales de WordPress para que rotarlas no deje la lista inservible.
+ * las sales de WordPress para que rotarlas no deje la lista inservible. Si se
+ * define ASR_SUS_SAL_SUPRESION en wp-config.php se mezcla con ella; cambiar o
+ * perder esa constante inutiliza la lista.
  *
  * @return string
  */
@@ -32,6 +34,10 @@ function asr_sus_sal_supresion(): string {
 		$sal = bin2hex( random_bytes( 32 ) );
 		add_option( 'asr_sus_sal_supresion', $sal, '', false );
 		$sal = (string) get_option( 'asr_sus_sal_supresion', $sal );
+	}
+	// Constante opcional en wp-config.php: se mezcla con la de la BD (así una copia solo de la BD no basta).
+	if ( defined( 'ASR_SUS_SAL_SUPRESION' ) && is_string( ASR_SUS_SAL_SUPRESION ) && '' !== ASR_SUS_SAL_SUPRESION ) {
+		$sal = hash( 'sha256', ASR_SUS_SAL_SUPRESION . '|' . $sal );
 	}
 	return $sal;
 }
@@ -177,6 +183,27 @@ add_action(
 add_action( 'asr_sus_retencion', 'asr_sus_ejecutar_retencion' );
 
 /**
+ * Borra en lotes de 1000 con tope de iteraciones y de tiempo por ejecución.
+ *
+ * @param string $consulta DELETE ya preparado, sin LIMIT.
+ * @return int Filas borradas.
+ */
+function asr_sus_borrar_lotes( string $consulta ): int {
+	global $wpdb;
+	$total  = 0;
+	$limite = microtime( true ) + 20;
+	$i      = 0;
+	while ( $i++ < 50 && microtime( true ) < $limite ) {
+		$n      = (int) $wpdb->query( $consulta . ' LIMIT 1000' );
+		$total += $n;
+		if ( $n < 1000 ) {
+			break;
+		}
+	}
+	return $total;
+}
+
+/**
  * Tarea diaria: caduca pendientes, anonimiza bajas y purga envíos antiguos.
  *
  * @return array{pendientes:int, bajas:int, envios:int}
@@ -188,15 +215,22 @@ function asr_sus_ejecutar_retencion(): array {
 
 	// 1. Pendientes sin confirmar a 7 días: se borran (no se llegó a suscribir nadie).
 	$limite     = gmdate( 'Y-m-d H:i:s', time() - ASR_SUS_PENDIENTE_DIAS * DAY_IN_SECONDS );
-	$pendientes = (int) $wpdb->query( $wpdb->prepare( "DELETE FROM {$sus} WHERE estado = 'pendiente' AND fecha_alta < %s", $limite ) );
+	$pendientes = asr_sus_borrar_lotes( $wpdb->prepare( "DELETE FROM {$sus} WHERE estado = 'pendiente' AND fecha_alta < %s", $limite ) );
 
 	// 2. Bajas cuya ventana ha pasado.
 	$limite = gmdate( 'Y-m-d H:i:s', time() - asr_sus_dias_baja() * DAY_IN_SECONDS );
-	$filas  = $wpdb->get_results( $wpdb->prepare( "SELECT id, email FROM {$sus} WHERE estado = 'baja' AND ( fecha_baja IS NULL OR fecha_baja <= %s ) LIMIT 500", $limite ) );
 	$bajas  = 0;
-	foreach ( is_array( $filas ) ? $filas : array() as $fila ) {
-		asr_sus_anonimizar( (int) $fila->id, (string) $fila->email );
-		++$bajas;
+	$tope   = microtime( true ) + 20;
+	$i      = 0;
+	while ( $i++ < 50 && microtime( true ) < $tope ) {
+		$filas = $wpdb->get_results( $wpdb->prepare( "SELECT id, email FROM {$sus} WHERE estado = 'baja' AND ( fecha_baja IS NULL OR fecha_baja <= %s ) LIMIT 500", $limite ) );
+		if ( ! is_array( $filas ) || ! $filas ) {
+			break;
+		}
+		foreach ( $filas as $fila ) {
+			asr_sus_anonimizar( (int) $fila->id, (string) $fila->email );
+			++$bajas;
+		}
 	}
 	// Envíos abiertos de suscriptores que ya no existen: se cierran (la cola no los vería).
 	$wpdb->query( "UPDATE {$env} e LEFT JOIN {$sus} s ON s.id = e.suscriptor_id SET e.estado = 'omitido' WHERE e.estado IN ('pendiente','enviando') AND s.id IS NULL" );
@@ -204,7 +238,7 @@ function asr_sus_ejecutar_retencion(): array {
 	// 3. Registros de envío terminados con más de N meses.
 	$meses  = max( 1, (int) asr_sus_ajuste( 'retencion_envios' ) );
 	$limite = gmdate( 'Y-m-d H:i:s', strtotime( '-' . $meses . ' months' ) );
-	$envios = (int) $wpdb->query( $wpdb->prepare( "DELETE FROM {$env} WHERE estado IN ('enviado','error','omitido') AND COALESCE( fecha_envio, fecha_creacion ) < %s", $limite ) );
+	$envios = asr_sus_borrar_lotes( $wpdb->prepare( "DELETE FROM {$env} WHERE estado IN ('enviado','error','omitido') AND COALESCE( fecha_envio, fecha_creacion ) < %s", $limite ) );
 
 	return array(
 		'pendientes' => $pendientes,
@@ -287,7 +321,7 @@ function asr_sus_exportar_datos( string $email ): array {
 			'data'        => array(
 				array(
 					'name'  => __( 'Lista de supresión', 'asr-suscripcion' ),
-					'value' => __( 'Solo se conserva una huella no reversible de la dirección, para no volver a escribirle tras la baja.', 'asr-suscripcion' ),
+					'value' => __( 'Solo se conserva una huella cifrada de la dirección, para no volver a escribirle tras la baja.', 'asr-suscripcion' ),
 				),
 			),
 		);
@@ -299,7 +333,7 @@ function asr_sus_exportar_datos( string $email ): array {
 }
 
 /**
- * Borrador de datos personales por email. Deja la huella no reversible en la
+ * Borrador de datos personales por email. Deja la huella cifrada en la
  * lista de supresión para que no se le pueda volver a cargar por importación.
  *
  * @param string $email Email solicitado.
@@ -321,7 +355,7 @@ function asr_sus_borrar_datos( string $email ): array {
 		}
 		if ( asr_sus_esta_suprimido( $email ) ) {
 			$retenido   = true;
-			$mensajes[] = __( 'Se conserva solo una huella no reversible de la dirección (hash con sal propia) y la fecha, para no volver a escribirle.', 'asr-suscripcion' );
+			$mensajes[] = __( 'Se conserva solo una huella cifrada de la dirección (hash con sal propia) y la fecha, para no volver a escribirle.', 'asr-suscripcion' );
 		}
 	}
 	return array(

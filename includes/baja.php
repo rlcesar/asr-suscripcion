@@ -131,17 +131,23 @@ function asr_sus_obtener_por_id( int $id ) {
 }
 
 /**
- * Tope global por hora de peticiones del formulario alternativo (cuenta una).
+ * Tope propio por hora de enlaces de baja enviados de verdad (no el del alta).
+ * Filtro `asr_sus_tope_baja` (30 por defecto).
  *
- * @return bool True si se ha superado.
+ * @return int
+ */
+function asr_sus_tope_baja(): int {
+	return max( 1, (int) apply_filters( 'asr_sus_tope_baja', 30 ) );
+}
+
+/**
+ * Indica si ya se ha llegado al tope de enlaces de baja enviados esta hora
+ * (solo consulta: no cuenta).
+ *
+ * @return bool
  */
 function asr_sus_limite_global_baja(): bool {
-	$global = (int) get_transient( 'asr_sus_global_baja' );
-	if ( $global >= max( 1, (int) asr_sus_ajuste( 'tope_global' ) ) ) {
-		return true;
-	}
-	set_transient( 'asr_sus_global_baja', $global + 1, HOUR_IN_SECONDS );
-	return false;
+	return (int) get_transient( 'asr_sus_global_baja' ) >= asr_sus_tope_baja();
 }
 
 /**
@@ -157,7 +163,12 @@ function asr_sus_procesar_pedido_baja( string $email ): void {
 	}
 	set_transient( $clave, 1, ASR_SUS_ESPERA_CORREO );
 	$sus = asr_sus_obtener_por_email( $email );
-	if ( $sus && 'activo' === $sus->estado && ! asr_sus_enviar_enlace_baja( (string) $sus->email, asr_sus_idioma_valido( $sus->idioma ), (int) $sus->id ) ) {
+	if ( ! $sus || 'activo' !== $sus->estado || asr_sus_limite_global_baja() ) {
+		return;
+	}
+	if ( asr_sus_enviar_enlace_baja( (string) $sus->email, asr_sus_idioma_valido( $sus->idioma ), (int) $sus->id ) ) {
+		set_transient( 'asr_sus_global_baja', (int) get_transient( 'asr_sus_global_baja' ) + 1, HOUR_IN_SECONDS ); // Solo cuentan los envíos efectivos.
+	} else {
 		asr_sus_registrar_fallo_correo( $email );
 	}
 }

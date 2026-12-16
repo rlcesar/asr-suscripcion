@@ -209,7 +209,7 @@ function asr_sus_pagina_ajustes(): void {
 					<td>
 						<label>
 							<input type="checkbox" name="asr_sus_borrar_al_desinstalar" value="1" <?php checked( (bool) get_option( 'asr_sus_borrar_al_desinstalar', 0 ) ); ?>>
-							<?php esc_html_e( 'Borrar también las tablas de suscriptores y envíos', 'asr-suscripcion' ); ?>
+							<?php esc_html_e( 'Borrar también las tablas de suscriptores y envíos (la lista de supresión y su sal se conservan siempre)', 'asr-suscripcion' ); ?>
 						</label>
 					</td>
 				</tr>

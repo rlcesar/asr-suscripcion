@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-16T10:08:09+00:00\n"
+"POT-Creation-Date: 2026-12-16T10:12:59+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: asr-suscripcion\n"
@@ -120,15 +120,15 @@ msgid "Proxies descartados por no ser válidos: %s"
 msgstr ""
 
 #: includes/ajustes.php:174
-#: includes/retencion.php:221
-#: includes/retencion.php:231
-#: includes/retencion.php:277
-#: includes/retencion.php:285
+#: includes/retencion.php:255
+#: includes/retencion.php:265
+#: includes/retencion.php:311
+#: includes/retencion.php:319
 msgid "Suscripción a comunicados"
 msgstr ""
 
 #: includes/ajustes.php:175
-#: includes/baja.php:206
+#: includes/baja.php:217
 msgid "Suscripción"
 msgstr ""
 
@@ -137,7 +137,7 @@ msgid "Al desinstalar"
 msgstr ""
 
 #: includes/ajustes.php:212
-msgid "Borrar también las tablas de suscriptores y envíos"
+msgid "Borrar también las tablas de suscriptores y envíos (la lista de supresión y su sal se conservan siempre)"
 msgstr ""
 
 #: includes/alta.php:204
@@ -145,7 +145,7 @@ msgid "Te hemos enviado un correo para confirmar la suscripción. Hasta que lo c
 msgstr ""
 
 #: includes/alta.php:208
-#: includes/baja.php:197
+#: includes/baja.php:208
 msgid "Escribe un correo electrónico válido."
 msgstr ""
 
@@ -157,92 +157,92 @@ msgstr ""
 msgid "Demasiados intentos. Prueba de nuevo más tarde."
 msgstr ""
 
-#: includes/baja.php:178
+#: includes/baja.php:189
 #: includes/correo-baja.php:72
 msgid "Te has dado de baja"
 msgstr ""
 
-#: includes/baja.php:179
+#: includes/baja.php:190
 msgid "Esta dirección ya no recibirá los comunicados de Kumho Motorsport Europe. Te confirmamos la baja también por correo."
 msgstr ""
 
-#: includes/baja.php:182
+#: includes/baja.php:193
 msgid "Darte de baja de los comunicados"
 msgstr ""
 
-#: includes/baja.php:183
+#: includes/baja.php:194
 msgid "Pulsa el botón para dejar de recibir los comunicados de prensa de Kumho Motorsport Europe."
 msgstr ""
 
-#: includes/baja.php:186
+#: includes/baja.php:197
 msgid "Revisa tu correo"
 msgstr ""
 
-#: includes/baja.php:187
+#: includes/baja.php:198
 msgid "Si esta dirección está suscrita, te hemos enviado un enlace para darte de baja."
 msgstr ""
 
-#: includes/baja.php:190
+#: includes/baja.php:201
 msgid "Demasiados intentos"
 msgstr ""
 
-#: includes/baja.php:191
+#: includes/baja.php:202
 msgid "Prueba de nuevo más tarde."
 msgstr ""
 
 #. translators: %s: responsable del tratamiento.
-#: includes/baja.php:195
-#: includes/baja.php:214
+#: includes/baja.php:206
+#: includes/baja.php:225
 #: includes/correo-comunicado.php:230
 #: includes/correo-comunicado.php:276
 msgid "Darme de baja"
 msgstr ""
 
-#: includes/baja.php:196
+#: includes/baja.php:207
 msgid "Escribe tu correo y, si está suscrito, te enviaremos un enlace para darte de baja."
 msgstr ""
 
-#: includes/baja.php:200
+#: includes/baja.php:211
 #: includes/confirmacion.php:118
 msgid "Enlace no válido"
 msgstr ""
 
-#: includes/baja.php:201
+#: includes/baja.php:212
 msgid "Este enlace no es válido o ya no funciona. Si quieres darte de baja, pide un enlace nuevo con tu correo."
 msgstr ""
 
-#: includes/baja.php:219
+#: includes/baja.php:230
 #: includes/formulario.php:52
-#: includes/retencion.php:252
+#: includes/retencion.php:286
 msgid "Correo electrónico"
 msgstr ""
 
-#: includes/baja.php:223
+#: includes/baja.php:234
 #: includes/formulario.php:60
 msgid "No rellenes este campo"
 msgstr ""
 
-#: includes/baja.php:226
+#: includes/baja.php:237
 msgid "Enviar enlace de baja"
 msgstr ""
 
-#: includes/baja.php:230
+#: includes/baja.php:241
 #: includes/correo-baja.php:53
 #: includes/correo-baja.php:84
 msgid "Volver a suscribirme"
 msgstr ""
 
-#: includes/baja.php:233
-#: includes/baja.php:238
+#: includes/baja.php:244
+#: includes/baja.php:249
 #: includes/confirmacion.php:131
 msgid "Ir a la web"
 msgstr ""
 
-#: includes/baja.php:234
+#: includes/baja.php:245
 msgid "¿Te has equivocado de enlace? Vuelve a suscribirte desde la web, será un proceso nuevo con confirmación por correo."
 msgstr ""
 
-#: includes/baja.php:236
+#: includes/baja.php:247
 msgid "Pedir un enlace nuevo"
 msgstr ""
 
@@ -461,60 +461,60 @@ msgstr ""
 msgid "No enviar"
 msgstr ""
 
-#: includes/retencion.php:253
+#: includes/retencion.php:287
 msgid "Medio"
 msgstr ""
 
-#: includes/retencion.php:254
+#: includes/retencion.php:288
 msgid "Estado"
 msgstr ""
 
-#: includes/retencion.php:255
+#: includes/retencion.php:289
 msgid "Idioma"
 msgstr ""
 
-#: includes/retencion.php:256
+#: includes/retencion.php:290
 msgid "Fecha de alta"
 msgstr ""
 
-#: includes/retencion.php:257
+#: includes/retencion.php:291
 msgid "Fecha de confirmación"
 msgstr ""
 
-#: includes/retencion.php:258
+#: includes/retencion.php:292
 msgid "Fecha de baja"
 msgstr ""
 
-#: includes/retencion.php:259
+#: includes/retencion.php:293
 msgid "Versión del texto aceptado"
 msgstr ""
 
-#: includes/retencion.php:260
+#: includes/retencion.php:294
 msgid "Origen del alta"
 msgstr ""
 
-#: includes/retencion.php:261
+#: includes/retencion.php:295
 msgid "Referencia del consentimiento"
 msgstr ""
 
-#: includes/retencion.php:264
+#: includes/retencion.php:298
 msgid "Comunicados recibidos (registro de envíos)"
 msgstr ""
 
-#: includes/retencion.php:278
+#: includes/retencion.php:312
 msgid "Datos de la suscripción por correo a los comunicados de prensa."
 msgstr ""
 
-#: includes/retencion.php:289
+#: includes/retencion.php:323
 msgid "Lista de supresión"
 msgstr ""
 
-#: includes/retencion.php:290
-msgid "Solo se conserva una huella no reversible de la dirección, para no volver a escribirle tras la baja."
+#: includes/retencion.php:324
+msgid "Solo se conserva una huella cifrada de la dirección, para no volver a escribirle tras la baja."
 msgstr ""
 
-#: includes/retencion.php:324
-msgid "Se conserva solo una huella no reversible de la dirección (hash con sal propia) y la fecha, para no volver a escribirle."
+#: includes/retencion.php:358
+msgid "Se conserva solo una huella cifrada de la dirección (hash con sal propia) y la fecha, para no volver a escribirle."
 msgstr ""
 
 #: includes/textos.php:18
