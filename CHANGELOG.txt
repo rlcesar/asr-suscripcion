@@ -1,6 +1,7 @@
 # Registro de cambios
 
 ## [Sin publicar]
+- Revisión: trabajo del alta diferido y aviso a activos (sin enumeración por tiempos), IP con proxies de confianza y tope global, ultimo_correo solo si wp_mail va bien, respaldo sin página de privacidad, mensaje de red por gettext.
 
 ## [0.1.0] - 2026-12-16
 - S1: tablas `asr_sus_suscriptores` y `asr_sus_envios` (dbDelta, versión de esquema 1), columna `idioma` es|en, ajustes (responsable «ASR Tyres» pendiente de confirmar, NIF, dirección, remitente, versión del texto legal) y desinstalación opcional de las tablas.

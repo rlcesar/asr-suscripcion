@@ -54,18 +54,38 @@ function asr_sus_enviar_confirmacion( string $email, string $idioma, string $tok
 	return (bool) asr_sus_en_idioma(
 		$idioma,
 		static function () use ( $email, $token ): bool {
-			$asunto = __( 'Confirma tu suscripción a los comunicados de Kumho Motorsport Europe', 'asr-suscripcion' );
-			$cuerpo = sprintf(
+			$asunto  = __( 'Confirma tu suscripción a los comunicados de Kumho Motorsport Europe', 'asr-suscripcion' );
+			$url_pol = asr_sus_url_privacidad();
+			$cuerpo  = sprintf(
 				/* translators: 1: enlace de confirmación, 2: días de caducidad, 3: responsable, 4: política de privacidad. */
 				__(
-					"Hola:\n\nSe ha pedido recibir por correo los comunicados de prensa de Kumho Motorsport Europe con esta dirección.\n\nPara confirmar la suscripción, abre este enlace (caduca en %2\$d días):\n\n%1\$s\n\nSi no has sido tú, ignora este mensaje: no recibirás nada.\n\nResponsable: %3\$s.\nPolítica de privacidad: %4\$s",
+					"Hola:\n\nSe ha pedido recibir por correo los comunicados de prensa de Kumho Motorsport Europe con esta dirección.\n\nPara confirmar la suscripción, abre este enlace (caduca en %2\$d días):\n\n%1\$s\n\nSi no has sido tú, ignora este mensaje: no recibirás nada.\n\nResponsable: %3\$s.%4\$s",
 					'asr-suscripcion'
 				),
 				asr_sus_url_accion( 'confirmar', $token ),
 				ASR_SUS_TOKEN_DIAS,
 				asr_sus_responsable_linea(),
-				asr_sus_url_privacidad()
+				'' !== $url_pol ? "\n" . sprintf( /* translators: %s: URL. */ __( 'Política de privacidad: %s', 'asr-suscripcion' ), $url_pol ) : ''
 			);
+			return wp_mail( $email, $asunto, $cuerpo, asr_sus_cabeceras() );
+		}
+	);
+}
+
+/**
+ * Aviso a quien pide suscribirse con un email que ya está activo (para que la
+ * respuesta y el comportamiento no revelen si el email existe).
+ *
+ * @param string $email  Destinatario.
+ * @param string $idioma `es` o `en`.
+ * @return bool
+ */
+function asr_sus_enviar_ya_suscrito( string $email, string $idioma ): bool {
+	return (bool) asr_sus_en_idioma(
+		$idioma,
+		static function () use ( $email ): bool {
+			$asunto = __( 'Ya estás suscrito a los comunicados de Kumho Motorsport Europe', 'asr-suscripcion' );
+			$cuerpo = __( "Hola:\n\nHas pedido suscribirte a los comunicados de prensa de Kumho Motorsport Europe, pero esta dirección ya estaba suscrita. No tienes que hacer nada.\n\nSi no has sido tú, ignora este mensaje.", 'asr-suscripcion' );
 			return wp_mail( $email, $asunto, $cuerpo, asr_sus_cabeceras() );
 		}
 	);

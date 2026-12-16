@@ -56,7 +56,7 @@
 					}
 				} )
 				.catch( function () {
-					decir( form.getAttribute( 'data-idioma' ) === 'en' ? 'Something went wrong. Please try again.' : 'Algo ha fallado. Inténtalo de nuevo.', true );
+					decir( form.getAttribute( 'data-error-red' ) || '', true );
 				} )
 				.then( function () {
 					boton.disabled = false;

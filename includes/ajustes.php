@@ -27,6 +27,8 @@ function asr_sus_ajuste( string $clave ): string {
 		'remitente_nombre'      => 'Kumho Motorsport Europe',
 		'remitente_email'       => '',
 		'version_texto'         => '1',
+		'proxies_confianza'     => '',
+		'tope_global'           => '60',
 	);
 	$valor    = get_option( 'asr_sus_' . $clave, $defectos[ $clave ] ?? '' );
 	return is_string( $valor ) ? $valor : '';
@@ -69,6 +71,16 @@ function asr_sus_campos_ajustes(): array {
 			'tipo'     => 'text',
 			'ayuda'    => __( 'Súbela al cambiar el texto legal: se guarda con cada consentimiento.', 'asr-suscripcion' ),
 		),
+		'proxies_confianza'     => array(
+			'etiqueta' => __( 'Proxies de confianza', 'asr-suscripcion' ),
+			'tipo'     => 'text',
+			'ayuda'    => __( 'IPs o rangos CIDR separados por comas. Solo si la conexión llega desde uno de ellos se usa X-Forwarded-For para el límite por IP. Vacío por defecto.', 'asr-suscripcion' ),
+		),
+		'tope_global'           => array(
+			'etiqueta' => __( 'Tope global de altas por hora', 'asr-suscripcion' ),
+			'tipo'     => 'number',
+			'ayuda'    => __( 'Límite total de altas por hora, para frenar el envío masivo de correos de confirmación.', 'asr-suscripcion' ),
+		),
 	);
 }
 
@@ -81,7 +93,7 @@ add_action(
 				'asr_sus_' . $clave,
 				array(
 					'type'              => 'string',
-					'sanitize_callback' => 'remitente_email' === $clave ? 'sanitize_email' : 'sanitize_text_field',
+					'sanitize_callback' => 'remitente_email' === $clave ? 'sanitize_email' : ( 'tope_global' === $clave ? 'absint' : 'sanitize_text_field' ),
 					'default'           => '',
 				)
 			);

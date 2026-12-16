@@ -47,7 +47,7 @@ function asr_sus_render_formulario(): string {
 
 	ob_start();
 	?>
-	<form class="asr-sus" method="post" action="#" novalidate data-asr-sus data-endpoint="<?php echo esc_url( rest_url( 'asr-sus/v1/alta' ) ); ?>" data-idioma="<?php echo esc_attr( $idioma ); ?>">
+	<form class="asr-sus" method="post" action="#" novalidate data-asr-sus data-endpoint="<?php echo esc_url( rest_url( 'asr-sus/v1/alta' ) ); ?>" data-idioma="<?php echo esc_attr( $idioma ); ?>" data-error-red="<?php echo esc_attr__( 'Algo ha fallado. Inténtalo de nuevo.', 'asr-suscripcion' ); ?>">
 		<div class="asr-sus-campo">
 			<label for="<?php echo esc_attr( $p ); ?>email"><?php esc_html_e( 'Correo electrónico', 'asr-suscripcion' ); ?></label>
 			<input type="email" id="<?php echo esc_attr( $p ); ?>email" name="email" required autocomplete="email" maxlength="190" inputmode="email">

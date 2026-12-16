@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-16T09:07:00+00:00\n"
+"POT-Creation-Date: 2026-12-16T09:10:18+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: asr-suscripcion\n"
@@ -29,71 +29,87 @@ msgstr ""
 msgid "César Rodríguez López"
 msgstr ""
 
-#: includes/ajustes.php:43
+#: includes/ajustes.php:45
 msgid "Responsable del tratamiento"
 msgstr ""
 
-#: includes/ajustes.php:45
+#: includes/ajustes.php:47
 msgid "Razón social que aparece en el pie legal del formulario."
 msgstr ""
 
-#: includes/ajustes.php:48
+#: includes/ajustes.php:50
 msgid "NIF del responsable"
 msgstr ""
 
-#: includes/ajustes.php:53
+#: includes/ajustes.php:55
 msgid "Dirección del responsable"
 msgstr ""
 
-#: includes/ajustes.php:58
+#: includes/ajustes.php:60
 msgid "Nombre del remitente"
 msgstr ""
 
-#: includes/ajustes.php:63
+#: includes/ajustes.php:65
 msgid "Correo del remitente"
 msgstr ""
 
-#: includes/ajustes.php:65
+#: includes/ajustes.php:67
 msgid "Vacío: se usa el remitente por defecto de WordPress."
 msgstr ""
 
-#: includes/ajustes.php:68
+#: includes/ajustes.php:70
 msgid "Versión del texto legal"
 msgstr ""
 
-#: includes/ajustes.php:70
+#: includes/ajustes.php:72
 msgid "Súbela al cambiar el texto legal: se guarda con cada consentimiento."
 msgstr ""
 
-#: includes/ajustes.php:105
+#: includes/ajustes.php:75
+msgid "Proxies de confianza"
+msgstr ""
+
+#: includes/ajustes.php:77
+msgid "IPs o rangos CIDR separados por comas. Solo si la conexión llega desde uno de ellos se usa X-Forwarded-For para el límite por IP. Vacío por defecto."
+msgstr ""
+
+#: includes/ajustes.php:80
+msgid "Tope global de altas por hora"
+msgstr ""
+
+#: includes/ajustes.php:82
+msgid "Límite total de altas por hora, para frenar el envío masivo de correos de confirmación."
+msgstr ""
+
+#: includes/ajustes.php:117
 msgid "Suscripción a comunicados"
 msgstr ""
 
-#: includes/ajustes.php:106
+#: includes/ajustes.php:118
 msgid "Suscripción"
 msgstr ""
 
-#: includes/ajustes.php:139
+#: includes/ajustes.php:151
 msgid "Al desinstalar"
 msgstr ""
 
-#: includes/ajustes.php:143
+#: includes/ajustes.php:155
 msgid "Borrar también las tablas de suscriptores y envíos"
 msgstr ""
 
-#: includes/alta.php:107
+#: includes/alta.php:173
 msgid "Te hemos enviado un correo para confirmar la suscripción. Hasta que lo confirmes no recibirás nada."
 msgstr ""
 
-#: includes/alta.php:111
+#: includes/alta.php:177
 msgid "Escribe un correo electrónico válido."
 msgstr ""
 
-#: includes/alta.php:114
+#: includes/alta.php:180
 msgid "Marca la casilla para poder suscribirte."
 msgstr ""
 
-#: includes/alta.php:118
+#: includes/alta.php:184
 msgid "Demasiados intentos. Prueba de nuevo más tarde."
 msgstr ""
 
@@ -134,7 +150,7 @@ msgid "Confirma tu suscripción a los comunicados de Kumho Motorsport Europe"
 msgstr ""
 
 #. translators: 1: enlace de confirmación, 2: días de caducidad, 3: responsable, 4: política de privacidad.
-#: includes/correos.php:60
+#: includes/correos.php:61
 #, php-format
 msgid ""
 "Hola:\n"
@@ -147,8 +163,30 @@ msgid ""
 "\n"
 "Si no has sido tú, ignora este mensaje: no recibirás nada.\n"
 "\n"
-"Responsable: %3$s.\n"
-"Política de privacidad: %4$s"
+"Responsable: %3$s.%4$s"
+msgstr ""
+
+#. translators: %s: URL.
+#: includes/correos.php:68
+#, php-format
+msgid "Política de privacidad: %s"
+msgstr ""
+
+#: includes/correos.php:87
+msgid "Ya estás suscrito a los comunicados de Kumho Motorsport Europe"
+msgstr ""
+
+#: includes/correos.php:88
+msgid ""
+"Hola:\n"
+"\n"
+"Has pedido suscribirte a los comunicados de prensa de Kumho Motorsport Europe, pero esta dirección ya estaba suscrita. No tienes que hacer nada.\n"
+"\n"
+"Si no has sido tú, ignora este mensaje."
+msgstr ""
+
+#: includes/formulario.php:50
+msgid "Algo ha fallado. Inténtalo de nuevo."
 msgstr ""
 
 #: includes/formulario.php:52

@@ -15,5 +15,8 @@ Plugin `asr-suscripcion` (ASR Racing): suscripción por correo a los comunicados
 - Idioma: el de la página del formulario (hidden `data-idioma`, lista blanca es|en); `asr_sus_en_idioma()` cambia locale, gettext y WPML (`en-us`) para correos y página de confirmación.
 - Consentimiento: `texto_version` (ajuste `asr_sus_version_texto`), `idioma`, `fecha_alta` y `fecha_confirmacion`.
 
+- Respuesta igual en tiempo: el trabajo (BD y correo) va diferido a `shutdown` tras `fastcgi_finish_request`/`litespeed_finish_request`. Un email activo recibe un aviso «ya estás suscrito» (respeta los 10 min). `ultimo_correo` solo se marca si `wp_mail` tiene éxito; los fallos van a `error_log` sin el email completo.
+- IP del límite: solo `REMOTE_ADDR`, salvo que esté en el ajuste `asr_sus_proxies_confianza` (IPs/CIDR, vacío por defecto): entonces se usa `X-Forwarded-For` (último no confiable de derecha a izquierda). **Comprobar en SiteGround/Axarnet** qué IP llega en `REMOTE_ADDR` y si hay proxy; si no, el límite sería global. Tope global de altas por hora: `asr_sus_tope_global` (60).
+
 ## Pendiente (S3–S5)
 Envío de comunicados, baja y retención, privacidad (exportar/borrar), admin del listado. Página de privacidad EN (hoy el enlace cae a la ES si no hay traducción).
