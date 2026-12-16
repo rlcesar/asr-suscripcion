@@ -181,7 +181,7 @@ class Asr_Sus_Lista extends WP_List_Table {
 	 * @return string
 	 */
 	protected function column_email( $item ): string {
-		$base = array_filter( $this->filtro, 'strlen' );
+		$base = asr_sus_args_filtro( $this->filtro );
 		$mk   = static function ( string $accion ) use ( $item, $base ): string {
 			return esc_url( asr_sus_url_panel( 'suscriptores', array_merge( $base, array( 'confirmar' => $accion, 'ids' => (string) (int) $item->id ) ) ) ); // phpcs:ignore WordPress.Arrays.ArrayDeclarationSpacing.AssociativeArrayFound
 		};

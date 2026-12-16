@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ASR Racing — Suscripción a comunicados 0.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/asr-suscripcion\n"
-"POT-Creation-Date: 2026-12-16T10:26:42+00:00\n"
+"POT-Creation-Date: 2026-12-16T10:33:45+00:00\n"
 "PO-Revision-Date: 2026-12-16T09:30:00+00:00\n"
 "Last-Translator: ASR Racing\n"
 "Language-Team: English (UK)\n"
@@ -78,19 +78,19 @@ msgstr "Sending status of each press release"
 msgid "Comunicado"
 msgstr "Press release"
 
-#: includes/admin-envios.php:195 includes/admin-exportar.php:125
-#: includes/admin-suscriptores.php:384 includes/class-asr-sus-lista.php:53
+#: includes/admin-envios.php:195 includes/admin-exportar.php:128
+#: includes/admin-suscriptores.php:440 includes/class-asr-sus-lista.php:53
 #: includes/retencion.php:289
 msgid "Idioma"
 msgstr "Language"
 
-#: includes/admin-envios.php:196 includes/admin-exportar.php:118
-#: includes/admin.php:364 includes/class-asr-sus-lista.php:54
+#: includes/admin-envios.php:196 includes/admin-exportar.php:121
+#: includes/admin.php:362 includes/class-asr-sus-lista.php:54
 #: includes/retencion.php:288
 msgid "Estado"
 msgstr "Status"
 
-#: includes/admin-envios.php:197 includes/admin.php:318
+#: includes/admin-envios.php:197 includes/admin.php:316
 msgid "Pendientes"
 msgstr "Pending"
 
@@ -114,127 +114,131 @@ msgstr "Actions"
 msgid "Todavía no hay comunicados con envío."
 msgstr "There are no press releases with a sending yet."
 
-#: includes/admin-exportar.php:113
+#: includes/admin-exportar.php:116
 msgid "Exportar a CSV"
 msgstr "Export to CSV"
 
-#: includes/admin-exportar.php:114
+#: includes/admin-exportar.php:117
 msgid "Exporta con el estado y el idioma elegidos. No incluye la referencia del consentimiento. Cada exportación queda registrada (quién y cuándo)."
 msgstr "Exports with the chosen status and language. It does not include the consent reference. Each export is logged (who and when)."
 
-#: includes/admin-exportar.php:120 includes/admin-exportar.php:127
+#: includes/admin-exportar.php:123 includes/admin-exportar.php:130
 #: includes/class-asr-sus-lista.php:154
 msgid "Todos"
 msgstr "All"
 
-#: includes/admin-exportar.php:131
+#: includes/admin-exportar.php:134
 msgid "Descargar CSV"
 msgstr "Download CSV"
 
-#: includes/admin-exportar.php:134
+#: includes/admin-exportar.php:137
 msgid "Últimas exportaciones"
 msgstr "Latest exports"
 
 #. translators: 1: fecha, 2: usuario, 3: número de filas.
-#: includes/admin-exportar.php:143
+#: includes/admin-exportar.php:146
 #, php-format
 msgid "%1$s — %2$s (%3$d filas)"
 msgstr "%1$s — %2$s (%3$d rows)"
 
-#: includes/admin-suscriptores.php:77
+#: includes/admin-suscriptores.php:94
 msgid "Activo"
 msgstr "Active"
 
-#: includes/admin-suscriptores.php:78
+#: includes/admin-suscriptores.php:95
 msgid "Pendiente"
 msgstr "Pending"
 
-#: includes/admin-suscriptores.php:79 includes/class-asr-sus-lista.php:59
+#: includes/admin-suscriptores.php:96 includes/class-asr-sus-lista.php:59
 msgid "Baja"
 msgstr "Unsubscribed"
 
+#: includes/admin-suscriptores.php:220
+msgid "Acción no válida."
+msgstr "Invalid action."
+
 #. translators: %d: número.
-#: includes/admin-suscriptores.php:278
+#: includes/admin-suscriptores.php:341
 #, php-format
 msgid "¿Dar de baja a %d suscriptor(es)? Se guardará solo la huella en la lista de supresión y se borrarán sus datos."
 msgstr "Unsubscribe %d subscriber(s)? Only the fingerprint is kept in the suppression list and their data is deleted."
 
-#: includes/admin-suscriptores.php:279 includes/class-asr-sus-lista.php:109
+#: includes/admin-suscriptores.php:342 includes/class-asr-sus-lista.php:109
 #: includes/class-asr-sus-lista.php:193
 msgid "Dar de baja"
 msgstr "Unsubscribe"
 
 #. translators: %d: número.
-#: includes/admin-suscriptores.php:283
+#: includes/admin-suscriptores.php:346
 #, php-format
 msgid "¿Borrar definitivamente a %d suscriptor(es) y sus registros de envío? No se puede deshacer."
 msgstr "Permanently delete %d subscriber(s) and their sending records? This cannot be undone."
 
-#: includes/admin-suscriptores.php:284 includes/class-asr-sus-lista.php:111
+#: includes/admin-suscriptores.php:347 includes/class-asr-sus-lista.php:111
 msgid "Borrar definitivamente"
 msgstr "Delete permanently"
 
 #. translators: 1: número, 2: tope.
-#: includes/admin-suscriptores.php:288
+#: includes/admin-suscriptores.php:351
 #, php-format
 msgid "¿Reenviar la confirmación a %1$d pendiente(s)? Se respeta la espera de 10 minutos entre correos y salen como mucho %2$d por vez."
 msgstr "Resend the confirmation to %1$d pending subscriber(s)? The 10-minute wait between emails is respected and at most %2$d go out at a time."
 
-#: includes/admin-suscriptores.php:289 includes/class-asr-sus-lista.php:110
+#: includes/admin-suscriptores.php:352 includes/class-asr-sus-lista.php:110
 #: includes/class-asr-sus-lista.php:190
 msgid "Reenviar confirmación"
 msgstr "Resend confirmation"
 
-#: includes/admin-suscriptores.php:293 includes/admin.php:160
+#: includes/admin-suscriptores.php:356 includes/admin.php:160
 msgid "No se ha seleccionado ningún suscriptor."
 msgstr "No subscriber selected."
 
-#: includes/admin-suscriptores.php:298
+#: includes/admin-suscriptores.php:361
 msgid "Confirma la acción"
 msgstr "Confirm the action"
 
-#: includes/admin-suscriptores.php:322
+#: includes/admin-suscriptores.php:385
 msgid "Cancelar"
 msgstr "Cancel"
 
-#: includes/admin-suscriptores.php:349
+#: includes/admin-suscriptores.php:412
 msgid "Buscar por correo"
 msgstr "Search by email"
 
-#: includes/admin-suscriptores.php:369
+#: includes/admin-suscriptores.php:425
 msgid "Añadir un suscriptor a mano"
 msgstr "Add a subscriber manually"
 
-#: includes/admin-suscriptores.php:370
+#: includes/admin-suscriptores.php:426
 msgid "Solo si ya tienes su consentimiento verificado (por ejemplo, un correo guardado). Se añade como activo, con origen «manual». No se envía ningún correo."
 msgstr "Only if you already have their verified consent (for example, a saved email). They are added as active, with origin “manual”. No email is sent."
 
-#: includes/admin-suscriptores.php:376 includes/class-asr-sus-lista.php:51
+#: includes/admin-suscriptores.php:432 includes/class-asr-sus-lista.php:51
 msgid "Correo"
 msgstr "Email"
 
-#: includes/admin-suscriptores.php:380 includes/class-asr-sus-lista.php:52
+#: includes/admin-suscriptores.php:436 includes/class-asr-sus-lista.php:52
 #: includes/retencion.php:287
 msgid "Medio"
 msgstr "Media outlet"
 
-#: includes/admin-suscriptores.php:393 includes/retencion.php:295
+#: includes/admin-suscriptores.php:449 includes/retencion.php:295
 msgid "Referencia del consentimiento"
 msgstr "Consent reference"
 
-#: includes/admin-suscriptores.php:396
+#: includes/admin-suscriptores.php:452
 msgid "Dónde y cuándo lo dio (p. ej. «correo del 12/12/2026»). Solo se ve en este panel."
 msgstr "Where and when it was given (e.g. “email of 12/12/2026”). Only visible in this panel."
 
-#: includes/admin-suscriptores.php:400
+#: includes/admin-suscriptores.php:456
 msgid "Verificación"
 msgstr "Verification"
 
-#: includes/admin-suscriptores.php:402
+#: includes/admin-suscriptores.php:458
 msgid "Consentimiento verificado"
 msgstr "Consent verified"
 
-#: includes/admin-suscriptores.php:406
+#: includes/admin-suscriptores.php:462
 msgid "Añadir suscriptor activo"
 msgstr "Add active subscriber"
 
@@ -242,7 +246,7 @@ msgstr "Add active subscriber"
 msgid "Resumen"
 msgstr "Summary"
 
-#: includes/admin.php:24 includes/admin.php:360
+#: includes/admin.php:24 includes/admin.php:358
 msgid "Suscriptores"
 msgstr "Subscribers"
 
@@ -338,96 +342,96 @@ msgstr "You do not have permission to view this page."
 msgid "Secciones de Suscripción"
 msgstr "Subscription sections"
 
-#: includes/admin.php:249
+#: includes/admin.php:248
 msgid "Hay envíos abiertos pero no hay ningún lote programado. El latido (cada 15 min) debería reactivarlo; si no, comprueba que WP-Cron se ejecuta."
 msgstr "There are open sendings but no batch is scheduled. The heartbeat (every 15 min) should reactivate it; if not, check that WP-Cron is running."
 
-#: includes/admin.php:251
+#: includes/admin.php:250
 msgid "El siguiente lote de envío está atrasado más de 10 minutos: WP-Cron no se está ejecutando (¿sin visitas o desactivado?)."
 msgstr "The next sending batch is more than 10 minutes late: WP-Cron is not running (no visits or disabled?)."
 
-#: includes/admin.php:255
+#: includes/admin.php:254
 msgid "El latido de la cola está atrasado más de 20 minutos: WP-Cron no se está ejecutando."
 msgstr "The queue heartbeat is more than 20 minutes late: WP-Cron is not running."
 
-#: includes/admin.php:261
+#: includes/admin.php:260
 msgid "Hay un comunicado programado cuya hora ya pasó hace más de 10 minutos y no ha empezado: WP-Cron no se está ejecutando."
 msgstr "A press release is scheduled whose time passed more than 10 minutes ago and has not started: WP-Cron is not running."
 
-#: includes/admin.php:317
+#: includes/admin.php:315
 msgid "Activos"
 msgstr "Active"
 
-#: includes/admin.php:319
+#: includes/admin.php:317
 msgid "En baja (pendientes de borrar)"
 msgstr "Unsubscribed (pending deletion)"
 
-#: includes/admin.php:335
+#: includes/admin.php:333
 msgid "Avisos"
 msgstr "Notices"
 
 #. translators: 1: lista de ajustes, 2: enlace a Ajustes.
-#: includes/admin.php:344
+#: includes/admin.php:342
 #, php-format
 msgid "Faltan ajustes críticos: %1$s. %2$s"
 msgstr "Critical settings are missing: %1$s. %2$s"
 
-#: includes/admin.php:346
+#: includes/admin.php:344
 msgid "Ir a Ajustes"
 msgstr "Go to Settings"
 
-#: includes/admin.php:354
+#: includes/admin.php:352
 msgid "WP-Cron está desactivado (DISABLE_WP_CRON): comprueba que la tarea del servidor llama a wp-cron.php cada 5 minutos, o los envíos no saldrán."
 msgstr "WP-Cron is disabled (DISABLE_WP_CRON): check that the server task calls wp-cron.php every 5 minutes, or sendings will not go out."
 
-#: includes/admin.php:355
+#: includes/admin.php:353
 msgid "Recomendado: desactivar WP-Cron (DISABLE_WP_CRON) y crear una tarea real del servidor cada 5 minutos, para que los envíos no dependan de las visitas."
 msgstr "Recommended: disable WP-Cron (DISABLE_WP_CRON) and create a real server task every 5 minutes, so sendings do not depend on visits."
 
-#: includes/admin.php:362
+#: includes/admin.php:360
 msgid "Suscriptores por estado e idioma"
 msgstr "Subscribers by status and language"
 
 #. translators: %d: número de bajas.
-#: includes/admin.php:380
+#: includes/admin.php:378
 #, php-format
 msgid "Bajas en los últimos 30 días: %d."
 msgstr "Unsubscribes in the last 30 days: %d."
 
-#: includes/admin.php:382
+#: includes/admin.php:380
 msgid "Cola de envío"
 msgstr "Sending queue"
 
 #. translators: 1: pendientes, 2: enviando, 3: enviados, 4: errores, 5: omitidos.
-#: includes/admin.php:388
+#: includes/admin.php:386
 #, php-format
 msgid "Filas: %1$d pendientes, %2$d en curso, %3$d enviadas, %4$d con error, %5$d omitidas."
 msgstr "Rows: %1$d pending, %2$d in progress, %3$d sent, %4$d with error, %5$d skipped."
 
 #. translators: %s: fecha y hora.
-#: includes/admin.php:399
+#: includes/admin.php:397
 #, php-format
 msgid "Próximo lote: %s."
 msgstr "Next batch: %s."
 
 #. translators: %s: fecha y hora.
-#: includes/admin.php:400
+#: includes/admin.php:398
 msgid "No hay lote programado."
 msgstr "No batch scheduled."
 
-#: includes/admin.php:404
+#: includes/admin.php:402
 msgid "Próximos envíos programados"
 msgstr "Upcoming scheduled sendings"
 
-#: includes/admin.php:406
+#: includes/admin.php:404
 msgid "No hay comunicados programados."
 msgstr "There are no scheduled press releases."
 
-#: includes/admin.php:448
+#: includes/admin.php:446
 msgid "Al desinstalar"
 msgstr "On uninstall"
 
-#: includes/admin.php:452
+#: includes/admin.php:450
 msgid "Borrar también las tablas de suscriptores y envíos (la lista de supresión y su sal se conservan siempre)"
 msgstr "Also delete the subscribers and sends tables (the suppression list and its salt are always kept)"
 

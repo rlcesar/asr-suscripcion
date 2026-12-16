@@ -2,6 +2,9 @@
 
 ## [Sin publicar]
 
+## [0.5.2] - 2026-12-16
+- Revisión S5: la búsqueda (`s`) se conserva tras una acción en masa; los IDs no positivos se descartan antes de `absint`; el nonce de las acciones va ligado a la acción (`asr_sus_accion_{baja|borrar|reenviar}`) con lista blanca.
+
 ## [0.5.1] - 2026-12-16
 - Revisión S5: las acciones en masa del listado funcionaban solo por fila (el `action` de `WP_List_Table` pisaba al de admin-post). Ahora la tabla envía a la pestaña, que comprueba permiso y nonce de la tabla y redirige a la confirmación (sin efecto); la ejecución sigue por admin-post con `asr_sus_nonce`.
 - Exportación: se registra antes de emitir el CSV, `ignore_user_abort` y límite de tiempo ampliado. Limpieza menor en `asr_sus_avisos_cron`.
