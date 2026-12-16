@@ -108,7 +108,7 @@ class Asr_Sus_Cli {
 			);
 		}
 		WP_CLI\Utils\format_items( 'table', $filas, array( 'estado', 'n' ) );
-		$prox = $wpdb->get_var( $wpdb->prepare( 'SELECT MIN(proximo_intento) FROM ' . asr_sus_tabla_envios() . " WHERE comunicado_id = %d AND estado = 'pendiente'", $post_id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		$prox = $wpdb->get_var( $wpdb->prepare( 'SELECT MIN(proximo_intento) FROM ' . asr_sus_tabla_envios() . " WHERE comunicado_id = %d AND revision = 0 AND estado = 'pendiente'", $post_id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 		if ( $prox ) {
 			WP_CLI::log( 'Próximo reintento: ' . $prox . ' UTC' );
 		}

@@ -32,7 +32,7 @@ function asr_sus_estados_envio_texto(): array {
 }
 
 /**
- * Recuentos de filas por comunicado y estado, de golpe.
+ * Recuentos de filas del envío original (revisión 0) por comunicado y estado, de golpe.
  *
  * @param int[] $ids IDs de comunicados.
  * @return array<int, array<string, int>>
@@ -44,7 +44,7 @@ function asr_sus_recuentos_cola( array $ids ): array {
 	}
 	$marca = implode( ',', array_fill( 0, count( $ids ), '%d' ) );
 	// phpcs:ignore WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- lista de %d generada arriba.
-	$filas = $wpdb->get_results( $wpdb->prepare( 'SELECT comunicado_id, estado, COUNT(*) AS n FROM ' . asr_sus_tabla_envios() . " WHERE comunicado_id IN ({$marca}) GROUP BY comunicado_id, estado", ...$ids ) );
+	$filas = $wpdb->get_results( $wpdb->prepare( 'SELECT comunicado_id, estado, COUNT(*) AS n FROM ' . asr_sus_tabla_envios() . " WHERE revision = 0 AND comunicado_id IN ({$marca}) GROUP BY comunicado_id, estado", ...$ids ) );
 	$r     = array();
 	foreach ( (array) $filas as $fila ) {
 		$r[ (int) $fila->comunicado_id ][ $fila->estado ] = (int) $fila->n;
@@ -60,7 +60,7 @@ function asr_sus_recuentos_cola( array $ids ): array {
  */
 function asr_sus_contar_canceladas( int $post_id ): int {
 	global $wpdb;
-	return (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM ' . asr_sus_tabla_envios() . " WHERE comunicado_id = %d AND estado = 'omitido' AND ultimo_error = 'cancelado'", $post_id ) );
+	return (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM ' . asr_sus_tabla_envios() . " WHERE comunicado_id = %d AND revision = 0 AND estado = 'omitido' AND ultimo_error = 'cancelado'", $post_id ) );
 }
 
 /**
@@ -111,7 +111,7 @@ function asr_sus_admin_cola(): void {
 
 	if ( 'reintentar' === $accion ) {
 		// Solo las filas en error: las enviadas no se tocan, así nadie recibe dos veces.
-		$n = (int) $wpdb->query( $wpdb->prepare( "UPDATE {$tabla} SET estado = 'pendiente', intentos = 0, proximo_intento = NULL, ultimo_error = '' WHERE comunicado_id = %d AND estado = 'error'", $post_id ) );
+		$n = (int) $wpdb->query( $wpdb->prepare( "UPDATE {$tabla} SET estado = 'pendiente', intentos = 0, proximo_intento = NULL, ultimo_error = '' WHERE comunicado_id = %d AND revision = 0 AND estado = 'error'", $post_id ) );
 		update_post_meta( $post_id, 'asr_sus_estado_envio', 'enviando' );
 		delete_post_meta( $post_id, 'asr_sus_envio_fin' );
 		asr_sus_programar_lote( time() );
@@ -121,7 +121,7 @@ function asr_sus_admin_cola(): void {
 
 	if ( 'reanudar' === $accion ) {
 		if ( 'cancelado' === $estado ) {
-			$n = (int) $wpdb->query( $wpdb->prepare( "UPDATE {$tabla} SET estado = 'pendiente', ultimo_error = '' WHERE comunicado_id = %d AND estado = 'omitido' AND ultimo_error = 'cancelado'", $post_id ) );
+			$n = (int) $wpdb->query( $wpdb->prepare( "UPDATE {$tabla} SET estado = 'pendiente', ultimo_error = '' WHERE comunicado_id = %d AND revision = 0 AND estado = 'omitido' AND ultimo_error = 'cancelado'", $post_id ) );
 			update_post_meta( $post_id, 'asr_sus_estado_envio', 'enviando' );
 			delete_post_meta( $post_id, 'asr_sus_envio_fin' );
 		}
@@ -133,7 +133,7 @@ function asr_sus_admin_cola(): void {
 	// Cancelar: una cancelación antes de empezar equivale a «No enviar» del editor.
 	wp_clear_scheduled_hook( 'asr_sus_iniciar_envio', array( $post_id ) );
 	update_post_meta( $post_id, 'asr_sus_envio_modo', 'no' );
-	$n = (int) $wpdb->query( $wpdb->prepare( "UPDATE {$tabla} SET estado = 'omitido', ultimo_error = 'cancelado' WHERE comunicado_id = %d AND estado = 'pendiente'", $post_id ) );
+	$n = (int) $wpdb->query( $wpdb->prepare( "UPDATE {$tabla} SET estado = 'omitido', ultimo_error = 'cancelado' WHERE comunicado_id = %d AND revision = 0 AND estado = 'pendiente'", $post_id ) );
 	update_post_meta( $post_id, 'asr_sus_estado_envio', 'cancelado' );
 	asr_sus_volver( 'envios', 'cola_cancelada', $n );
 }

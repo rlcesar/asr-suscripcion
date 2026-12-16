@@ -171,14 +171,14 @@ function asr_sus_contar_activos( string $idioma ): int {
 }
 
 /**
- * Recuento de la cola de un comunicado por estado.
+ * Recuento de la cola del envío original (revisión 0) de un comunicado por estado.
  *
  * @param int $post_id ID del comunicado.
  * @return array<string, int>
  */
 function asr_sus_recuento_cola( int $post_id ): array {
 	global $wpdb;
-	$filas = $wpdb->get_results( $wpdb->prepare( 'SELECT estado, COUNT(*) AS n FROM ' . asr_sus_tabla_envios() . ' WHERE comunicado_id = %d GROUP BY estado', $post_id ) );
+	$filas = $wpdb->get_results( $wpdb->prepare( 'SELECT estado, COUNT(*) AS n FROM ' . asr_sus_tabla_envios() . ' WHERE comunicado_id = %d AND revision = 0 GROUP BY estado', $post_id ) );
 	$r     = array();
 	foreach ( (array) $filas as $fila ) {
 		$r[ $fila->estado ] = (int) $fila->n;
@@ -205,10 +205,10 @@ function asr_sus_iniciar_envio( int $post_id ): void {
 		return;
 	}
 	update_post_meta( $post_id, 'asr_sus_estado_envio', 'enviando' );
-	// La clave única (comunicado, suscriptor) impide duplicados.
+	// La clave única (comunicado, revisión, suscriptor) impide duplicados.
 	$wpdb->query(
 		$wpdb->prepare(
-			'INSERT IGNORE INTO ' . asr_sus_tabla_envios() . ' (comunicado_id, suscriptor_id, estado, fecha_creacion) SELECT %d, id, %s, %s FROM ' . asr_sus_tabla() . " WHERE estado = 'activo' AND idioma = %s",
+			'INSERT IGNORE INTO ' . asr_sus_tabla_envios() . ' (comunicado_id, revision, suscriptor_id, estado, fecha_creacion) SELECT %d, 0, id, %s, %s FROM ' . asr_sus_tabla() . " WHERE estado = 'activo' AND idioma = %s",
 			$post_id,
 			'pendiente',
 			current_time( 'mysql', true ),
@@ -260,7 +260,7 @@ function asr_sus_comunicados_enviando(): array {
 function asr_sus_cerrar_comunicados(): void {
 	global $wpdb;
 	foreach ( asr_sus_comunicados_enviando() as $post_id ) {
-		$abiertas = (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM ' . asr_sus_tabla_envios() . " WHERE comunicado_id = %d AND estado IN ('pendiente','enviando')", $post_id ) );
+		$abiertas = (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM ' . asr_sus_tabla_envios() . " WHERE comunicado_id = %d AND revision = 0 AND estado IN ('pendiente','enviando')", $post_id ) );
 		if ( 0 === $abiertas ) {
 			update_post_meta( $post_id, 'asr_sus_estado_envio', 'enviado' );
 			update_post_meta( $post_id, 'asr_sus_envio_fin', time() );

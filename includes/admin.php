@@ -381,7 +381,7 @@ function asr_sus_pintar_resumen(): void {
 	</table>
 	<p><?php echo esc_html( sprintf( /* translators: %d: número de bajas. */ __( 'Bajas en los últimos 30 días: %d.', 'asr-suscripcion' ), $bajas ) ); ?></p>
 
-	<h2><?php esc_html_e( 'Cola de envío', 'asr-suscripcion' ); ?></h2>
+	<h2><?php esc_html_e( 'Cola de envío (incluidas correcciones)', 'asr-suscripcion' ); ?></h2>
 	<p>
 		<?php
 		echo esc_html(
