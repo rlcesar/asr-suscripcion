@@ -7,5 +7,6 @@
 		<custom-field action="ignore">asr_sus_envio_hora</custom-field>
 		<custom-field action="ignore">asr_sus_publicado_ts</custom-field>
 		<custom-field action="ignore">asr_sus_envio_fin</custom-field>
+		<custom-field action="ignore">asr_sus_envio_aviso</custom-field>
 	</custom-fields>
 </wpml-config>

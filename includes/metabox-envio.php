@@ -40,6 +40,9 @@ function asr_sus_pintar_metabox( WP_Post $post ): void {
 		) . '</strong><br>' . esc_html__( 'Para cancelarlo, elige «No enviar» y pulsa Actualizar.', 'asr-suscripcion' ) . '</p>';
 	} elseif ( 'cancelado' === $estado ) {
 		echo '<p><strong>' . esc_html__( 'No se enviará.', 'asr-suscripcion' ) . '</strong></p>';
+		if ( 'hora_vacia' === get_post_meta( $post->ID, 'asr_sus_envio_aviso', true ) ) {
+			echo '<p style="color:#b32d2e">' . esc_html__( 'Elegiste «A las» sin indicar la hora: no se ha programado. Indica la hora y pulsa Actualizar.', 'asr-suscripcion' ) . '</p>';
+		}
 	} elseif ( $bloqueo ) {
 		$cola = asr_sus_recuento_cola( $post->ID );
 		echo '<p><strong>' . esc_html(

@@ -271,14 +271,12 @@ function asr_sus_texto_comunicado( array $d ): string {
 function asr_sus_cabeceras_comunicado( string $url_baja ): array {
 	$cabeceras = array( 'Content-Type: text/html; charset=UTF-8' );
 	$email     = sanitize_email( asr_sus_ajuste( 'remitente_email' ) );
-	$baja      = '<' . esc_url_raw( $url_baja ) . '>';
 	if ( is_email( $email ) ) {
 		$nombre      = trim( str_replace( array( "\r", "\n", '"', '<', '>' ), '', asr_sus_ajuste( 'remitente_nombre' ) ) );
 		$cabeceras[] = '' !== $nombre ? sprintf( 'From: "%s" <%s>', $nombre, $email ) : 'From: ' . $email;
 		$cabeceras[] = 'Reply-To: ' . $email;
-		$baja       .= ', <mailto:' . $email . '?subject=unsubscribe>';
 	}
-	$cabeceras[] = 'List-Unsubscribe: ' . $baja;
+	$cabeceras[] = 'List-Unsubscribe: <' . esc_url_raw( $url_baja ) . '>';
 	$cabeceras[] = 'List-Unsubscribe-Post: List-Unsubscribe=One-Click';
 	return $cabeceras;
 }
@@ -325,6 +323,11 @@ function asr_sus_enviar_comunicado( WP_Post $post, string $email, string $idioma
 	$fallo   = static function ( $e ) use ( &$error, $email ): void {
 		$error = $e instanceof WP_Error ? str_ireplace( $email, '[email]', $e->get_error_message() ) : 'wp_mail';
 	};
+	// PHPMailer propio (cabecera de baja sin codificar); wp_mail usa el global si ya es un PHPMailer.
+	require_once ASR_SUS_PLUGIN_DIR . 'includes/class-asr-sus-phpmailer.php';
+	global $phpmailer;
+	$previo    = $phpmailer;
+	$phpmailer = new Asr_Sus_PHPMailer( true ); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- se restaura en finally.
 	add_action( 'phpmailer_init', $alterno );
 	add_action( 'wp_mail_failed', $fallo );
 	try {
@@ -332,6 +335,7 @@ function asr_sus_enviar_comunicado( WP_Post $post, string $email, string $idioma
 	} finally {
 		remove_action( 'phpmailer_init', $alterno );
 		remove_action( 'wp_mail_failed', $fallo );
+		$phpmailer = $previo; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
 	}
 	if ( ! $ok && '' === $error ) {
 		$error = 'wp_mail';

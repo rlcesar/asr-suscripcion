@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ASR Racing — Suscripción a comunicados 0.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/asr-suscripcion\n"
-"POT-Creation-Date: 2026-12-16T09:46:28+00:00\n"
+"POT-Creation-Date: 2026-12-16T09:51:19+00:00\n"
 "PO-Revision-Date: 2026-12-16T09:30:00+00:00\n"
 "Last-Translator: ASR Racing\n"
 "Language-Team: English (UK)\n"
@@ -15,96 +15,12 @@ msgstr ""
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: asr-suscripcion\n"
 
-msgid "Correos por lote"
-msgstr "Emails per batch"
-
 msgid ""
-"Cuántos comunicados se envían de una vez (1–500). Valor provisional: se "
-"recalculará con los límites de correo del hosting, hoy sin confirmar."
+"Elegiste «A las» sin indicar la hora: no se ha programado. Indica la hora y "
+"pulsa Actualizar."
 msgstr ""
-"How many press releases are sent at once (1–500). Provisional value: it will "
-"be recalculated with the hosting email limits, not yet confirmed."
-
-msgid "Pausa entre lotes (minutos)"
-msgstr "Pause between batches (minutes)"
-
-msgid ""
-"Espera entre un lote y el siguiente (1–120). Valor provisional, igual que el "
-"tamaño del lote."
-msgstr ""
-"Wait between one batch and the next (1–120). Provisional value, like the "
-"batch size."
-
-msgid "Proxies descartados por no ser válidos: %s"
-msgstr "Proxies discarded as invalid: %s"
-
-msgid "Kumho Motorsport Europe"
-msgstr "Kumho Motorsport Europe"
-
-msgid "ASR Tyres & Motorsport"
-msgstr "ASR Tyres & Motorsport"
-
-msgid "Ver la galería"
-msgstr "View the gallery"
-
-msgid "Leer el comunicado en la web"
-msgstr "Read the press release on the website"
-
-msgid "Política de privacidad"
-msgstr "Privacy policy"
-
-msgid ""
-"Recibes este correo porque te suscribiste a los comunicados de Kumho "
-"Motorsport Europe."
-msgstr ""
-"You are receiving this email because you subscribed to Kumho Motorsport "
-"Europe press releases."
-
-msgid "Responsable del tratamiento: %s."
-msgstr "Data controller: %s."
-
-msgid "Darme de baja"
-msgstr "Unsubscribe"
-
-msgid "¿Prefieres recibirlos en otro idioma? Responde a este correo."
-msgstr "Prefer to receive them in another language? Reply to this email."
-
-msgid "Sala de prensa: envío por correo"
-msgstr "Press room: email delivery"
-
-msgid "Programado para el %s."
-msgstr "Scheduled for %s."
-
-msgid "Para cancelarlo, elige «No enviar» y pulsa Actualizar."
-msgstr "To cancel it, choose “Do not send” and click Update."
-
-msgid "No se enviará."
-msgstr "It will not be sent."
-
-msgid "Enviado."
-msgstr "Sent."
-
-msgid "Enviando…"
-msgstr "Sending…"
-
-msgid "Enviados: %1$d · pendientes: %2$d · con error: %3$d."
-msgstr "Sent: %1$d · pending: %2$d · failed: %3$d."
-
-msgid ""
-"Al publicar por primera vez se enviará a los suscriptores de este idioma. "
-"Actualizar después nunca reenvía."
-msgstr ""
-"When first published it will be sent to the subscribers of this language. "
-"Updating afterwards never resends it."
-
-msgid "A los 30 minutos de publicar"
-msgstr "30 minutes after publishing"
-
-msgid "A las"
-msgstr "At"
-
-msgid "No enviar"
-msgstr "Do not send"
+"You chose “At” without a time: nothing has been scheduled. Enter the time "
+"and click Update."
 
 #. Plugin Name of the plugin
 #: asr-suscripcion.php
@@ -185,6 +101,36 @@ msgid ""
 msgstr ""
 "Total sign-ups allowed per hour, to curb mass sending of confirmation emails."
 
+#: includes/ajustes.php:88
+msgid "Correos por lote"
+msgstr "Emails per batch"
+
+#: includes/ajustes.php:90
+msgid ""
+"Cuántos comunicados se envían de una vez (1–500). Valor provisional: se "
+"recalculará con los límites de correo del hosting, hoy sin confirmar."
+msgstr ""
+"How many press releases are sent at once (1–500). Provisional value: it will "
+"be recalculated with the hosting email limits, not yet confirmed."
+
+#: includes/ajustes.php:93
+msgid "Pausa entre lotes (minutos)"
+msgstr "Pause between batches (minutes)"
+
+#: includes/ajustes.php:95
+msgid ""
+"Espera entre un lote y el siguiente (1–120). Valor provisional, igual que el "
+"tamaño del lote."
+msgstr ""
+"Wait between one batch and the next (1–120). Provisional value, like the "
+"batch size."
+
+#. translators: %s: entradas descartadas.
+#: includes/ajustes.php:149
+#, php-format
+msgid "Proxies descartados por no ser válidos: %s"
+msgstr "Proxies discarded as invalid: %s"
+
 #: includes/ajustes.php:161
 msgid "Suscripción a comunicados"
 msgstr "Press release subscription"
@@ -264,6 +210,50 @@ msgstr "Confirm subscription"
 #: includes/confirmacion.php:125
 msgid "Ir a la web"
 msgstr "Go to the website"
+
+#: includes/correo-comunicado.php:108
+msgid "Kumho Motorsport Europe"
+msgstr "Kumho Motorsport Europe"
+
+#: includes/correo-comunicado.php:188
+msgid "ASR Tyres & Motorsport"
+msgstr "ASR Tyres & Motorsport"
+
+#: includes/correo-comunicado.php:193 includes/correo-comunicado.php:247
+msgid "Ver la galería"
+msgstr "View the gallery"
+
+#: includes/correo-comunicado.php:195 includes/correo-comunicado.php:249
+msgid "Leer el comunicado en la web"
+msgstr "Read the press release on the website"
+
+#: includes/correo-comunicado.php:202 includes/correo-comunicado.php:203
+#: includes/correo-comunicado.php:259
+msgid "Política de privacidad"
+msgstr "Privacy policy"
+
+#: includes/correo-comunicado.php:205 includes/correo-comunicado.php:252
+msgid ""
+"Recibes este correo porque te suscribiste a los comunicados de Kumho "
+"Motorsport Europe."
+msgstr ""
+"You are receiving this email because you subscribed to Kumho Motorsport "
+"Europe press releases."
+
+#. translators: %s: responsable del tratamiento.
+#: includes/correo-comunicado.php:206 includes/correo-comunicado.php:255
+#, php-format
+msgid "Responsable del tratamiento: %s."
+msgstr "Data controller: %s."
+
+#. translators: %s: responsable del tratamiento.
+#: includes/correo-comunicado.php:207 includes/correo-comunicado.php:257
+msgid "Darme de baja"
+msgstr "Unsubscribe"
+
+#: includes/correo-comunicado.php:208 includes/correo-comunicado.php:261
+msgid "¿Prefieres recibirlos en otro idioma? Responde a este correo."
+msgstr "Prefer to receive them in another language? Reply to this email."
 
 #: includes/correos.php:57
 msgid "Confirma tu suscripción a los comunicados de Kumho Motorsport Europe"
@@ -348,6 +338,58 @@ msgstr "Subscribe"
 #: includes/formulario.php:70
 msgid "Para suscribirte necesitas activar JavaScript."
 msgstr "You need to enable JavaScript to subscribe."
+
+#: includes/metabox-envio.php:17
+msgid "Sala de prensa: envío por correo"
+msgstr "Press room: email delivery"
+
+#. translators: %s: fecha y hora.
+#: includes/metabox-envio.php:37
+#, php-format
+msgid "Programado para el %s."
+msgstr "Scheduled for %s."
+
+#: includes/metabox-envio.php:40
+msgid "Para cancelarlo, elige «No enviar» y pulsa Actualizar."
+msgstr "To cancel it, choose “Do not send” and click Update."
+
+#: includes/metabox-envio.php:42
+msgid "No se enviará."
+msgstr "It will not be sent."
+
+#: includes/metabox-envio.php:49
+msgid "Enviado."
+msgstr "Sent."
+
+#: includes/metabox-envio.php:49
+msgid "Enviando…"
+msgstr "Sending…"
+
+#. translators: 1: enviados, 2: pendientes, 3: con error.
+#: includes/metabox-envio.php:53
+#, php-format
+msgid "Enviados: %1$d · pendientes: %2$d · con error: %3$d."
+msgstr "Sent: %1$d · pending: %2$d · failed: %3$d."
+
+#: includes/metabox-envio.php:60
+msgid ""
+"Al publicar por primera vez se enviará a los suscriptores de este idioma. "
+"Actualizar después nunca reenvía."
+msgstr ""
+"When first published it will be sent to the subscribers of this language. "
+"Updating afterwards never resends it."
+
+#: includes/metabox-envio.php:66
+msgid "A los 30 minutos de publicar"
+msgstr "30 minutes after publishing"
+
+#: includes/metabox-envio.php:68
+msgid "A las"
+msgstr "At"
+
+#: includes/metabox-envio.php:71
+msgid "No enviar"
+msgstr "Do not send"
 
 #: includes/textos.php:18
 msgid ""

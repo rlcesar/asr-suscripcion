@@ -87,7 +87,7 @@ function asr_sus_contenido_limpio( WP_Post $post ): string {
 		'sup'        => array(),
 		'sub'        => array(),
 	);
-	return wp_kses( $bruto, $etiquetas, array( 'http', 'https', 'mailto', 'tel' ) );
+	return wp_kses( $bruto, $etiquetas, array( 'http', 'https' ) );
 }
 
 /**
@@ -111,7 +111,7 @@ function asr_sus_href_absoluto( string $href, string $permalink ): ?string {
 	if ( '/' === $href[0] ) {
 		return home_url( $href );
 	}
-	return preg_match( '#^(https?://|mailto:|tel:)#i', $href ) ? $href : null;
+	return preg_match( '#^https?://#i', $href ) ? $href : null;
 }
 
 /**
@@ -192,7 +192,7 @@ function asr_sus_nodo_a_texto( DOMNode $nodo ): string {
 	}
 	if ( 'a' === $nodo->tagName && $nodo->hasAttribute( 'href' ) ) {
 		$url = $nodo->getAttribute( 'href' );
-		return trim( $dentro ) === $url || 'mailto:' . trim( $dentro ) === $url ? $dentro : $dentro . ' (' . $url . ')';
+		return trim( $dentro ) === $url ? $dentro : $dentro . ' (' . $url . ')';
 	}
 	return $dentro;
 }

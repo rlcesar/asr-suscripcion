@@ -93,8 +93,15 @@ function asr_sus_programar( int $post_id, array $eleccion, int $base ): void {
 	wp_clear_scheduled_hook( 'asr_sus_iniciar_envio', array( $post_id ) );
 	update_post_meta( $post_id, 'asr_sus_envio_modo', $eleccion['modo'] );
 	update_post_meta( $post_id, 'asr_sus_envio_hora', $eleccion['hora'] );
+	delete_post_meta( $post_id, 'asr_sus_envio_aviso' );
 	if ( 'no' === $eleccion['modo'] ) {
 		update_post_meta( $post_id, 'asr_sus_estado_envio', 'cancelado' );
+		return;
+	}
+	if ( 'hora' === $eleccion['modo'] && '' === $eleccion['hora'] ) {
+		// Sin hora válida no se adivina: no se envía y el panel lo avisa.
+		update_post_meta( $post_id, 'asr_sus_estado_envio', 'cancelado' );
+		update_post_meta( $post_id, 'asr_sus_envio_aviso', 'hora_vacia' );
 		return;
 	}
 	$ts = asr_sus_marca_envio( $eleccion, $base );
@@ -135,7 +142,7 @@ function asr_sus_al_cambiar_estado( string $nuevo, string $viejo, WP_Post $post 
  */
 function asr_sus_reprogramar_desde_editor( int $post_id ): void {
 	$estado = (string) get_post_meta( $post_id, 'asr_sus_estado_envio', true );
-	if ( ! in_array( $estado, array( 'programado', 'cancelado' ), true ) || 'publish' !== get_post_status( $post_id ) ) {
+	if ( ! in_array( $estado, array( 'programado', 'cancelado' ), true ) || 'publish' !== get_post_status( $post_id ) || ! current_user_can( 'publish_post', $post_id ) ) {
 		return;
 	}
 	$eleccion = asr_sus_eleccion( $post_id );
@@ -207,7 +214,9 @@ function asr_sus_iniciar_envio( int $post_id ): void {
 			asr_sus_idioma_de_entrada( $post_id )
 		)
 	);
+	asr_sus_cerrar_comunicados();
 	asr_sus_programar_lote( time() );
+	asr_sus_asegurar_latido();
 }
 
 /**
@@ -222,19 +231,60 @@ function asr_sus_programar_lote( int $ts ): void {
 }
 
 /**
- * Bloqueo simple para que no corran dos lotes a la vez.
+ * Comunicados en `enviando`.
+ *
+ * @return int[]
+ */
+function asr_sus_comunicados_enviando(): array {
+	return array_map(
+		'intval',
+		get_posts(
+			array(
+				'post_type'      => 'post',
+				'post_status'    => 'any',
+				'meta_key'       => 'asr_sus_estado_envio', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
+				'meta_value'     => 'enviando', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value
+				'fields'         => 'ids',
+				'posts_per_page' => -1,
+				'no_found_rows'  => true,
+			)
+		)
+	);
+}
+
+/**
+ * Cierra `enviando` → `enviado` en cada comunicado sin filas pendientes
+ * ni reclamadas (incluye el caso de 0 suscriptores en ese idioma).
+ */
+function asr_sus_cerrar_comunicados(): void {
+	global $wpdb;
+	foreach ( asr_sus_comunicados_enviando() as $post_id ) {
+		$abiertas = (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM ' . asr_sus_tabla_envios() . " WHERE comunicado_id = %d AND estado IN ('pendiente','enviando')", $post_id ) );
+		if ( 0 === $abiertas ) {
+			update_post_meta( $post_id, 'asr_sus_estado_envio', 'enviado' );
+			update_post_meta( $post_id, 'asr_sus_envio_fin', time() );
+		}
+	}
+}
+
+/**
+ * Bloqueo para que no corran dos lotes a la vez. Un cerrojo caducado se
+ * toma con un UPDATE condicional sobre el valor antiguo (solo uno gana).
  *
  * @return bool
  */
 function asr_sus_bloquear(): bool {
+	global $wpdb;
 	if ( add_option( 'asr_sus_cola_bloqueo', time(), '', false ) ) {
 		return true;
 	}
-	if ( time() - (int) get_option( 'asr_sus_cola_bloqueo', 0 ) > 10 * MINUTE_IN_SECONDS ) {
-		update_option( 'asr_sus_cola_bloqueo', time(), false );
-		return true;
+	$viejo = (string) $wpdb->get_var( $wpdb->prepare( "SELECT option_value FROM {$wpdb->options} WHERE option_name = %s", 'asr_sus_cola_bloqueo' ) );
+	if ( '' === $viejo || time() - (int) $viejo <= 10 * MINUTE_IN_SECONDS ) {
+		return false;
 	}
-	return false;
+	$tomado = $wpdb->query( $wpdb->prepare( "UPDATE {$wpdb->options} SET option_value = %s WHERE option_name = %s AND option_value = %s", (string) time(), 'asr_sus_cola_bloqueo', $viejo ) );
+	wp_cache_delete( 'asr_sus_cola_bloqueo', 'options' );
+	return 1 === $tomado;
 }
 
 /**
@@ -259,75 +309,123 @@ function asr_sus_registrar_fallo( int $post_id, int $suscriptor_id, string $moti
 	error_log( sprintf( '[asr-suscripcion] fallo de envío: comunicado %d, suscriptor %d: %s', $post_id, $suscriptor_id, mb_substr( $motivo, 0, 120 ) ) );
 }
 
+/**
+ * Procesa una fila reclamada: envía y guarda el resultado. Nunca lanza.
+ *
+ * @param object $fila Fila de la cola con email e idioma.
+ */
+function asr_sus_enviar_fila( object $fila ): void {
+	global $wpdb;
+	$id       = (int) $fila->id;
+	$intentos = (int) $fila->intentos + 1;
+	$error    = '';
+	try {
+		$post = get_post( (int) $fila->comunicado_id );
+		if ( 'activo' !== $fila->estado_sus || ! $post || 'publish' !== $post->post_status ) {
+			$wpdb->update( asr_sus_tabla_envios(), array( 'estado' => 'omitido' ), array( 'id' => $id ) );
+			return;
+		}
+		$ok = asr_sus_enviar_comunicado( $post, (string) $fila->email, (string) $fila->idioma, (int) $fila->suscriptor_id, $error );
+	} catch ( Throwable $e ) {
+		$ok    = false;
+		$error = get_class( $e ) . ': ' . str_ireplace( (string) $fila->email, '[email]', $e->getMessage() );
+	}
+	$resultado = array( 'intentos' => $intentos );
+	if ( $ok ) {
+		$resultado += array(
+			'estado'          => 'enviado',
+			'fecha_envio'     => current_time( 'mysql', true ),
+			'proximo_intento' => null,
+			'ultimo_error'    => '',
+		);
+	} else {
+		asr_sus_registrar_fallo( (int) $fila->comunicado_id, (int) $fila->suscriptor_id, $error );
+		$resultado['ultimo_error'] = mb_substr( $error, 0, 80 );
+		if ( $intentos >= ASR_SUS_REINTENTOS ) {
+			$resultado['estado'] = 'error';
+		} else {
+			$resultado['estado']          = 'pendiente';
+			$resultado['proximo_intento'] = gmdate( 'Y-m-d H:i:s', time() + asr_sus_espera_reintento( $intentos ) );
+		}
+	}
+	$wpdb->update( asr_sus_tabla_envios(), $resultado, array( 'id' => $id ) );
+}
+
 add_action( 'asr_sus_procesar_cola', 'asr_sus_procesar_cola' );
 
 /**
- * Evento programado: procesa un lote de la cola y reprograma el siguiente.
+ * Evento programado: procesa un lote de la cola. El siguiente lote se
+ * reprograma AL EMPEZAR (si el proceso muere, el evento ya existe) y se
+ * ajusta o se quita al terminar.
  */
 function asr_sus_procesar_cola(): void {
 	global $wpdb;
-	// Un solo evento vivo: se quita el actual y se reprograma al final.
+	$lote = asr_sus_ajustes_lote();
 	wp_clear_scheduled_hook( 'asr_sus_procesar_cola' );
+	wp_schedule_single_event( time() + $lote['pausa'], 'asr_sus_procesar_cola' );
 	if ( ! asr_sus_bloquear() ) {
-		asr_sus_programar_lote( time() + MINUTE_IN_SECONDS );
 		return;
 	}
-	$lote  = asr_sus_ajustes_lote();
-	$tocan = array();
 	try {
-		$ahora = current_time( 'mysql', true );
+		// Filas reclamadas por un proceso que murió (más de 15 min): vuelven a pendiente.
+		$wpdb->query( $wpdb->prepare( 'UPDATE ' . asr_sus_tabla_envios() . " SET estado = 'pendiente', proximo_intento = NULL WHERE estado = 'enviando' AND proximo_intento < %s", gmdate( 'Y-m-d H:i:s', time() - 15 * MINUTE_IN_SECONDS ) ) );
 		$filas = $wpdb->get_results(
 			$wpdb->prepare(
 				'SELECT e.id, e.comunicado_id, e.suscriptor_id, e.intentos, s.email, s.idioma, s.estado AS estado_sus FROM ' . asr_sus_tabla_envios() . ' e JOIN ' . asr_sus_tabla() . " s ON s.id = e.suscriptor_id WHERE e.estado = 'pendiente' AND ( e.proximo_intento IS NULL OR e.proximo_intento <= %s ) ORDER BY e.id LIMIT %d",
-				$ahora,
+				current_time( 'mysql', true ),
 				$lote['tamano']
 			)
 		);
 		foreach ( (array) $filas as $fila ) {
-			$tocan[ (int) $fila->comunicado_id ] = true;
-			$id                                  = (int) $fila->id;
-			$post                                = get_post( (int) $fila->comunicado_id );
-			if ( 'activo' !== $fila->estado_sus || ! $post || 'publish' !== $post->post_status ) {
-				$wpdb->update( asr_sus_tabla_envios(), array( 'estado' => 'omitido' ), array( 'id' => $id ) );
-				continue;
+			// Reclamo condicional: solo sigue quien lo cambia de pendiente a enviando.
+			$reclamada = $wpdb->query( $wpdb->prepare( 'UPDATE ' . asr_sus_tabla_envios() . " SET estado = 'enviando', proximo_intento = %s WHERE id = %d AND estado = 'pendiente'", current_time( 'mysql', true ), (int) $fila->id ) );
+			if ( 1 === $reclamada ) {
+				asr_sus_enviar_fila( $fila );
 			}
-			$error     = '';
-			$ok        = asr_sus_enviar_comunicado( $post, (string) $fila->email, (string) $fila->idioma, (int) $fila->suscriptor_id, $error );
-			$intentos  = (int) $fila->intentos + 1;
-			$resultado = array( 'intentos' => $intentos );
-			if ( $ok ) {
-				$resultado += array(
-					'estado'          => 'enviado',
-					'fecha_envio'     => current_time( 'mysql', true ),
-					'proximo_intento' => null,
-					'ultimo_error'    => '',
-				);
-			} else {
-				asr_sus_registrar_fallo( (int) $fila->comunicado_id, (int) $fila->suscriptor_id, $error );
-				$resultado['ultimo_error'] = mb_substr( $error, 0, 80 );
-				if ( $intentos >= ASR_SUS_REINTENTOS ) {
-					$resultado['estado'] = 'error';
-				} else {
-					$resultado['proximo_intento'] = gmdate( 'Y-m-d H:i:s', time() + asr_sus_espera_reintento( $intentos ) );
-				}
-			}
-			$wpdb->update( asr_sus_tabla_envios(), $resultado, array( 'id' => $id ) );
 		}
 	} finally {
 		delete_option( 'asr_sus_cola_bloqueo' );
 	}
 
+	asr_sus_cerrar_comunicados();
 	// ¿Queda algo? Siguiente lote tras la pausa (o cuando venza el reintento más próximo).
 	$siguiente = $wpdb->get_var( 'SELECT MIN(COALESCE(proximo_intento, \'1970-01-01 00:00:00\')) FROM ' . asr_sus_tabla_envios() . " WHERE estado = 'pendiente'" );
+	wp_clear_scheduled_hook( 'asr_sus_procesar_cola' );
 	if ( null !== $siguiente ) {
-		$marca = max( time() + $lote['pausa'], (int) strtotime( $siguiente . ' UTC' ) );
-		asr_sus_programar_lote( $marca );
+		wp_schedule_single_event( max( time() + $lote['pausa'], (int) strtotime( $siguiente . ' UTC' ) ), 'asr_sus_procesar_cola' );
+	}
+}
+
+add_action( 'asr_sus_latido', 'asr_sus_latido' );
+
+/**
+ * Hay trabajo de envío: comunicados en `enviando` o filas pendientes.
+ *
+ * @return bool
+ */
+function asr_sus_hay_trabajo(): bool {
+	global $wpdb;
+	return (bool) asr_sus_comunicados_enviando() || (int) $wpdb->get_var( 'SELECT COUNT(*) FROM ' . asr_sus_tabla_envios() . " WHERE estado IN ('pendiente','enviando')" ) > 0;
+}
+
+/**
+ * Programa el latido (cada 15 min mientras haya trabajo).
+ */
+function asr_sus_asegurar_latido(): void {
+	if ( ! wp_next_scheduled( 'asr_sus_latido' ) ) {
+		wp_schedule_single_event( time() + 15 * MINUTE_IN_SECONDS, 'asr_sus_latido' );
+	}
+}
+
+/**
+ * Latido: si había trabajo y el evento de la cola se perdió (caída), lo reactiva.
+ */
+function asr_sus_latido(): void {
+	if ( ! asr_sus_hay_trabajo() ) {
 		return;
 	}
-	foreach ( array_keys( $tocan ) as $post_id ) {
-		if ( 'enviando' === get_post_meta( $post_id, 'asr_sus_estado_envio', true ) ) {
-			update_post_meta( $post_id, 'asr_sus_estado_envio', 'enviado' );
-			update_post_meta( $post_id, 'asr_sus_envio_fin', time() );
-		}
+	if ( ! wp_next_scheduled( 'asr_sus_procesar_cola' ) ) {
+		wp_schedule_single_event( time(), 'asr_sus_procesar_cola' );
 	}
+	asr_sus_asegurar_latido();
 }

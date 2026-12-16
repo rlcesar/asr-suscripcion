@@ -2,14 +2,14 @@
 # This file is distributed under the same license as the ASR Racing — Suscripción a comunicados plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: ASR Racing — Suscripción a comunicados 0.2.1\n"
+"Project-Id-Version: ASR Racing — Suscripción a comunicados 0.3.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/asr-suscripcion\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-16T09:46:28+00:00\n"
+"POT-Creation-Date: 2026-12-16T09:51:19+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: asr-suscripcion\n"
@@ -296,33 +296,37 @@ msgstr ""
 msgid "No se enviará."
 msgstr ""
 
-#: includes/metabox-envio.php:46
+#: includes/metabox-envio.php:44
+msgid "Elegiste «A las» sin indicar la hora: no se ha programado. Indica la hora y pulsa Actualizar."
+msgstr ""
+
+#: includes/metabox-envio.php:49
 msgid "Enviado."
 msgstr ""
 
-#: includes/metabox-envio.php:46
+#: includes/metabox-envio.php:49
 msgid "Enviando…"
 msgstr ""
 
 #. translators: 1: enviados, 2: pendientes, 3: con error.
-#: includes/metabox-envio.php:50
+#: includes/metabox-envio.php:53
 #, php-format
 msgid "Enviados: %1$d · pendientes: %2$d · con error: %3$d."
 msgstr ""
 
-#: includes/metabox-envio.php:57
+#: includes/metabox-envio.php:60
 msgid "Al publicar por primera vez se enviará a los suscriptores de este idioma. Actualizar después nunca reenvía."
 msgstr ""
 
-#: includes/metabox-envio.php:63
+#: includes/metabox-envio.php:66
 msgid "A los 30 minutos de publicar"
 msgstr ""
 
-#: includes/metabox-envio.php:65
+#: includes/metabox-envio.php:68
 msgid "A las"
 msgstr ""
 
-#: includes/metabox-envio.php:68
+#: includes/metabox-envio.php:71
 msgid "No enviar"
 msgstr ""
 

@@ -2,6 +2,9 @@
 
 ## [Sin publicar]
 
+## [0.3.1] - 2026-12-16
+- Revisión S3: `List-Unsubscribe` íntegro (PHPMailer propio, solo https), cola robusta (reprograma al empezar, reclamo condicional, try/catch, latido, cierre `enviando`→`enviado`), cerrojo condicional, modo hora sin hora avisa, enlaces solo http(s).
+
 ## [0.3.0] - 2026-12-16
 - S3: envío programado de comunicados. Programación al publicar por primera vez (30 min u hora elegida, o no enviar) con panel «Sala de prensa», cancelable hasta que empieza; actualizar no reenvía.
 - Cola por idioma en `asr_sus_envios` (esquema 2: `proximo_intento`, `ultimo_error`), lotes con WP-Cron (tamaño y pausa como ajustes, provisionales), 3 reintentos con espera y registro sin emails.
