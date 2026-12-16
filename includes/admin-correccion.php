@@ -118,11 +118,12 @@ function asr_sus_admin_correccion(): void {
 		if ( 'previa' === $accion ) {
 			$c      = asr_sus_construir_comunicado( $post, $idioma, 0, $ficticia );
 			$estado = array(
-				'nota'    => $nota,
-				'cambios' => $cambios,
-				'huella'  => $huella,
-				'asunto'  => $c['asunto'],
-				'html'    => $c['html'],
+				'nota'       => $nota,
+				'cambios'    => $cambios,
+				'huella'     => $huella,
+				'modificada' => $post->post_modified_gmt,
+				'asunto'     => $c['asunto'],
+				'html'       => $c['html'],
 			);
 			set_transient( $clave, $estado, 20 * MINUTE_IN_SECONDS );
 			asr_sus_aviso_correccion( 'success', __( 'Vista previa generada. Revísala antes de enviar.', 'asr-suscripcion' ) );
@@ -159,6 +160,10 @@ function asr_sus_admin_correccion(): void {
 		asr_sus_aviso_correccion( 'error', $puede->get_error_message() );
 		asr_sus_volver_correccion( $post_id );
 	}
+	if ( isset( $estado['huella'], $estado['modificada'] ) && $estado['modificada'] !== $post->post_modified_gmt ) {
+		asr_sus_aviso_correccion( 'error', __( 'La entrada ha cambiado desde la vista previa: genera de nuevo la vista previa, revísala y vuelve a confirmar.', 'asr-suscripcion' ) );
+		asr_sus_volver_correccion( $post_id );
+	}
 	if ( ! $revisado || ! isset( $estado['huella'] ) || ! hash_equals( (string) $estado['huella'], $huella ) ) {
 		asr_sus_aviso_correccion( 'error', __( 'Genera la vista previa con estos mismos textos, revísala y marca «He revisado la vista previa».', 'asr-suscripcion' ) );
 		asr_sus_volver_correccion( $post_id );
@@ -183,12 +188,11 @@ function asr_sus_admin_correccion(): void {
  */
 function asr_sus_admin_correccion_cancelar(): void {
 	// phpcs:ignore WordPress.Security.NonceVerification.Missing -- se comprueba abajo con check_admin_referer.
-	$id   = isset( $_POST['correccion'] ) ? absint( $_POST['correccion'] ) : 0;
-	$corr = asr_sus_obtener_correccion( $id );
-	if ( ! $corr ) {
-		wp_die( esc_html__( 'Petición no válida.', 'asr-suscripcion' ), '', array( 'response' => 400 ) );
-	}
-	$post_id = (int) $corr->comunicado_id;
+	$id = isset( $_POST['correccion'] ) ? absint( $_POST['correccion'] ) : 0;
+	// El permiso se decide antes de mirar la BD y un ID inexistente da el mismo 403
+	// que uno sin permiso: no se revela qué IDs existen.
+	$corr    = current_user_can( 'publish_posts' ) ? asr_sus_obtener_correccion( $id ) : null;
+	$post_id = $corr ? (int) $corr->comunicado_id : 0;
 	asr_sus_exigir_permiso_correccion( $post_id );
 	check_admin_referer( 'asr_sus_correccion_cancelar_' . $id, 'asr_sus_nonce' );
 	if ( asr_sus_cancelar_correccion( $id ) ) {
@@ -294,7 +298,11 @@ function asr_sus_pagina_correccion(): void {
 			$destinatarios = asr_sus_destinatarios_correccion( $post_id );
 			$refuerzo      = asr_sus_correccion_requiere_confirmacion( $post_id, $destinatarios );
 			?>
-			<div class="notice notice-info inline"><p><?php esc_html_e( 'Se enviará el contenido guardado y publicado ahora. Si tienes cambios sin guardar, pulsa antes «Actualizar» en la entrada.', 'asr-suscripcion' ); ?></p></div>
+			<div class="notice notice-info inline"><p><?php esc_html_e( 'Se enviará el contenido guardado en el momento del envío (10 minutos después de programar), no el de la vista previa. Si tienes cambios sin guardar, pulsa antes «Actualizar» en la entrada y no la edites hasta que salga el correo.', 'asr-suscripcion' ); ?></p></div>
+			<?php if ( ! empty( $estado['html'] ) && isset( $estado['modificada'] ) && $estado['modificada'] !== $post->post_modified_gmt ) : ?>
+				<?php $estado = array_diff_key( $estado, array_flip( array( 'html', 'asunto', 'huella' ) ) ); ?>
+				<div class="notice notice-warning inline"><p><?php esc_html_e( 'La entrada ha cambiado desde la vista previa: genera de nuevo la vista previa.', 'asr-suscripcion' ); ?></p></div>
+			<?php endif; ?>
 			<p><strong>
 				<?php
 				echo esc_html(

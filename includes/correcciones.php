@@ -388,3 +388,37 @@ function asr_sus_url_correccion( int $post_id ): string {
 		admin_url( 'admin.php' )
 	);
 }
+
+/**
+ * Devuelve a la cola las filas en `error` de UNA corrección (nunca las de otra
+ * revisión ni las enviadas). Si la corrección estaba `enviada`, la reabre a
+ * `enviando` (el lote omite las filas de una corrección que no lo está) y el
+ * cierre la vuelve a cerrar recalculando los enviados.
+ *
+ * @param int $id ID de la corrección.
+ * @return int Filas devueltas a la cola; -1 si la corrección no admite reintento.
+ */
+function asr_sus_reintentar_correccion( int $id ): int {
+	global $wpdb;
+	$corr = asr_sus_obtener_correccion( $id );
+	if ( ! $corr || ! in_array( $corr->estado, array( 'enviando', 'enviada' ), true ) ) {
+		return -1;
+	}
+	$tabla     = asr_sus_tabla_correcciones();
+	$reabrir   = static function () use ( $wpdb, $tabla, $id ): void {
+		$wpdb->query( $wpdb->prepare( "UPDATE {$tabla} SET estado = 'enviando', fecha_fin = NULL WHERE id = %d AND estado = 'enviada'", $id ) );
+	};
+	$con_error = (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM ' . asr_sus_tabla_envios() . " WHERE comunicado_id = %d AND revision = %d AND estado = 'error'", (int) $corr->comunicado_id, (int) $corr->revision ) );
+	if ( 0 === $con_error ) {
+		return 0;
+	}
+	$reabrir();
+	$n = (int) $wpdb->query( $wpdb->prepare( 'UPDATE ' . asr_sus_tabla_envios() . " SET estado = 'pendiente', intentos = 0, proximo_intento = NULL, ultimo_error = '' WHERE comunicado_id = %d AND revision = %d AND estado = 'error'", (int) $corr->comunicado_id, (int) $corr->revision ) );
+	if ( $n > 0 ) {
+		// Por si el cierre la cerró entre medias.
+		$reabrir();
+		asr_sus_programar_lote( time() );
+		asr_sus_asegurar_latido();
+	}
+	return $n;
+}

@@ -151,6 +151,15 @@ function asr_sus_avisos(): array {
 			/* translators: %d: número de filas. */
 			'texto' => __( 'Envío cancelado. Filas pendientes omitidas: %d.', 'asr-suscripcion' ),
 		),
+		'corr_cancelada' => array(
+			'tipo'  => 'success',
+			'texto' => __( 'Corrección cancelada.', 'asr-suscripcion' ),
+		),
+		'corr_reintento' => array(
+			'tipo'  => 'success',
+			/* translators: %d: número de filas. */
+			'texto' => __( 'Filas en error de la corrección devueltas a la cola: %d.', 'asr-suscripcion' ),
+		),
 		'cola_nada'      => array(
 			'tipo'  => 'warning',
 			'texto' => __( 'Esa acción no se puede aplicar a este comunicado en su estado actual.', 'asr-suscripcion' ),
