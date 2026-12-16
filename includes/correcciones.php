@@ -122,7 +122,13 @@ function asr_sus_obtener_correccion( int $id ) {
  * @return string
  */
 function asr_sus_asunto_correccion( string $titulo, string $idioma ): string {
-	$titulo = trim( (string) preg_replace( '/[\x00-\x1F\x7F\s]+/u', ' ', wp_strip_all_tags( $titulo ) ) );
+	$titulo = (string) wp_check_invalid_utf8( wp_strip_all_tags( $titulo ), true );
+	$limpio = preg_replace( '/[\x00-\x1F\x7F\s]+/u', ' ', $titulo );
+	if ( null === $limpio ) {
+		// Fallback sin /u si aun así falla la expresión: solo ASCII de control y espacios.
+		$limpio = preg_replace( '/[\x00-\x20\x7F]+/', ' ', $titulo );
+	}
+	$titulo = trim( (string) $limpio );
 	return ( 'en' === $idioma ? 'Correction: ' : 'Corrección: ' ) . $titulo;
 }
 
@@ -139,6 +145,9 @@ function asr_sus_asunto_correccion( string $titulo, string $idioma ): string {
  */
 function asr_sus_crear_correccion( int $post_id, string $nota, string $cambios, int $usuario ) {
 	global $wpdb;
+	if ( $usuario < 1 ) {
+		return new WP_Error( 'asr_sus_corr_permiso', __( 'No tienes permiso para enviar una corrección de esta entrada.', 'asr-suscripcion' ) );
+	}
 	$nota    = trim( sanitize_textarea_field( $nota ) );
 	$cambios = trim( sanitize_textarea_field( $cambios ) );
 	$largo   = mb_strlen( $nota );
@@ -234,12 +243,39 @@ function asr_sus_iniciar_correccion( int $id ): void {
 	if ( 1 !== (int) $wpdb->query( $wpdb->prepare( "UPDATE {$tabla} SET estado = 'enviando' WHERE id = %d AND estado = 'programada'", $id ) ) ) {
 		return;
 	}
+	asr_sus_poblar_correccion( $corr );
+	asr_sus_programar_lote( time() );
+	asr_sus_asegurar_latido();
+}
+
+/**
+ * Corrección por comunicado y revisión.
+ *
+ * @param int $post_id  ID del comunicado.
+ * @param int $revision Revisión.
+ * @return object|null
+ */
+function asr_sus_correccion_de( int $post_id, int $revision ) {
+	global $wpdb;
+	return $wpdb->get_row( $wpdb->prepare( 'SELECT * FROM ' . asr_sus_tabla_correcciones() . ' WHERE comunicado_id = %d AND revision = %d', $post_id, $revision ) );
+}
+
+/**
+ * Mete en la cola a los destinatarios de una corrección en `enviando`
+ * (idempotente: `INSERT IGNORE` por la clave única). Si ya no se cumplen los
+ * requisitos o no hay a quién enviar, la corrección se cancela.
+ *
+ * @param object $corr Fila de la corrección.
+ */
+function asr_sus_poblar_correccion( object $corr ): void {
+	global $wpdb;
+	$tabla   = asr_sus_tabla_correcciones();
 	$post_id = (int) $corr->comunicado_id;
 	if ( is_wp_error( asr_sus_requisitos_correccion( $post_id ) ) ) {
-		$wpdb->query( $wpdb->prepare( "UPDATE {$tabla} SET estado = 'cancelada', fecha_fin = %s WHERE id = %d", gmdate( 'Y-m-d H:i:s' ), $id ) );
+		$wpdb->query( $wpdb->prepare( "UPDATE {$tabla} SET estado = 'cancelada', fecha_fin = %s WHERE id = %d AND estado = 'enviando'", gmdate( 'Y-m-d H:i:s' ), (int) $corr->id ) );
 		return;
 	}
-	$n = (int) $wpdb->query(
+	$wpdb->query(
 		$wpdb->prepare(
 			'INSERT IGNORE INTO ' . asr_sus_tabla_envios() . ' (comunicado_id, revision, suscriptor_id, estado, fecha_creacion) SELECT e.comunicado_id, %d, e.suscriptor_id, %s, %s',
 			(int) $corr->revision,
@@ -247,7 +283,34 @@ function asr_sus_iniciar_correccion( int $id ): void {
 			current_time( 'mysql', true )
 		) . asr_sus_sql_destinatarios_correccion( $post_id )
 	);
-	$wpdb->query( $wpdb->prepare( "UPDATE {$tabla} SET destinatarios = %d WHERE id = %d", $n, $id ) );
-	asr_sus_programar_lote( time() );
-	asr_sus_asegurar_latido();
+}
+
+/**
+ * Cierra las correcciones en `enviando` sin filas abiertas (`enviada`, con
+ * destinatarios reales y `fecha_fin`) sin tocar el estado del original. Una
+ * corrección atascada sin ninguna fila (el proceso murió tras pasar a
+ * `enviando`, o no se insertó nada) se repuebla pasados 15 min desde su hora
+ * de inicio; si no hay a quién enviar, se cancela. Así no bloquea nuevas.
+ */
+function asr_sus_cerrar_correcciones(): void {
+	global $wpdb;
+	$tabla = asr_sus_tabla_correcciones();
+	$env   = asr_sus_tabla_envios();
+	foreach ( (array) $wpdb->get_results( "SELECT * FROM {$tabla} WHERE estado = 'enviando'" ) as $corr ) {
+		$cuenta = $wpdb->get_row( $wpdb->prepare( "SELECT COUNT(*) AS total, SUM(estado IN ('pendiente','enviando')) AS abiertas, SUM(estado = 'enviado') AS enviadas FROM {$env} WHERE comunicado_id = %d AND revision = %d", (int) $corr->comunicado_id, (int) $corr->revision ) );
+		if ( 0 === (int) $cuenta->total ) {
+			$inicio = (int) strtotime( (string) $corr->fecha_programada . ' UTC' );
+			if ( time() - $inicio > 15 * MINUTE_IN_SECONDS ) {
+				asr_sus_poblar_correccion( $corr );
+				$cuenta = $wpdb->get_row( $wpdb->prepare( "SELECT COUNT(*) AS total, SUM(estado IN ('pendiente','enviando')) AS abiertas FROM {$env} WHERE comunicado_id = %d AND revision = %d", (int) $corr->comunicado_id, (int) $corr->revision ) );
+				if ( 0 === (int) $cuenta->total ) {
+					$wpdb->query( $wpdb->prepare( "UPDATE {$tabla} SET estado = 'cancelada', fecha_fin = %s WHERE id = %d AND estado = 'enviando'", gmdate( 'Y-m-d H:i:s' ), (int) $corr->id ) );
+				}
+			}
+			continue;
+		}
+		if ( 0 === (int) $cuenta->abiertas ) {
+			$wpdb->query( $wpdb->prepare( "UPDATE {$tabla} SET estado = 'enviada', destinatarios = %d, fecha_fin = %s WHERE id = %d AND estado = 'enviando'", (int) $cuenta->enviadas, gmdate( 'Y-m-d H:i:s' ), (int) $corr->id ) );
+		}
+	}
 }

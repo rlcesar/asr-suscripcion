@@ -266,6 +266,7 @@ function asr_sus_cerrar_comunicados(): void {
 			update_post_meta( $post_id, 'asr_sus_envio_fin', time() );
 		}
 	}
+	asr_sus_cerrar_correcciones();
 }
 
 /**
@@ -326,7 +327,23 @@ function asr_sus_enviar_fila( object $fila ): void {
 			$wpdb->update( asr_sus_tabla_envios(), array( 'estado' => 'omitido' ), array( 'id' => $id ) );
 			return;
 		}
-		$ok = asr_sus_enviar_comunicado( $post, (string) $fila->email, (string) $fila->idioma, (int) $fila->suscriptor_id, $error );
+		$revision = (int) $fila->revision;
+		if ( $revision > 0 ) {
+			// Una corrección cancelada (o desaparecida) no envía nada más.
+			$corr = asr_sus_correccion_de( (int) $fila->comunicado_id, $revision );
+			if ( ! $corr || 'enviando' !== $corr->estado ) {
+				$wpdb->update(
+					asr_sus_tabla_envios(),
+					array(
+						'estado'       => 'omitido',
+						'ultimo_error' => 'cancelado',
+					),
+					array( 'id' => $id )
+				);
+				return;
+			}
+		}
+		$ok = asr_sus_enviar_comunicado( $post, (string) $fila->email, (string) $fila->idioma, (int) $fila->suscriptor_id, $error, $revision );
 	} catch ( Throwable $e ) {
 		$ok    = false;
 		$error = get_class( $e ) . ': ' . str_ireplace( (string) $fila->email, '[email]', $e->getMessage() );
@@ -372,7 +389,7 @@ function asr_sus_procesar_cola(): void {
 		$wpdb->query( $wpdb->prepare( 'UPDATE ' . asr_sus_tabla_envios() . " SET estado = 'pendiente', proximo_intento = NULL WHERE estado = 'enviando' AND proximo_intento < %s", gmdate( 'Y-m-d H:i:s', time() - 15 * MINUTE_IN_SECONDS ) ) );
 		$filas = $wpdb->get_results(
 			$wpdb->prepare(
-				'SELECT e.id, e.comunicado_id, e.suscriptor_id, e.intentos, s.email, s.idioma, s.estado AS estado_sus FROM ' . asr_sus_tabla_envios() . ' e JOIN ' . asr_sus_tabla() . " s ON s.id = e.suscriptor_id WHERE e.estado = 'pendiente' AND ( e.proximo_intento IS NULL OR e.proximo_intento <= %s ) ORDER BY e.id LIMIT %d",
+				'SELECT e.id, e.comunicado_id, e.revision, e.suscriptor_id, e.intentos, s.email, s.idioma, s.estado AS estado_sus FROM ' . asr_sus_tabla_envios() . ' e JOIN ' . asr_sus_tabla() . " s ON s.id = e.suscriptor_id WHERE e.estado = 'pendiente' AND ( e.proximo_intento IS NULL OR e.proximo_intento <= %s ) ORDER BY e.id LIMIT %d",
 				current_time( 'mysql', true ),
 				$lote['tamano']
 			)
@@ -400,13 +417,15 @@ function asr_sus_procesar_cola(): void {
 add_action( 'asr_sus_latido', 'asr_sus_latido' );
 
 /**
- * Hay trabajo de envío: comunicados en `enviando` o filas pendientes.
+ * Hay trabajo de envío: comunicados o correcciones en `enviando`, o filas abiertas.
  *
  * @return bool
  */
 function asr_sus_hay_trabajo(): bool {
 	global $wpdb;
-	return (bool) asr_sus_comunicados_enviando() || (int) $wpdb->get_var( 'SELECT COUNT(*) FROM ' . asr_sus_tabla_envios() . " WHERE estado IN ('pendiente','enviando')" ) > 0;
+	return (bool) asr_sus_comunicados_enviando()
+		|| (int) $wpdb->get_var( 'SELECT COUNT(*) FROM ' . asr_sus_tabla_envios() . " WHERE estado IN ('pendiente','enviando')" ) > 0
+		|| (int) $wpdb->get_var( 'SELECT COUNT(*) FROM ' . asr_sus_tabla_correcciones() . " WHERE estado = 'enviando'" ) > 0;
 }
 
 /**

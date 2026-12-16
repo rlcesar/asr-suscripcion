@@ -306,15 +306,16 @@ function asr_sus_cabeceras_comunicado( string $url_baja ): array {
  * @param WP_Post $post          Comunicado.
  * @param string  $idioma        `es` o `en`.
  * @param int     $suscriptor_id ID del suscriptor (0 si no hay alta).
+ * @param int     $revision      0 = original; N = corrección N (asunto marcado; la nota llega en S6e).
  * @return array{asunto:string, html:string, texto:string, cabeceras:string[]}
  */
-function asr_sus_construir_comunicado( WP_Post $post, string $idioma, int $suscriptor_id ): array {
+function asr_sus_construir_comunicado( WP_Post $post, string $idioma, int $suscriptor_id, int $revision = 0 ): array {
 	return asr_sus_en_idioma(
 		$idioma,
-		static function () use ( $post, $suscriptor_id ): array {
+		static function () use ( $post, $suscriptor_id, $revision, $idioma ): array {
 			$d = asr_sus_datos_correo( $post, $suscriptor_id );
 			return array(
-				'asunto'    => str_replace( array( "\r", "\n" ), ' ', $d['titular'] ),
+				'asunto'    => $revision > 0 ? asr_sus_asunto_correccion( $d['titular'], $idioma ) : str_replace( array( "\r", "\n" ), ' ', $d['titular'] ),
 				'html'      => asr_sus_html_comunicado( $d ),
 				'texto'     => asr_sus_texto_comunicado( $d ),
 				'cabeceras' => asr_sus_cabeceras_comunicado( $d['url_baja'] ),
@@ -331,10 +332,11 @@ function asr_sus_construir_comunicado( WP_Post $post, string $idioma, int $suscr
  * @param string  $idioma        `es` o `en`.
  * @param int     $suscriptor_id ID del suscriptor (0 si no hay alta).
  * @param string  $error         Salida: motivo del fallo, sin el email.
+ * @param int     $revision      0 = original; N = corrección N (S6e añade la nota).
  * @return bool
  */
-function asr_sus_enviar_comunicado( WP_Post $post, string $email, string $idioma, int $suscriptor_id, string &$error = '' ): bool {
-	$c = asr_sus_construir_comunicado( $post, $idioma, $suscriptor_id );
+function asr_sus_enviar_comunicado( WP_Post $post, string $email, string $idioma, int $suscriptor_id, string &$error = '', int $revision = 0 ): bool {
+	$c = asr_sus_construir_comunicado( $post, $idioma, $suscriptor_id, $revision );
 
 	$alterno = static function ( $phpmailer ) use ( $c ): void {
 		$phpmailer->AltBody = $c['texto'];// phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- propiedad de PHPMailer.
