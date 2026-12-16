@@ -163,3 +163,38 @@
 		transition: none !important;
 	}
 }
+
+/* Páginas de baja. */
+.asr-sus-sobretitulo {
+	margin: 0 0 0.25rem;
+	font-size: 0.8125rem;
+	font-weight: 700;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	color: var(--asr-sus-rojo-claro);
+}
+
+.asr-sus-resub {
+	margin: 1.25rem 0;
+}
+
+.asr-sus-resub > summary {
+	list-style: none;
+}
+
+.asr-sus-resub > summary::-webkit-details-marker {
+	display: none;
+}
+
+.asr-sus-resub .asr-sus {
+	max-width: none;
+	margin-top: 1rem;
+	padding: 1rem 0 0;
+	border: 0;
+	border-top: 1px solid var(--asr-sus-filete);
+	background: transparent;
+}
+
+.asr-sus-enlace {
+	font-weight: 600;
+}

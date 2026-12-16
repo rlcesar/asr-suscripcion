@@ -175,18 +175,41 @@ function asr_sus_html_espacio( int $alto ): string {
 }
 
 /**
+ * CSS del correo (modo oscuro y móvil), común a todos los correos con diseño.
+ *
+ * @return string
+ */
+function asr_sus_css_correo(): string {
+	return '@media (prefers-color-scheme: dark){.bg-o{background-color:#0b0b0c!important}.bg-c{background-color:#141517!important}.t-i{color:#eceded!important}.t-2{color:#d4d5d8!important}.t-l{color:#ff6a6f!important}.t-p{color:#b6b9be!important}.btn{background-color:#d8232a!important;border-color:#d8232a!important}.btn2{border-color:#eceded!important}}'
+		. '@media (max-width:480px){.px{padding-left:20px!important;padding-right:20px!important}.logo-asr{width:64px!important;height:33px!important}.logo-kumho{width:104px!important;height:14px!important}.h1{font-size:28px!important;line-height:30px!important}}';
+}
+
+/**
+ * Filas de cabecera del correo: logos de ASR y Kumho sobre fondo oscuro y franja.
+ *
+ * @param string $url_inicio URL a la que enlazan los logos.
+ * @return string
+ */
+function asr_sus_html_cabecera_correo( string $url_inicio ): string {
+	$f   = ASR_SUS_FUENTE;
+	$img = ASR_SUS_PLUGIN_URL . 'assets/correo/';
+
+	$lg_asr = '<a href="' . esc_url( $url_inicio ) . '" style="color:#ffffff;text-decoration:none"><img src="' . esc_url( $img . 'correo-logo-asr.png' ) . '" width="80" height="41" class="logo-asr" alt="' . esc_attr__( 'ASR Tyres & Motorsport', 'asr-suscripcion' ) . '" style="display:block;border:0;width:80px;height:41px;background-color:#0b0b0c;color:#ffffff;font-family:' . $f . ';font-size:14px;line-height:18px;font-weight:700"></a>';
+	$lg_kum = '<a href="' . esc_url( $url_inicio ) . '" style="color:#ffffff;text-decoration:none"><img src="' . esc_url( $img . 'correo-logo-kumho.png' ) . '" width="130" height="18" class="logo-kumho" alt="Kumho" style="display:block;border:0;width:130px;height:18px;background-color:#0b0b0c;color:#ffffff;font-family:' . $f . ';font-size:14px;line-height:18px;font-weight:700"></a>';
+
+	return '<tr><td class="px" bgcolor="#0b0b0c" style="background-color:#0b0b0c;padding:20px 36px 18px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td align="left" valign="middle">' . $lg_asr . '</td><td align="right" valign="middle">' . $lg_kum . '</td></tr></table></td></tr>'
+		. '<tr><td class="bg-c" bgcolor="#ffffff" style="background-color:#ffffff;padding:0;line-height:0;font-size:0"><img src="' . esc_url( $img . 'correo-franja.png' ) . '" width="600" height="32" alt="" style="display:block;border:0;width:100%;max-width:600px;height:auto"></td></tr>';
+}
+
+/**
  * HTML del correo de comunicado.
  *
  * @param array<string, mixed> $d Datos de asr_sus_datos_correo().
  * @return string
  */
 function asr_sus_html_comunicado( array $d ): string {
-	$f   = ASR_SUS_FUENTE;
-	$t   = ASR_SUS_FUENTE_TITULAR;
-	$img = ASR_SUS_PLUGIN_URL . 'assets/correo/';
-
-	$lg_asr = '<a href="' . esc_url( $d['url_inicio'] ) . '" style="color:#ffffff;text-decoration:none"><img src="' . esc_url( $img . 'correo-logo-asr.png' ) . '" width="80" height="41" class="logo-asr" alt="' . esc_attr__( 'ASR Tyres & Motorsport', 'asr-suscripcion' ) . '" style="display:block;border:0;width:80px;height:41px;background-color:#0b0b0c;color:#ffffff;font-family:' . $f . ';font-size:14px;line-height:18px;font-weight:700"></a>';
-	$lg_kum = '<a href="' . esc_url( $d['url_inicio'] ) . '" style="color:#ffffff;text-decoration:none"><img src="' . esc_url( $img . 'correo-logo-kumho.png' ) . '" width="130" height="18" class="logo-kumho" alt="Kumho" style="display:block;border:0;width:130px;height:18px;background-color:#0b0b0c;color:#ffffff;font-family:' . $f . ';font-size:14px;line-height:18px;font-weight:700"></a>';
+	$f = ASR_SUS_FUENTE;
+	$t = ASR_SUS_FUENTE_TITULAR;
 
 	$botones = '';
 	if ( '' !== $d['url_galeria'] ) {
@@ -207,15 +230,11 @@ function asr_sus_html_comunicado( array $d ): string {
 		. '<br><a href="' . esc_url( $d['url_baja'] ) . '" class="t-l" style="color:#b01a20;text-decoration:underline">' . esc_html__( 'Darme de baja', 'asr-suscripcion' ) . '</a> &middot; ' . $pol
 		. '<br>' . esc_html__( '¿Prefieres recibirlos en otro idioma? Responde a este correo.', 'asr-suscripcion' );
 
-	$css = '@media (prefers-color-scheme: dark){.bg-o{background-color:#0b0b0c!important}.bg-c{background-color:#141517!important}.t-i{color:#eceded!important}.t-2{color:#d4d5d8!important}.t-l{color:#ff6a6f!important}.t-p{color:#b6b9be!important}.btn{background-color:#d8232a!important;border-color:#d8232a!important}.btn2{border-color:#eceded!important}}'
-		. '@media (max-width:480px){.px{padding-left:20px!important;padding-right:20px!important}.logo-asr{width:64px!important;height:33px!important}.logo-kumho{width:104px!important;height:14px!important}.h1{font-size:28px!important;line-height:30px!important}}';
-
-	return '<!doctype html><html lang="' . esc_attr( $d['idioma'] ) . '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="supported-color-schemes" content="light dark"><title>' . esc_html( $d['titular'] ) . '</title><style>' . $css . '</style></head>'
+	return '<!doctype html><html lang="' . esc_attr( $d['idioma'] ) . '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="supported-color-schemes" content="light dark"><title>' . esc_html( $d['titular'] ) . '</title><style>' . asr_sus_css_correo() . '</style></head>'
 		. '<body class="bg-o" style="margin:0;padding:0;background-color:#f3f2ef"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="bg-o" bgcolor="#f3f2ef" style="background-color:#f3f2ef"><tr><td align="center" style="padding:0">'
 		. '<div style="display:none;max-height:0;overflow:hidden;font-size:1px;line-height:1px;color:#f3f2ef">' . esc_html( $d['preheader'] ) . '</div>'
 		. '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;width:100%">'
-		. '<tr><td class="px" bgcolor="#0b0b0c" style="background-color:#0b0b0c;padding:20px 36px 18px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td align="left" valign="middle">' . $lg_asr . '</td><td align="right" valign="middle">' . $lg_kum . '</td></tr></table></td></tr>'
-		. '<tr><td class="bg-c" bgcolor="#ffffff" style="background-color:#ffffff;padding:0;line-height:0;font-size:0"><img src="' . esc_url( $img . 'correo-franja.png' ) . '" width="600" height="32" alt="" style="display:block;border:0;width:100%;max-width:600px;height:auto"></td></tr>'
+		. asr_sus_html_cabecera_correo( $d['url_inicio'] )
 		. '<tr><td class="bg-c" bgcolor="#ffffff" style="background-color:#ffffff;padding:0"><img src="' . esc_url( $d['foto']['url'] ) . '" width="600" alt="' . esc_attr( $d['foto']['alt'] ) . '" style="display:block;width:100%;max-width:600px;height:auto;border:0;background-color:#0b0b0c;color:#ffffff;font-family:' . $f . ';font-size:14px">'
 		. '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td class="px" style="padding:36px 36px">' . $meta
 		. '<h1 class="t-i h1" style="font-family:' . $t . ';font-weight:900;text-transform:uppercase;letter-spacing:.5px;color:#111111;margin:0;font-size:36px;line-height:38px">' . esc_html( $d['titular'] ) . '</h1>'
