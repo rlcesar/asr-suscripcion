@@ -48,3 +48,6 @@ Plugin `asr-suscripcion` (ASR Racing): suscripción por correo a los comunicados
 
 ## Pendiente
 Página de privacidad EN (hoy el enlace cae a la ES si no hay traducción). Cabecera real del tema en la página de baja.
+
+## Correcciones (S6)
+- **Esquema 5 (S6a):** `asr_sus_envios.revision smallint unsigned NOT NULL DEFAULT 0` (0 = envío original) y único `comunicado_revision_suscriptor (comunicado_id, revision, suscriptor_id)` en lugar de `comunicado_suscriptor`. Tabla nueva `asr_sus_correcciones` (registro interno, solo panel; único `comunicado_id+revision`). `dbDelta` no cambia la composición de un índice único: `asr_sus_migrar_5()` (antes de `dbDelta`, idempotente) hace un único `ALTER TABLE` (columna + DROP INDEX + ADD UNIQUE) y se verifica con `SHOW INDEX`/`SHOW COLUMNS`. **El esquema solo sube a 5 si todo queda bien**; si no, opción `asr_sus_migracion_error`, aviso en el Resumen y `error_log` (y se reintenta en cada carga). Las filas existentes quedan en revisión 0. Antes de migrar en cualquier entorno: volcado `asr-pre-s6*.sql` (y probar en copia antes de SiteGround). Desinstalar: la tabla de correcciones solo se borra con «borrar al desinstalar».

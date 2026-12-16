@@ -1,6 +1,7 @@
 # Registro de cambios
 
 ## [Sin publicar]
+- S6a · Esquema 5: columna `revision` (0 = original) en `asr_sus_envios` con índice único `comunicado_revision_suscriptor`, migración con `ALTER TABLE` y comprobación con `SHOW INDEX` (el esquema solo sube si sale bien; si no, aviso en el Resumen y `error_log`), y tabla `asr_sus_correcciones` (registro interno, solo panel). Versión 0.6.0-dev.
 
 ## [0.5.3] - 2026-12-16
 - El aviso tras enviar el formulario se pinta en una caja destacada (icono, barra roja, animación, desactivada con movimiento reducido) y se desplaza a la vista, para que no pase desapercibido.
