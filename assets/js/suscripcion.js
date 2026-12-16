@@ -16,6 +16,9 @@
 		function decir( texto, error ) {
 			estado.textContent = texto;
 			estado.classList.toggle( 'asr-sus-error', !! error );
+			if ( texto && estado.scrollIntoView ) {
+				estado.scrollIntoView( { block: 'nearest' } );
+			}
 		}
 
 		form.addEventListener( 'submit', function ( e ) {
