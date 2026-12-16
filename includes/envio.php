@@ -178,6 +178,9 @@ function asr_sus_contar_activos( string $idioma ): int {
  */
 function asr_sus_recuento_cola( int $post_id ): array {
 	global $wpdb;
+	if ( ! asr_sus_esquema_ok() ) {
+		return array();
+	}
 	$filas = $wpdb->get_results( $wpdb->prepare( 'SELECT estado, COUNT(*) AS n FROM ' . asr_sus_tabla_envios() . ' WHERE comunicado_id = %d AND revision = 0 GROUP BY estado', $post_id ) );
 	$r     = array();
 	foreach ( (array) $filas as $fila ) {
@@ -198,6 +201,13 @@ function asr_sus_iniciar_envio( int $post_id ): void {
 	global $wpdb;
 	$post = get_post( $post_id );
 	if ( 'programado' !== get_post_meta( $post_id, 'asr_sus_estado_envio', true ) ) {
+		return;
+	}
+	if ( ! asr_sus_esquema_ok() ) {
+		// Envíos detenidos: el comunicado sigue `programado` y se reintenta en 15 min.
+		if ( ! wp_next_scheduled( 'asr_sus_iniciar_envio', array( $post_id ) ) ) {
+			wp_schedule_single_event( time() + 15 * MINUTE_IN_SECONDS, 'asr_sus_iniciar_envio', array( $post_id ) );
+		}
 		return;
 	}
 	if ( ! $post || 'publish' !== $post->post_status ) {
@@ -259,6 +269,9 @@ function asr_sus_comunicados_enviando(): array {
  */
 function asr_sus_cerrar_comunicados(): void {
 	global $wpdb;
+	if ( ! asr_sus_esquema_ok() ) {
+		return;
+	}
 	foreach ( asr_sus_comunicados_enviando() as $post_id ) {
 		$abiertas = (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM ' . asr_sus_tabla_envios() . " WHERE comunicado_id = %d AND revision = 0 AND estado IN ('pendiente','enviando')", $post_id ) );
 		if ( 0 === $abiertas ) {
@@ -379,6 +392,13 @@ add_action( 'asr_sus_procesar_cola', 'asr_sus_procesar_cola' );
  */
 function asr_sus_procesar_cola(): void {
 	global $wpdb;
+	if ( ! asr_sus_esquema_ok() ) {
+		// Envíos detenidos hasta resolver la migración; se reintenta en 15 min.
+		if ( ! wp_next_scheduled( 'asr_sus_procesar_cola' ) ) {
+			wp_schedule_single_event( time() + 15 * MINUTE_IN_SECONDS, 'asr_sus_procesar_cola' );
+		}
+		return;
+	}
 	$lote = asr_sus_ajustes_lote();
 	wp_clear_scheduled_hook( 'asr_sus_procesar_cola' );
 	wp_schedule_single_event( time() + $lote['pausa'], 'asr_sus_procesar_cola' );
@@ -424,6 +444,9 @@ add_action( 'asr_sus_latido', 'asr_sus_latido' );
  */
 function asr_sus_hay_trabajo(): bool {
 	global $wpdb;
+	if ( ! asr_sus_esquema_ok() ) {
+		return (bool) asr_sus_comunicados_enviando() || (int) $wpdb->get_var( 'SELECT COUNT(*) FROM ' . asr_sus_tabla_envios() . " WHERE estado IN ('pendiente','enviando')" ) > 0;
+	}
 	return (bool) asr_sus_comunicados_enviando()
 		|| (int) $wpdb->get_var( 'SELECT COUNT(*) FROM ' . asr_sus_tabla_envios() . " WHERE estado IN ('pendiente','enviando')" ) > 0
 		|| (int) $wpdb->get_var( 'SELECT COUNT(*) FROM ' . asr_sus_tabla_correcciones() . " WHERE estado = 'enviando'" ) > 0;

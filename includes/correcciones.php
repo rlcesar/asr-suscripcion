@@ -30,6 +30,9 @@ add_action( 'asr_sus_iniciar_correccion', 'asr_sus_iniciar_correccion' );
  * @return true|WP_Error
  */
 function asr_sus_requisitos_correccion( int $post_id ) {
+	if ( ! asr_sus_esquema_ok() ) {
+		return new WP_Error( 'asr_sus_corr_esquema', __( 'Los envíos están detenidos: la actualización de la base de datos (esquema 5) no se ha completado.', 'asr-suscripcion' ) );
+	}
 	$post = $post_id > 0 ? get_post( $post_id ) : null;
 	if ( ! $post || 'post' !== $post->post_type || 'publish' !== $post->post_status ) {
 		return new WP_Error( 'asr_sus_corr_no_publicada', __( 'La entrada no está publicada.', 'asr-suscripcion' ) );
@@ -264,6 +267,9 @@ function asr_sus_crear_correccion( int $post_id, string $nota, string $cambios, 
  */
 function asr_sus_cancelar_correccion( int $id ): bool {
 	global $wpdb;
+	if ( ! asr_sus_esquema_ok() ) {
+		return false;
+	}
 	$corr = asr_sus_obtener_correccion( $id );
 	if ( ! $corr ) {
 		return false;
@@ -294,6 +300,13 @@ function asr_sus_cancelar_correccion( int $id ): bool {
  */
 function asr_sus_iniciar_correccion( int $id ): void {
 	global $wpdb;
+	if ( ! asr_sus_esquema_ok() ) {
+		// Envíos detenidos: la corrección sigue `programada` y se reintenta en 15 min.
+		if ( ! wp_next_scheduled( 'asr_sus_iniciar_correccion', array( $id ) ) ) {
+			wp_schedule_single_event( time() + 15 * MINUTE_IN_SECONDS, 'asr_sus_iniciar_correccion', array( $id ) );
+		}
+		return;
+	}
 	$corr = asr_sus_obtener_correccion( $id );
 	if ( ! $corr || 'programada' !== $corr->estado ) {
 		return;
@@ -353,6 +366,9 @@ function asr_sus_poblar_correccion( object $corr ): void {
  */
 function asr_sus_cerrar_correcciones(): void {
 	global $wpdb;
+	if ( ! asr_sus_esquema_ok() ) {
+		return;
+	}
 	$tabla = asr_sus_tabla_correcciones();
 	$env   = asr_sus_tabla_envios();
 	foreach ( (array) $wpdb->get_results( "SELECT * FROM {$tabla} WHERE estado = 'enviando'" ) as $corr ) {
@@ -401,6 +417,9 @@ function asr_sus_url_correccion( int $post_id ): string {
  */
 function asr_sus_reintentar_correccion( int $id ): int {
 	global $wpdb;
+	if ( ! asr_sus_esquema_ok() ) {
+		return -1;
+	}
 	$corr = asr_sus_obtener_correccion( $id );
 	if ( ! $corr || ! in_array( $corr->estado, array( 'enviando', 'enviada' ), true ) ) {
 		return -1;

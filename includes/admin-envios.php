@@ -39,7 +39,7 @@ function asr_sus_estados_envio_texto(): array {
  */
 function asr_sus_recuentos_cola( array $ids ): array {
 	global $wpdb;
-	if ( ! $ids ) {
+	if ( ! $ids || ! asr_sus_esquema_ok() ) {
 		return array();
 	}
 	$marca = implode( ',', array_fill( 0, count( $ids ), '%d' ) );

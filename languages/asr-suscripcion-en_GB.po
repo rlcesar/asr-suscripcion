@@ -7,8 +7,8 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-16T19:20:12+00:00\n"
-"PO-Revision-Date: 2026-12-16T19:20:12+00:00\n"
+"POT-Creation-Date: 2026-12-16T19:42:33+00:00\n"
+"PO-Revision-Date: 2026-12-16T19:42:33+00:00\n"
 "Language: en_GB\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: WP-CLI 2.12.0\n"
@@ -1155,54 +1155,50 @@ msgstr "Schedule sending (starts in 10 minutes)"
 msgid "Genera la vista previa para poder programar el envío."
 msgstr "Generate the preview to be able to schedule sending."
 
-#: includes/admin.php:255
-msgid "La actualización de la base de datos (esquema 5, revisión en la cola) ha fallado y no se ha aplicado. Los envíos siguen funcionando con el esquema anterior; revisa error_log y avisa al desarrollador."
-msgstr "The database update (schema 5, revision in the queue) has failed and has not been applied. Sending keeps working with the previous schema; check error_log and tell the developer."
-
 #: includes/admin.php:393
 msgid "Cola de envío (incluidas correcciones)"
 msgstr "Sending queue (including corrections)"
 
-#: includes/correcciones.php:35
+#: includes/correcciones.php:38
 msgid "La entrada no está publicada."
 msgstr "The post is not published."
 
-#: includes/correcciones.php:38
+#: includes/correcciones.php:41
 msgid "El envío original no ha terminado: si aún no se ha enviado, basta con editar la entrada."
 msgstr "The original sending has not finished: if it has not been sent yet, just edit the post."
 
 #. translators: %d: meses de retención.
-#: includes/correcciones.php:48
+#: includes/correcciones.php:51
 #, php-format
 msgid "No se puede enviar la corrección: el registro de quién recibió el original ya se ha borrado (se conserva %d meses) o no consta ningún envío."
 msgstr "The correction cannot be sent: the record of who received the original has already been deleted (it is kept for %d months) or there is no record of any sending."
 
-#: includes/correcciones.php:53
+#: includes/correcciones.php:56
 msgid "No hay destinatarios: nadie de quienes recibieron el original sigue suscrito."
 msgstr "There are no recipients: none of the people who received the original is still subscribed."
 
-#: includes/correcciones.php:97
+#: includes/correcciones.php:100
 msgid "La nota debe tener entre 20 y 600 caracteres."
 msgstr "The note must be between 20 and 600 characters long."
 
-#: includes/correcciones.php:100
+#: includes/correcciones.php:103
 msgid "El resumen de cambios admite como máximo 600 caracteres."
 msgstr "The summary of changes allows 600 characters at most."
 
-#: includes/correcciones.php:118
-#: includes/correcciones.php:211
+#: includes/correcciones.php:121
+#: includes/correcciones.php:214
 msgid "No tienes permiso para enviar una corrección de esta entrada."
 msgstr "You do not have permission to send a correction for this post."
 
-#: includes/correcciones.php:125
+#: includes/correcciones.php:128
 msgid "Ya hay una corrección programada o en curso para esta entrada."
 msgstr "There is already a correction scheduled or in progress for this post."
 
-#: includes/correcciones.php:222
+#: includes/correcciones.php:225
 msgid "Hay otra operación en curso sobre esta entrada. Inténtalo de nuevo."
 msgstr "Another operation is in progress on this post. Please try again."
 
-#: includes/correcciones.php:248
+#: includes/correcciones.php:251
 msgid "No se ha podido registrar la corrección."
 msgstr "The correction could not be recorded."
 
@@ -1318,7 +1314,7 @@ msgid "Filas en error de la corrección devueltas a la cola: %d."
 msgstr "Rows in error of the correction returned to the queue: %d."
 
 #. translators: %s: titular del comunicado.
-#: includes/correcciones.php:194
+#: includes/correcciones.php:197
 #, php-format
 msgid "Corrección: %s"
 msgstr "Correction: %s"
@@ -1332,3 +1328,11 @@ msgstr "Correction received"
 #, php-format
 msgid "Comunicado %1$d, revisión %2$d, enviada el %3$s (UTC)"
 msgstr "Press release %1$d, revision %2$d, sent on %3$s (UTC)"
+
+#: includes/admin.php:255
+msgid "La actualización de la base de datos (esquema 5, revisión en la cola) ha fallado y no se ha aplicado. LOS ENVÍOS ESTÁN DETENIDOS hasta resolverlo (los comunicados programados se retomarán solos al arreglarse); revisa error_log y avisa al desarrollador."
+msgstr "The database update (schema 5, revision in the queue) has failed and has not been applied. SENDING IS STOPPED until it is resolved (scheduled press releases will resume on their own once it is fixed); check error_log and tell the developer."
+
+#: includes/correcciones.php:34
+msgid "Los envíos están detenidos: la actualización de la base de datos (esquema 5) no se ha completado."
+msgstr "Sending is stopped: the database update (schema 5) has not been completed."

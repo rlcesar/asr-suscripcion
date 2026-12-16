@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-16T19:27:06+00:00\n"
+"POT-Creation-Date: 2026-12-16T19:42:33+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: asr-suscripcion\n"
@@ -634,7 +634,7 @@ msgid "Secciones de Suscripción"
 msgstr ""
 
 #: includes/admin.php:255
-msgid "La actualización de la base de datos (esquema 5, revisión en la cola) ha fallado y no se ha aplicado. Los envíos siguen funcionando con el esquema anterior; revisa error_log y avisa al desarrollador."
+msgid "La actualización de la base de datos (esquema 5, revisión en la cola) ha fallado y no se ha aplicado. LOS ENVÍOS ESTÁN DETENIDOS hasta resolverlo (los comunicados programados se retomarán solos al arreglarse); revisa error_log y avisa al desarrollador."
 msgstr ""
 
 #: includes/admin.php:261
@@ -984,52 +984,56 @@ msgstr ""
 msgid "Confirmar suscripción"
 msgstr ""
 
-#: includes/correcciones.php:35
-msgid "La entrada no está publicada."
+#: includes/correcciones.php:34
+msgid "Los envíos están detenidos: la actualización de la base de datos (esquema 5) no se ha completado."
 msgstr ""
 
 #: includes/correcciones.php:38
+msgid "La entrada no está publicada."
+msgstr ""
+
+#: includes/correcciones.php:41
 msgid "El envío original no ha terminado: si aún no se ha enviado, basta con editar la entrada."
 msgstr ""
 
 #. translators: %d: meses de retención.
-#: includes/correcciones.php:48
+#: includes/correcciones.php:51
 #, php-format
 msgid "No se puede enviar la corrección: el registro de quién recibió el original ya se ha borrado (se conserva %d meses) o no consta ningún envío."
 msgstr ""
 
-#: includes/correcciones.php:53
+#: includes/correcciones.php:56
 msgid "No hay destinatarios: nadie de quienes recibieron el original sigue suscrito."
 msgstr ""
 
-#: includes/correcciones.php:97
+#: includes/correcciones.php:100
 msgid "La nota debe tener entre 20 y 600 caracteres."
 msgstr ""
 
-#: includes/correcciones.php:100
+#: includes/correcciones.php:103
 msgid "El resumen de cambios admite como máximo 600 caracteres."
 msgstr ""
 
-#: includes/correcciones.php:118
-#: includes/correcciones.php:211
+#: includes/correcciones.php:121
+#: includes/correcciones.php:214
 msgid "No tienes permiso para enviar una corrección de esta entrada."
 msgstr ""
 
-#: includes/correcciones.php:125
+#: includes/correcciones.php:128
 msgid "Ya hay una corrección programada o en curso para esta entrada."
 msgstr ""
 
 #. translators: %s: titular del comunicado.
-#: includes/correcciones.php:194
+#: includes/correcciones.php:197
 #, php-format
 msgid "Corrección: %s"
 msgstr ""
 
-#: includes/correcciones.php:222
+#: includes/correcciones.php:225
 msgid "Hay otra operación en curso sobre esta entrada. Inténtalo de nuevo."
 msgstr ""
 
-#: includes/correcciones.php:248
+#: includes/correcciones.php:251
 msgid "No se ha podido registrar la corrección."
 msgstr ""
 

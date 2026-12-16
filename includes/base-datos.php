@@ -145,6 +145,18 @@ function asr_sus_registrar_fallo_migracion( string $mensaje ): void {
 }
 
 /**
+ * ¿Está el esquema al día? Falso mientras la migración al esquema 5 haya
+ * fallado o el esquema guardado sea menor. Los envíos y las correcciones que
+ * consultan `revision` NO deben tocar nada hasta que se resuelva (si no, un
+ * comunicado podría darse por enviado sin enviarse).
+ *
+ * @return bool
+ */
+function asr_sus_esquema_ok(): bool {
+	return (int) get_option( 'asr_sus_esquema', 0 ) >= ASR_SUS_ESQUEMA && ! get_option( 'asr_sus_migracion_error' );
+}
+
+/**
  * Crea o actualiza las tablas si la versión del esquema ha cambiado.
  */
 function asr_sus_instalar_esquema(): void {

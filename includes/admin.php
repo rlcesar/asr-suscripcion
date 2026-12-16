@@ -252,7 +252,7 @@ function asr_sus_avisos_cron(): array {
 	$ahora = time();
 
 	if ( get_option( 'asr_sus_migracion_error' ) ) {
-		$av[] = __( 'La actualización de la base de datos (esquema 5, revisión en la cola) ha fallado y no se ha aplicado. Los envíos siguen funcionando con el esquema anterior; revisa error_log y avisa al desarrollador.', 'asr-suscripcion' );
+		$av[] = __( 'La actualización de la base de datos (esquema 5, revisión en la cola) ha fallado y no se ha aplicado. LOS ENVÍOS ESTÁN DETENIDOS hasta resolverlo (los comunicados programados se retomarán solos al arreglarse); revisa error_log y avisa al desarrollador.', 'asr-suscripcion' );
 	}
 
 	$proxima = wp_next_scheduled( 'asr_sus_procesar_cola' );

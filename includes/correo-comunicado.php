@@ -453,11 +453,13 @@ function asr_sus_texto_aviso_correccion( array $a ): string {
 	$l[] = mb_strtoupper( $a['titulo'] );
 	$l[] = $a['intro'];
 	$l[] = '';
-	$l[] = $a['nota'];
+	// `sanitize_textarea_field` deja `<` suelto como `&lt;`: en texto plano se decodifica
+	// (el HTML sigue escapado). Las etiquetas HTML ya se eliminaron al sanear.
+	$l[] = html_entity_decode( $a['nota'], ENT_QUOTES, 'UTF-8' );
 	if ( '' !== $a['cambios'] ) {
 		$l[] = '';
 		$l[] = mb_strtoupper( $a['etiqueta_cambios'] ) . ':';
-		$l[] = $a['cambios'];
+		$l[] = html_entity_decode( $a['cambios'], ENT_QUOTES, 'UTF-8' );
 	}
 	$l[] = '==========';
 	return implode( "\n", $l );
