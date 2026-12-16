@@ -131,6 +131,20 @@ function asr_sus_migrar_5(): bool {
 }
 
 /**
+ * Anota el fallo de migración (opción para el aviso del Resumen) y lo registra
+ * en `error_log` solo si el mensaje cambia, para no repetirlo en cada carga.
+ *
+ * @param string $mensaje Mensaje del fallo.
+ */
+function asr_sus_registrar_fallo_migracion( string $mensaje ): void {
+	$huella = md5( $mensaje );
+	if ( get_option( 'asr_sus_migracion_error' ) !== $huella ) {
+		update_option( 'asr_sus_migracion_error', $huella, false );
+		error_log( 'asr-suscripcion: ' . $mensaje ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
+	}
+}
+
+/**
  * Crea o actualiza las tablas si la versión del esquema ha cambiado.
  */
 function asr_sus_instalar_esquema(): void {
@@ -144,8 +158,7 @@ function asr_sus_instalar_esquema(): void {
 
 	// Esquema 5: migrar la cola ANTES de dbDelta. Si falla, el esquema no sube.
 	if ( ! asr_sus_migrar_5() ) {
-		update_option( 'asr_sus_migracion_error', time(), false );
-		error_log( 'asr-suscripcion: la migración del esquema 5 (asr_sus_envios) ha fallado; el esquema sigue en ' . (int) get_option( 'asr_sus_esquema', 0 ) . '. ' . $wpdb->last_error ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
+		asr_sus_registrar_fallo_migracion( 'la migración del esquema 5 (asr_sus_envios) ha fallado; el esquema sigue en ' . (int) get_option( 'asr_sus_esquema', 0 ) . '. ' . $wpdb->last_error );
 		return;
 	}
 
@@ -177,6 +190,7 @@ function asr_sus_instalar_esquema(): void {
 			id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
 			comunicado_id bigint(20) unsigned NOT NULL,
 			suscriptor_id bigint(20) unsigned NOT NULL,
+			revision smallint(5) unsigned NOT NULL DEFAULT 0,
 			estado varchar(10) NOT NULL DEFAULT 'pendiente',
 			intentos smallint(5) unsigned NOT NULL DEFAULT 0,
 			fecha_envio datetime DEFAULT NULL,
@@ -225,8 +239,7 @@ function asr_sus_instalar_esquema(): void {
 
 	// El esquema solo sube si la cola y la tabla de correcciones quedan bien.
 	if ( ! asr_sus_cola_esquema_5_ok() || null === asr_sus_indices_tabla( $cor ) ) {
-		update_option( 'asr_sus_migracion_error', time(), false );
-		error_log( 'asr-suscripcion: el esquema 5 no ha quedado completo tras dbDelta; no se sube la versión del esquema.' ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
+		asr_sus_registrar_fallo_migracion( 'el esquema 5 no ha quedado completo tras dbDelta; no se sube la versión del esquema.' );
 		return;
 	}
 
