@@ -2,6 +2,13 @@
 
 ## [Sin publicar]
 
+## [0.5.0] - 2026-12-16
+- S5: menú «Suscripción» (solo `manage_options`) con pestañas Resumen, Suscriptores, Envíos y Ajustes (los ajustes pasan de Ajustes > Suscripción al nuevo menú).
+- Resumen: recuentos por estado e idioma, bajas de 30 días, cola y próximos envíos, avisos de cron atrasado, ajustes críticos que faltan y recordatorio de cron real.
+- Suscriptores: `WP_List_Table` paginada (búsqueda por correo, filtros estado/idioma, orden), baja (lógica de S4, con anonimización), reenvío de confirmación con espaciado y borrado definitivo, también en masa, siempre con pantalla de confirmación y nonce; alta manual solo con «consentimiento verificado» + referencia (origen `manual`, respeta la supresión).
+- Envíos: estado por comunicado, recuentos por estado de fila, reintentar errores, reanudar y cancelar la cola (sin reenviar a quien ya recibió).
+- Exportación CSV (`admin-post.php`, nonce, filtros, sin referencia de consentimiento ni huellas, celdas neutralizadas contra fórmulas) con registro mínimo de quién y cuándo. Textos EN.
+
 ## [0.4.0] - 2026-12-16
 - Revisión S4: importación valida el valor crudo y detecta separador (`,` `;` tab) y BOM; desinstalación conserva la supresión y su sal; retención en lotes e índices (esquema 4); constante opcional `ASR_SUS_SAL_SUPRESION`; volcado verificado; tope propio de la baja alternativa.
 - S4: baja en un clic `/suscripcion/baja/<id>.<hmac>/` (GET con botón, POST = baja inmediata, válido para One-Click), página y correo de confirmación de baja ES/EN con «Volver a suscribirme»; token inválido con mensaje neutro y límite por IP.
