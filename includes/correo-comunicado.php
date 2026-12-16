@@ -324,7 +324,7 @@ function asr_sus_construir_comunicado( WP_Post $post, string $idioma, int $suscr
 				$d['preheader']  = mb_strlen( $resumen ) > 110 ? mb_substr( $resumen, 0, 110 ) . '…' : $resumen;
 			}
 			return array(
-				'asunto'    => null !== $correccion ? asr_sus_asunto_correccion( $d['titular'], $idioma ) : str_replace( array( "\r", "\n" ), ' ', $d['titular'] ),
+				'asunto'    => null !== $correccion ? asr_sus_asunto_correccion( $d['titular'] ) : str_replace( array( "\r", "\n" ), ' ', $d['titular'] ),
 				'html'      => asr_sus_html_comunicado( $d ),
 				'texto'     => asr_sus_texto_comunicado( $d ),
 				'cabeceras' => asr_sus_cabeceras_comunicado( $d['url_baja'] ),

@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-16T19:20:12+00:00\n"
+"POT-Creation-Date: 2026-12-16T19:27:06+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: asr-suscripcion\n"
@@ -547,8 +547,8 @@ msgstr ""
 #: includes/admin.php:208
 #: includes/retencion.php:255
 #: includes/retencion.php:265
-#: includes/retencion.php:311
-#: includes/retencion.php:319
+#: includes/retencion.php:326
+#: includes/retencion.php:334
 msgid "Suscripción a comunicados"
 msgstr ""
 
@@ -1011,7 +1011,7 @@ msgid "El resumen de cambios admite como máximo 600 caracteres."
 msgstr ""
 
 #: includes/correcciones.php:118
-#: includes/correcciones.php:210
+#: includes/correcciones.php:211
 msgid "No tienes permiso para enviar una corrección de esta entrada."
 msgstr ""
 
@@ -1019,11 +1019,17 @@ msgstr ""
 msgid "Ya hay una corrección programada o en curso para esta entrada."
 msgstr ""
 
-#: includes/correcciones.php:221
+#. translators: %s: titular del comunicado.
+#: includes/correcciones.php:194
+#, php-format
+msgid "Corrección: %s"
+msgstr ""
+
+#: includes/correcciones.php:222
 msgid "Hay otra operación en curso sobre esta entrada. Inténtalo de nuevo."
 msgstr ""
 
-#: includes/correcciones.php:247
+#: includes/correcciones.php:248
 msgid "No se ha podido registrar la corrección."
 msgstr ""
 
@@ -1256,19 +1262,29 @@ msgstr ""
 msgid "Comunicados recibidos (registro de envíos)"
 msgstr ""
 
-#: includes/retencion.php:312
+#: includes/retencion.php:314
+msgid "Corrección recibida"
+msgstr ""
+
+#. translators: 1: número de comunicado, 2: número de revisión, 3: fecha de envío (UTC).
+#: includes/retencion.php:317
+#, php-format
+msgid "Comunicado %1$d, revisión %2$d, enviada el %3$s (UTC)"
+msgstr ""
+
+#: includes/retencion.php:327
 msgid "Datos de la suscripción por correo a los comunicados de prensa."
 msgstr ""
 
-#: includes/retencion.php:323
+#: includes/retencion.php:338
 msgid "Lista de supresión"
 msgstr ""
 
-#: includes/retencion.php:324
+#: includes/retencion.php:339
 msgid "Solo se conserva una huella cifrada de la dirección, para no volver a escribirle tras la baja."
 msgstr ""
 
-#: includes/retencion.php:358
+#: includes/retencion.php:373
 msgid "Se conserva solo una huella cifrada de la dirección (hash con sal propia) y la fecha, para no volver a escribirle."
 msgstr ""
 

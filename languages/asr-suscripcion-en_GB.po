@@ -294,8 +294,8 @@ msgstr "You do not have permission to do this."
 #: includes/admin.php:208
 #: includes/retencion.php:255
 #: includes/retencion.php:265
-#: includes/retencion.php:311
-#: includes/retencion.php:319
+#: includes/retencion.php:326
+#: includes/retencion.php:334
 msgid "Suscripción a comunicados"
 msgstr "Press release subscription"
 
@@ -957,19 +957,19 @@ msgstr "Sign-up source"
 msgid "Comunicados recibidos (registro de envíos)"
 msgstr "Press releases received (send log)"
 
-#: includes/retencion.php:312
+#: includes/retencion.php:327
 msgid "Datos de la suscripción por correo a los comunicados de prensa."
 msgstr "Data from the email subscription to press releases."
 
-#: includes/retencion.php:323
+#: includes/retencion.php:338
 msgid "Lista de supresión"
 msgstr "Suppression list"
 
-#: includes/retencion.php:324
+#: includes/retencion.php:339
 msgid "Solo se conserva una huella cifrada de la dirección, para no volver a escribirle tras la baja."
 msgstr "Only an encrypted fingerprint of the address is kept, so we never write to it again after unsubscribing."
 
-#: includes/retencion.php:358
+#: includes/retencion.php:373
 msgid "Se conserva solo una huella cifrada de la dirección (hash con sal propia) y la fecha, para no volver a escribirle."
 msgstr "Only an encrypted fingerprint of the address (hash with its own salt) and the date are kept, so we never write to it again."
 
@@ -1190,7 +1190,7 @@ msgid "El resumen de cambios admite como máximo 600 caracteres."
 msgstr "The summary of changes allows 600 characters at most."
 
 #: includes/correcciones.php:118
-#: includes/correcciones.php:210
+#: includes/correcciones.php:211
 msgid "No tienes permiso para enviar una corrección de esta entrada."
 msgstr "You do not have permission to send a correction for this post."
 
@@ -1198,11 +1198,11 @@ msgstr "You do not have permission to send a correction for this post."
 msgid "Ya hay una corrección programada o en curso para esta entrada."
 msgstr "There is already a correction scheduled or in progress for this post."
 
-#: includes/correcciones.php:221
+#: includes/correcciones.php:222
 msgid "Hay otra operación en curso sobre esta entrada. Inténtalo de nuevo."
 msgstr "Another operation is in progress on this post. Please try again."
 
-#: includes/correcciones.php:247
+#: includes/correcciones.php:248
 msgid "No se ha podido registrar la corrección."
 msgstr "The correction could not be recorded."
 
@@ -1316,3 +1316,19 @@ msgstr "Finished: %s"
 #, php-format
 msgid "Filas en error de la corrección devueltas a la cola: %d."
 msgstr "Rows in error of the correction returned to the queue: %d."
+
+#. translators: %s: titular del comunicado.
+#: includes/correcciones.php:194
+#, php-format
+msgid "Corrección: %s"
+msgstr "Correction: %s"
+
+#: includes/retencion.php:314
+msgid "Corrección recibida"
+msgstr "Correction received"
+
+#. translators: 1: número de comunicado, 2: número de revisión, 3: fecha de envío (UTC).
+#: includes/retencion.php:317
+#, php-format
+msgid "Comunicado %1$d, revisión %2$d, enviada el %3$s (UTC)"
+msgstr "Press release %1$d, revision %2$d, sent on %3$s (UTC)"

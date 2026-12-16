@@ -177,12 +177,12 @@ function asr_sus_obtener_correccion( int $id ) {
 
 /**
  * Asunto de la corrección: titular en UNA línea (sin saltos ni control) con marca de idioma.
+ * El prefijo sale con __() en la localización activa: llamar dentro de asr_sus_en_idioma() para correos.
  *
  * @param string $titulo Titular.
- * @param string $idioma `es` o `en`.
  * @return string
  */
-function asr_sus_asunto_correccion( string $titulo, string $idioma ): string {
+function asr_sus_asunto_correccion( string $titulo ): string {
 	$titulo = (string) wp_check_invalid_utf8( wp_strip_all_tags( $titulo ), true );
 	$limpio = preg_replace( '/[\x00-\x1F\x7F\s]+/u', ' ', $titulo );
 	if ( null === $limpio ) {
@@ -190,7 +190,8 @@ function asr_sus_asunto_correccion( string $titulo, string $idioma ): string {
 		$limpio = preg_replace( '/[\x00-\x20\x7F]+/', ' ', $titulo );
 	}
 	$titulo = trim( (string) $limpio );
-	return ( 'en' === $idioma ? 'Correction: ' : 'Corrección: ' ) . $titulo;
+	/* translators: %s: titular del comunicado. */
+	return sprintf( __( 'Corrección: %s', 'asr-suscripcion' ), $titulo );
 }
 
 /**
