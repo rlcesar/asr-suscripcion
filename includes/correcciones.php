@@ -404,21 +404,23 @@ function asr_sus_reintentar_correccion( int $id ): int {
 	if ( ! $corr || ! in_array( $corr->estado, array( 'enviando', 'enviada' ), true ) ) {
 		return -1;
 	}
-	$tabla     = asr_sus_tabla_correcciones();
-	$reabrir   = static function () use ( $wpdb, $tabla, $id ): void {
-		$wpdb->query( $wpdb->prepare( "UPDATE {$tabla} SET estado = 'enviando', fecha_fin = NULL WHERE id = %d AND estado = 'enviada'", $id ) );
-	};
 	$con_error = (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM ' . asr_sus_tabla_envios() . " WHERE comunicado_id = %d AND revision = %d AND estado = 'error'", (int) $corr->comunicado_id, (int) $corr->revision ) );
 	if ( 0 === $con_error ) {
 		return 0;
 	}
-	$reabrir();
-	$n = (int) $wpdb->query( $wpdb->prepare( 'UPDATE ' . asr_sus_tabla_envios() . " SET estado = 'pendiente', intentos = 0, proximo_intento = NULL, ultimo_error = '' WHERE comunicado_id = %d AND revision = %d AND estado = 'error'", (int) $corr->comunicado_id, (int) $corr->revision ) );
-	if ( $n > 0 ) {
-		// Por si el cierre la cerró entre medias.
-		$reabrir();
+	// UNA sola sentencia: las filas vuelven a `pendiente` y la corrección a
+	// `enviando` a la vez, así un lote concurrente nunca ve filas pendientes de
+	// una corrección «enviada» (las omitiría como canceladas).
+	$hecho = (int) $wpdb->query(
+		$wpdb->prepare(
+			'UPDATE ' . asr_sus_tabla_envios() . ' e JOIN ' . asr_sus_tabla_correcciones() . " c ON c.comunicado_id = e.comunicado_id AND c.revision = e.revision SET e.estado = 'pendiente', e.intentos = 0, e.proximo_intento = NULL, e.ultimo_error = '', c.estado = 'enviando', c.fecha_fin = NULL WHERE c.id = %d AND c.estado IN ('enviando','enviada') AND e.estado = 'error'",
+			$id
+		)
+	);
+	if ( $hecho > 0 ) {
 		asr_sus_programar_lote( time() );
 		asr_sus_asegurar_latido();
+		return $con_error;
 	}
-	return $n;
+	return 0;
 }
