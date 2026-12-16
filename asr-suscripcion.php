@@ -44,6 +44,7 @@ if ( is_admin() ) {
 	require_once ASR_SUS_PLUGIN_DIR . 'includes/admin.php';
 	require_once ASR_SUS_PLUGIN_DIR . 'includes/admin-suscriptores.php';
 	require_once ASR_SUS_PLUGIN_DIR . 'includes/admin-envios.php';
+	require_once ASR_SUS_PLUGIN_DIR . 'includes/admin-correccion.php';
 	require_once ASR_SUS_PLUGIN_DIR . 'includes/admin-exportar.php';
 }
 

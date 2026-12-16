@@ -2,14 +2,14 @@
 # This file is distributed under the same license as the ASR Racing — Suscripción a comunicados plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: ASR Racing — Suscripción a comunicados 0.5.3\n"
+"Project-Id-Version: ASR Racing — Suscripción a comunicados 0.6.0-dev\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/asr-suscripcion\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-16T10:47:04+00:00\n"
+"POT-Creation-Date: 2026-12-16T19:01:09+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: asr-suscripcion\n"
@@ -27,6 +27,166 @@ msgstr ""
 #. Author of the plugin
 #: asr-suscripcion.php
 msgid "César Rodríguez López"
+msgstr ""
+
+#: includes/admin-correccion.php:18
+#: includes/admin-correccion.php:245
+msgid "Enviar corrección"
+msgstr ""
+
+#: includes/admin-correccion.php:32
+#: includes/admin.php:50
+msgid "No tienes permiso para hacer esto."
+msgstr ""
+
+#: includes/admin-correccion.php:87
+#: includes/admin-correccion.php:189
+msgid "Petición no válida."
+msgstr ""
+
+#: includes/admin-correccion.php:128
+msgid "Vista previa generada. Revísala antes de enviar."
+msgstr ""
+
+#: includes/admin-correccion.php:137
+msgid "Has enviado ya 5 pruebas en la última hora. Espera un poco."
+msgstr ""
+
+#: includes/admin-correccion.php:142
+msgid "Tu usuario no tiene un correo válido."
+msgstr ""
+
+#: includes/admin-correccion.php:149
+msgid "Prueba enviada a tu correo."
+msgstr ""
+
+#: includes/admin-correccion.php:151
+msgid "No se ha podido enviar la prueba."
+msgstr ""
+
+#: includes/admin-correccion.php:163
+msgid "Genera la vista previa con estos mismos textos, revísala y marca «He revisado la vista previa»."
+msgstr ""
+
+#: includes/admin-correccion.php:168
+msgid "Para confirmar, escribe el número exacto de destinatarios."
+msgstr ""
+
+#: includes/admin-correccion.php:177
+msgid "Corrección programada."
+msgstr ""
+
+#: includes/admin-correccion.php:195
+msgid "Corrección cancelada."
+msgstr ""
+
+#: includes/admin-correccion.php:197
+msgid "La corrección ya no se podía cancelar."
+msgstr ""
+
+#: includes/admin-correccion.php:231
+msgid "Entrada no encontrada."
+msgstr ""
+
+#: includes/admin-correccion.php:248
+msgid "Inglés"
+msgstr ""
+
+#: includes/admin-correccion.php:248
+msgid "Español"
+msgstr ""
+
+#: includes/admin-correccion.php:249
+msgid "Volver a la entrada"
+msgstr ""
+
+#. translators: %s: enlace a la otra versión.
+#: includes/admin-correccion.php:259
+#, php-format
+msgid "Este comunicado tiene otra versión de idioma: se corrige aparte, con su propia nota y su propia lista. %s"
+msgstr ""
+
+#: includes/admin-correccion.php:260
+msgid "Abrir la otra versión"
+msgstr ""
+
+#. translators: 1: hora, 2: número de personas.
+#: includes/admin-correccion.php:274
+#, php-format
+msgid "Se enviará a las %1$s a %2$d persona."
+msgid_plural "Se enviará a las %1$s a %2$d personas."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/admin-correccion.php:280
+msgid "La corrección se está enviando."
+msgstr ""
+
+#: includes/admin-correccion.php:288
+#: includes/admin-suscriptores.php:385
+msgid "Cancelar"
+msgstr ""
+
+#: includes/admin-correccion.php:297
+msgid "Se enviará el contenido guardado y publicado ahora. Si tienes cambios sin guardar, pulsa antes «Actualizar» en la entrada."
+msgstr ""
+
+#. translators: %d: número de personas.
+#: includes/admin-correccion.php:303
+#, php-format
+msgid "Destinatarios: %d persona (recibió el original y sigue suscrita)."
+msgid_plural "Destinatarios: %d personas (recibieron el original y siguen suscritas)."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/admin-correccion.php:313
+msgid "Nota para los lectores (obligatoria, 20-600 caracteres, solo texto)"
+msgstr ""
+
+#: includes/admin-correccion.php:315
+msgid "Qué ha cambiado (opcional, máx. 600 caracteres)"
+msgstr ""
+
+#: includes/admin-correccion.php:318
+#: includes/admin-correccion.php:323
+msgid "Vista previa"
+msgstr ""
+
+#: includes/admin-correccion.php:319
+msgid "Enviarme una prueba"
+msgstr ""
+
+#: includes/admin-correccion.php:320
+msgid "La prueba va solo a tu correo (máximo 5 por hora)."
+msgstr ""
+
+#. translators: %s: asunto del correo.
+#: includes/admin-correccion.php:324
+#, php-format
+msgid "Asunto: %s"
+msgstr ""
+
+#. translators: %s: asunto del correo.
+#: includes/admin-correccion.php:325
+msgid "Vista previa del correo"
+msgstr ""
+
+#: includes/admin-correccion.php:327
+msgid "He revisado la vista previa"
+msgstr ""
+
+#. translators: %d: número de destinatarios.
+#: includes/admin-correccion.php:329
+#, php-format
+msgid "Para confirmar, escribe el número de destinatarios (%d):"
+msgstr ""
+
+#: includes/admin-correccion.php:332
+msgid "Programar el envío (empieza en 10 minutos)"
+msgstr ""
+
+#: includes/admin-correccion.php:334
+msgid "Genera la vista previa para poder programar el envío."
 msgstr ""
 
 #: includes/admin-envios.php:26
@@ -87,14 +247,14 @@ msgstr ""
 
 #: includes/admin-envios.php:196
 #: includes/admin-exportar.php:121
-#: includes/admin.php:362
+#: includes/admin.php:366
 #: includes/class-asr-sus-lista.php:54
 #: includes/retencion.php:288
 msgid "Estado"
 msgstr ""
 
 #: includes/admin-envios.php:197
-#: includes/admin.php:316
+#: includes/admin.php:320
 msgid "Pendientes"
 msgstr ""
 
@@ -207,10 +367,6 @@ msgstr ""
 msgid "Confirma la acción"
 msgstr ""
 
-#: includes/admin-suscriptores.php:385
-msgid "Cancelar"
-msgstr ""
-
 #: includes/admin-suscriptores.php:412
 msgid "Buscar por correo"
 msgstr ""
@@ -260,7 +416,7 @@ msgid "Resumen"
 msgstr ""
 
 #: includes/admin.php:24
-#: includes/admin.php:358
+#: includes/admin.php:362
 msgid "Suscriptores"
 msgstr ""
 
@@ -270,10 +426,6 @@ msgstr ""
 
 #: includes/admin.php:26
 msgid "Ajustes"
-msgstr ""
-
-#: includes/admin.php:50
-msgid "No tienes permiso para hacer esto."
 msgstr ""
 
 #: includes/admin.php:75
@@ -360,96 +512,100 @@ msgstr ""
 msgid "Secciones de Suscripción"
 msgstr ""
 
-#: includes/admin.php:248
+#: includes/admin.php:246
+msgid "La actualización de la base de datos (esquema 5, revisión en la cola) ha fallado y no se ha aplicado. Los envíos siguen funcionando con el esquema anterior; revisa error_log y avisa al desarrollador."
+msgstr ""
+
+#: includes/admin.php:252
 msgid "Hay envíos abiertos pero no hay ningún lote programado. El latido (cada 15 min) debería reactivarlo; si no, comprueba que WP-Cron se ejecuta."
 msgstr ""
 
-#: includes/admin.php:250
+#: includes/admin.php:254
 msgid "El siguiente lote de envío está atrasado más de 10 minutos: WP-Cron no se está ejecutando (¿sin visitas o desactivado?)."
 msgstr ""
 
-#: includes/admin.php:254
+#: includes/admin.php:258
 msgid "El latido de la cola está atrasado más de 20 minutos: WP-Cron no se está ejecutando."
 msgstr ""
 
-#: includes/admin.php:260
+#: includes/admin.php:264
 msgid "Hay un comunicado programado cuya hora ya pasó hace más de 10 minutos y no ha empezado: WP-Cron no se está ejecutando."
 msgstr ""
 
-#: includes/admin.php:315
+#: includes/admin.php:319
 msgid "Activos"
 msgstr ""
 
-#: includes/admin.php:317
+#: includes/admin.php:321
 msgid "En baja (pendientes de borrar)"
 msgstr ""
 
-#: includes/admin.php:333
+#: includes/admin.php:337
 msgid "Avisos"
 msgstr ""
 
 #. translators: 1: lista de ajustes, 2: enlace a Ajustes.
-#: includes/admin.php:342
+#: includes/admin.php:346
 #, php-format
 msgid "Faltan ajustes críticos: %1$s. %2$s"
 msgstr ""
 
-#: includes/admin.php:344
+#: includes/admin.php:348
 msgid "Ir a Ajustes"
 msgstr ""
 
-#: includes/admin.php:352
+#: includes/admin.php:356
 msgid "WP-Cron está desactivado (DISABLE_WP_CRON): comprueba que la tarea del servidor llama a wp-cron.php cada 5 minutos, o los envíos no saldrán."
 msgstr ""
 
-#: includes/admin.php:353
+#: includes/admin.php:357
 msgid "Recomendado: desactivar WP-Cron (DISABLE_WP_CRON) y crear una tarea real del servidor cada 5 minutos, para que los envíos no dependan de las visitas."
 msgstr ""
 
-#: includes/admin.php:360
+#: includes/admin.php:364
 msgid "Suscriptores por estado e idioma"
 msgstr ""
 
 #. translators: %d: número de bajas.
-#: includes/admin.php:378
+#: includes/admin.php:382
 #, php-format
 msgid "Bajas en los últimos 30 días: %d."
 msgstr ""
 
-#: includes/admin.php:380
-msgid "Cola de envío"
+#: includes/admin.php:384
+msgid "Cola de envío (incluidas correcciones)"
 msgstr ""
 
 #. translators: 1: pendientes, 2: enviando, 3: enviados, 4: errores, 5: omitidos.
-#: includes/admin.php:386
+#: includes/admin.php:390
 #, php-format
 msgid "Filas: %1$d pendientes, %2$d en curso, %3$d enviadas, %4$d con error, %5$d omitidas."
 msgstr ""
 
 #. translators: %s: fecha y hora.
-#: includes/admin.php:397
+#: includes/admin.php:401
 #, php-format
 msgid "Próximo lote: %s."
 msgstr ""
 
 #. translators: %s: fecha y hora.
-#: includes/admin.php:398
+#: includes/admin.php:402
 msgid "No hay lote programado."
 msgstr ""
 
-#: includes/admin.php:402
+#: includes/admin.php:406
 msgid "Próximos envíos programados"
 msgstr ""
 
-#: includes/admin.php:404
+#: includes/admin.php:408
 msgid "No hay comunicados programados."
 msgstr ""
 
-#: includes/admin.php:446
+#: includes/admin.php:450
 msgid "Al desinstalar"
 msgstr ""
 
-#: includes/admin.php:450
+#: includes/admin.php:454
 msgid "Borrar también las tablas de suscriptores y envíos (la lista de supresión y su sal se conservan siempre)"
 msgstr ""
 
@@ -593,7 +749,7 @@ msgstr ""
 #: includes/baja.php:206
 #: includes/baja.php:225
 #: includes/correo-comunicado.php:230
-#: includes/correo-comunicado.php:276
+#: includes/correo-comunicado.php:280
 msgid "Darme de baja"
 msgstr ""
 
@@ -707,6 +863,49 @@ msgstr ""
 msgid "Confirmar suscripción"
 msgstr ""
 
+#: includes/correcciones.php:35
+msgid "La entrada no está publicada."
+msgstr ""
+
+#: includes/correcciones.php:38
+msgid "El envío original no ha terminado: si aún no se ha enviado, basta con editar la entrada."
+msgstr ""
+
+#. translators: %d: meses de retención.
+#: includes/correcciones.php:48
+#, php-format
+msgid "No se puede enviar la corrección: el registro de quién recibió el original ya se ha borrado (se conserva %d meses) o no consta ningún envío."
+msgstr ""
+
+#: includes/correcciones.php:53
+msgid "No hay destinatarios: nadie de quienes recibieron el original sigue suscrito."
+msgstr ""
+
+#: includes/correcciones.php:97
+msgid "La nota debe tener entre 20 y 600 caracteres."
+msgstr ""
+
+#: includes/correcciones.php:100
+msgid "El resumen de cambios admite como máximo 600 caracteres."
+msgstr ""
+
+#: includes/correcciones.php:118
+#: includes/correcciones.php:210
+msgid "No tienes permiso para enviar una corrección de esta entrada."
+msgstr ""
+
+#: includes/correcciones.php:125
+msgid "Ya hay una corrección programada o en curso para esta entrada."
+msgstr ""
+
+#: includes/correcciones.php:221
+msgid "Hay otra operación en curso sobre esta entrada. Inténtalo de nuevo."
+msgstr ""
+
+#: includes/correcciones.php:247
+msgid "No se ha podido registrar la corrección."
+msgstr ""
+
 #: includes/correo-baja.php:50
 #: includes/correo-baja.php:81
 msgid "Hemos eliminado esta dirección de la lista de comunicados de Kumho Motorsport Europe. No recibirás más correos."
@@ -758,36 +957,50 @@ msgid "ASR Tyres & Motorsport"
 msgstr ""
 
 #: includes/correo-comunicado.php:216
-#: includes/correo-comunicado.php:266
+#: includes/correo-comunicado.php:270
 msgid "Ver la galería"
 msgstr ""
 
 #: includes/correo-comunicado.php:218
-#: includes/correo-comunicado.php:268
+#: includes/correo-comunicado.php:272
 msgid "Leer el comunicado en la web"
 msgstr ""
 
 #: includes/correo-comunicado.php:225
 #: includes/correo-comunicado.php:226
-#: includes/correo-comunicado.php:278
+#: includes/correo-comunicado.php:282
 msgid "Política de privacidad"
 msgstr ""
 
 #: includes/correo-comunicado.php:228
-#: includes/correo-comunicado.php:271
+#: includes/correo-comunicado.php:275
 msgid "Recibes este correo porque te suscribiste a los comunicados de Kumho Motorsport Europe."
 msgstr ""
 
 #. translators: %s: responsable del tratamiento.
 #: includes/correo-comunicado.php:229
-#: includes/correo-comunicado.php:274
+#: includes/correo-comunicado.php:278
 #, php-format
 msgid "Responsable del tratamiento: %s."
 msgstr ""
 
 #: includes/correo-comunicado.php:231
-#: includes/correo-comunicado.php:280
+#: includes/correo-comunicado.php:284
 msgid "¿Prefieres recibirlos en otro idioma? Responde a este correo."
+msgstr ""
+
+#. translators: %s: fecha de la corrección.
+#: includes/correo-comunicado.php:406
+#, php-format
+msgid "Corrección del %s"
+msgstr ""
+
+#: includes/correo-comunicado.php:407
+msgid "Este comunicado se ha corregido. Te enviamos la versión actualizada."
+msgstr ""
+
+#: includes/correo-comunicado.php:410
+msgid "Qué ha cambiado"
 msgstr ""
 
 #: includes/correos.php:57
@@ -886,16 +1099,20 @@ msgstr ""
 msgid "Al publicar por primera vez se enviará a los suscriptores de este idioma. Actualizar después nunca reenvía."
 msgstr ""
 
-#: includes/metabox-envio.php:66
+#: includes/metabox-envio.php:69
 msgid "A los 30 minutos de publicar"
 msgstr ""
 
-#: includes/metabox-envio.php:68
+#: includes/metabox-envio.php:71
 msgid "A las"
 msgstr ""
 
-#: includes/metabox-envio.php:71
+#: includes/metabox-envio.php:74
 msgid "No enviar"
+msgstr ""
+
+#: includes/metabox-envio.php:90
+msgid "Enviar corrección…"
 msgstr ""
 
 #: includes/retencion.php:290

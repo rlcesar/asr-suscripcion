@@ -38,9 +38,71 @@ function asr_sus_requisitos_correccion( int $post_id ) {
 		return new WP_Error( 'asr_sus_corr_no_enviado', __( 'El envío original no ha terminado: si aún no se ha enviado, basta con editar la entrada.', 'asr-suscripcion' ) );
 	}
 	if ( 0 === asr_sus_destinatarios_correccion( $post_id ) ) {
-		return new WP_Error( 'asr_sus_corr_sin_destinatarios', __( 'No hay destinatarios: nadie recibió el original y sigue suscrito (o el registro del envío ya se borró por retención).', 'asr-suscripcion' ) );
+		global $wpdb;
+		$hubo = (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM ' . asr_sus_tabla_envios() . " WHERE comunicado_id = %d AND revision = 0 AND estado = 'enviado'", $post_id ) );
+		if ( 0 === $hubo ) {
+			return new WP_Error(
+				'asr_sus_corr_retencion',
+				sprintf(
+					/* translators: %d: meses de retención. */
+					__( 'No se puede enviar la corrección: el registro de quién recibió el original ya se ha borrado (se conserva %d meses) o no consta ningún envío.', 'asr-suscripcion' ),
+					max( 1, (int) asr_sus_ajuste( 'retencion_envios' ) )
+				)
+			);
+		}
+		return new WP_Error( 'asr_sus_corr_sin_destinatarios', __( 'No hay destinatarios: nadie de quienes recibieron el original sigue suscrito.', 'asr-suscripcion' ) );
 	}
 	return true;
+}
+
+/**
+ * Permiso de gestionar correcciones de una entrada (DUDA 58): `publish_posts`
+ * y `edit_post` sobre ella. Se comprueba en CADA acción, también al cancelar.
+ *
+ * @param int $post_id ID del comunicado.
+ * @param int $usuario ID del usuario; 0 = el actual.
+ * @return bool
+ */
+function asr_sus_puede_gestionar_correccion( int $post_id, int $usuario = 0 ): bool {
+	$usuario = $usuario > 0 ? $usuario : get_current_user_id();
+	return $usuario > 0 && $post_id > 0 && user_can( $usuario, 'publish_posts' ) && user_can( $usuario, 'edit_post', $post_id );
+}
+
+/**
+ * ¿Hace falta la confirmación reforzada (escribir el nº de destinatarios)?
+ * Desde la 2.ª corrección (ya hubo otra no cancelada) o con más de 50 destinatarios (DUDA 59).
+ *
+ * @param int $post_id       ID del comunicado.
+ * @param int $destinatarios Nº de destinatarios.
+ * @return bool
+ */
+function asr_sus_correccion_requiere_confirmacion( int $post_id, int $destinatarios ): bool {
+	global $wpdb;
+	$previas = (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM ' . asr_sus_tabla_correcciones() . " WHERE comunicado_id = %d AND estado <> 'cancelada'", $post_id ) );
+	return $previas > 0 || $destinatarios > 50;
+}
+
+/**
+ * Sanea y valida la nota y los cambios (texto plano, sin HTML).
+ *
+ * @param string $nota    Nota (20-600 caracteres).
+ * @param string $cambios Qué ha cambiado (opcional, máx. 600).
+ * @return array{nota:string, cambios:string}|WP_Error
+ */
+function asr_sus_validar_textos_correccion( string $nota, string $cambios ) {
+	$nota    = trim( sanitize_textarea_field( $nota ) );
+	$cambios = trim( sanitize_textarea_field( $cambios ) );
+	$largo   = mb_strlen( $nota );
+	if ( $largo < 20 || $largo > 600 ) {
+		return new WP_Error( 'asr_sus_corr_nota', __( 'La nota debe tener entre 20 y 600 caracteres.', 'asr-suscripcion' ) );
+	}
+	if ( mb_strlen( $cambios ) > 600 ) {
+		return new WP_Error( 'asr_sus_corr_cambios', __( 'El resumen de cambios admite como máximo 600 caracteres.', 'asr-suscripcion' ) );
+	}
+	return array(
+		'nota'    => $nota,
+		'cambios' => $cambios,
+	);
 }
 
 /**
@@ -52,8 +114,7 @@ function asr_sus_requisitos_correccion( int $post_id ) {
  * @return true|WP_Error
  */
 function asr_sus_puede_corregir( int $post_id, int $usuario = 0 ) {
-	$usuario = $usuario > 0 ? $usuario : get_current_user_id();
-	if ( $usuario < 1 || ! user_can( $usuario, 'publish_posts' ) || ! user_can( $usuario, 'edit_post', $post_id ) ) {
+	if ( ! asr_sus_puede_gestionar_correccion( $post_id, $usuario ) ) {
 		return new WP_Error( 'asr_sus_corr_permiso', __( 'No tienes permiso para enviar una corrección de esta entrada.', 'asr-suscripcion' ) );
 	}
 	$req = asr_sus_requisitos_correccion( $post_id );
@@ -148,15 +209,12 @@ function asr_sus_crear_correccion( int $post_id, string $nota, string $cambios, 
 	if ( $usuario < 1 ) {
 		return new WP_Error( 'asr_sus_corr_permiso', __( 'No tienes permiso para enviar una corrección de esta entrada.', 'asr-suscripcion' ) );
 	}
-	$nota    = trim( sanitize_textarea_field( $nota ) );
-	$cambios = trim( sanitize_textarea_field( $cambios ) );
-	$largo   = mb_strlen( $nota );
-	if ( $largo < 20 || $largo > 600 ) {
-		return new WP_Error( 'asr_sus_corr_nota', __( 'La nota debe tener entre 20 y 600 caracteres.', 'asr-suscripcion' ) );
+	$textos = asr_sus_validar_textos_correccion( $nota, $cambios );
+	if ( is_wp_error( $textos ) ) {
+		return $textos;
 	}
-	if ( mb_strlen( $cambios ) > 600 ) {
-		return new WP_Error( 'asr_sus_corr_cambios', __( 'El resumen de cambios admite como máximo 600 caracteres.', 'asr-suscripcion' ) );
-	}
+	$nota    = $textos['nota'];
+	$cambios = $textos['cambios'];
 
 	$bloqueo = 'asr_sus_corr_' . $wpdb->prefix . $post_id;
 	if ( 1 !== (int) $wpdb->get_var( $wpdb->prepare( 'SELECT GET_LOCK( %s, 5 )', $bloqueo ) ) ) {
@@ -313,4 +371,20 @@ function asr_sus_cerrar_correcciones(): void {
 			$wpdb->query( $wpdb->prepare( "UPDATE {$tabla} SET estado = 'enviada', destinatarios = %d, fecha_fin = %s WHERE id = %d AND estado = 'enviando'", (int) $cuenta->enviadas, gmdate( 'Y-m-d H:i:s' ), (int) $corr->id ) );
 		}
 	}
+}
+
+/**
+ * URL de la pantalla «Enviar corrección» (página oculta del admin).
+ *
+ * @param int $post_id ID del comunicado.
+ * @return string
+ */
+function asr_sus_url_correccion( int $post_id ): string {
+	return add_query_arg(
+		array(
+			'page'       => 'asr-sus-correccion',
+			'comunicado' => $post_id,
+		),
+		admin_url( 'admin.php' )
+	);
 }
