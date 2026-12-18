@@ -184,7 +184,7 @@ function asr_sus_registrar_fallo_migracion( string $mensaje ): void {
 }
 
 /**
- * ¿Está el esquema al día? Falso mientras la migración al esquema 5 haya
+ * ¿Está el esquema al día? Falso mientras la migración del esquema haya
  * fallado o el esquema guardado sea menor. Los envíos y las correcciones que
  * consultan `revision` NO deben tocar nada hasta que se resuelva (si no, un
  * comunicado podría darse por enviado sin enviarse).

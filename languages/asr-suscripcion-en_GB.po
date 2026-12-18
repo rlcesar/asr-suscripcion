@@ -1159,42 +1159,42 @@ msgstr "Generate the preview to be able to schedule sending."
 msgid "Cola de envío (incluidas correcciones)"
 msgstr "Sending queue (including corrections)"
 
-#: includes/correcciones.php:38
+#: includes/correcciones.php:39
 msgid "La entrada no está publicada."
 msgstr "The post is not published."
 
 #. translators: %d: meses de retención.
-#: includes/correcciones.php:58
+#: includes/correcciones.php:59
 #, php-format
 msgid "No se puede enviar la corrección: el registro de quién recibió el original ya se ha borrado (se conserva %d meses) o no consta ningún envío."
 msgstr "The correction cannot be sent: the record of who received the original has already been deleted (it is kept for %d months) or there is no record of any sending."
 
-#: includes/correcciones.php:63
+#: includes/correcciones.php:64
 msgid "No hay destinatarios: nadie de quienes recibieron el original sigue suscrito."
 msgstr "There are no recipients: none of the people who received the original is still subscribed."
 
-#: includes/correcciones.php:107
+#: includes/correcciones.php:108
 msgid "La nota debe tener entre 20 y 600 caracteres."
 msgstr "The note must be between 20 and 600 characters long."
 
-#: includes/correcciones.php:110
+#: includes/correcciones.php:111
 msgid "El resumen de cambios admite como máximo 600 caracteres."
 msgstr "The summary of changes allows 600 characters at most."
 
-#: includes/correcciones.php:128
-#: includes/correcciones.php:230
+#: includes/correcciones.php:129
+#: includes/correcciones.php:256
 msgid "No tienes permiso para enviar una corrección de esta entrada."
 msgstr "You do not have permission to send a correction for this post."
 
-#: includes/correcciones.php:135
+#: includes/correcciones.php:136
 msgid "Ya hay una corrección programada o en curso para esta entrada."
 msgstr "There is already a correction scheduled or in progress for this post."
 
-#: includes/correcciones.php:241
+#: includes/correcciones.php:267
 msgid "Hay otra operación en curso sobre esta entrada. Inténtalo de nuevo."
 msgstr "Another operation is in progress on this post. Please try again."
 
-#: includes/correcciones.php:267
+#: includes/correcciones.php:295
 msgid "No se ha podido registrar la corrección."
 msgstr "The correction could not be recorded."
 
@@ -1310,7 +1310,7 @@ msgid "Filas en error de la corrección devueltas a la cola: %d."
 msgstr "Rows in error of the correction returned to the queue: %d."
 
 #. translators: %s: titular del comunicado.
-#: includes/correcciones.php:213
+#: includes/correcciones.php:239
 #, php-format
 msgid "Corrección: %s"
 msgstr "Correction: %s"
@@ -1325,14 +1325,6 @@ msgstr "Correction received"
 msgid "Comunicado %1$d, revisión %2$d, enviada el %3$s (UTC)"
 msgstr "Press release %1$d, revision %2$d, sent on %3$s (UTC)"
 
-#: includes/admin.php:255
-msgid "La actualización de la base de datos (esquema 5, revisión en la cola) ha fallado y no se ha aplicado. LOS ENVÍOS ESTÁN DETENIDOS hasta resolverlo (los comunicados programados se retomarán solos al arreglarse); revisa error_log y avisa al desarrollador."
-msgstr "The database update (schema 5, revision in the queue) has failed and has not been applied. SENDING IS STOPPED until it is resolved (scheduled press releases will resume on their own once it is fixed); check error_log and tell the developer."
-
-#: includes/correcciones.php:34
-msgid "Los envíos están detenidos: la actualización de la base de datos (esquema 5) no se ha completado."
-msgstr "Sending is stopped: the database update (schema 5) has not been completed."
-
 #: includes/admin-correccion.php:308
 msgid "El envío original sigue en curso. Quien aún no lo ha recibido lo recibirá ya corregido y no recibirá esta corrección; la corrección solo va a quien recibió el original antes de la última edición de la entrada."
 msgstr "The original send is still in progress. Anyone who has not received it yet will get it already corrected and will not receive this correction; the correction only goes to people who received the original before the last edit of the post."
@@ -1345,14 +1337,22 @@ msgid_plural "Destinatarios: %d personas (recibieron el original antes de la úl
 msgstr[0] "Recipients: %d person (received the original before the last edit and is still subscribed)."
 msgstr[1] "Recipients: %d people (received the original before the last edit and are still subscribed)."
 
-#: includes/correcciones.php:42
+#: includes/correcciones.php:43
 msgid "El envío original está cancelado: no se puede enviar una corrección."
 msgstr "The original send is cancelled: a correction cannot be sent."
 
-#: includes/correcciones.php:45
+#: includes/correcciones.php:46
 msgid "El envío original aún no ha empezado: si todavía no se ha enviado, basta con editar la entrada."
 msgstr "The original send has not started yet: if it has not been sent, just edit the post."
 
-#: includes/correcciones.php:50
+#: includes/correcciones.php:51
 msgid "Todavía no hay destinatarios: nadie ha recibido el original antes de la última edición de la entrada (quien aún no lo ha recibido lo recibirá ya corregido)."
 msgstr "There are no recipients yet: nobody has received the original before the last edit of the post (anyone who has not received it yet will get it already corrected)."
+
+#: includes/admin.php:255
+msgid "La actualización de la base de datos ha fallado y no se ha aplicado. LOS ENVÍOS ESTÁN DETENIDOS hasta resolverlo (los comunicados programados se retomarán solos al arreglarse); revisa error_log y avisa al desarrollador."
+msgstr "The database update has failed and has not been applied. SENDING IS STOPPED until it is resolved (scheduled press releases will resume on their own once it is fixed); check error_log and tell the developer."
+
+#: includes/correcciones.php:35
+msgid "Los envíos están detenidos: la actualización de la base de datos no se ha completado."
+msgstr "Sending is stopped: the database update has not been completed."

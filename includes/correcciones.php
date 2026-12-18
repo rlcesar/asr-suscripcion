@@ -32,7 +32,7 @@ add_action( 'asr_sus_iniciar_correccion', 'asr_sus_iniciar_correccion' );
  */
 function asr_sus_requisitos_correccion( int $post_id, ?string $corte = null ) {
 	if ( ! asr_sus_esquema_ok() ) {
-		return new WP_Error( 'asr_sus_corr_esquema', __( 'Los envíos están detenidos: la actualización de la base de datos (esquema 5) no se ha completado.', 'asr-suscripcion' ) );
+		return new WP_Error( 'asr_sus_corr_esquema', __( 'Los envíos están detenidos: la actualización de la base de datos no se ha completado.', 'asr-suscripcion' ) );
 	}
 	$post = $post_id > 0 ? get_post( $post_id ) : null;
 	if ( ! $post || 'post' !== $post->post_type || 'publish' !== $post->post_status ) {
@@ -164,19 +164,25 @@ function asr_sus_sql_destinatarios_correccion( int $post_id, ?string $corte = nu
 
 /**
  * Corte (UTC) de una corrección nueva: quien recibió el original ANTES del corte
- * es destinatario; quien lo recibe después ya lo recibe corregido. Con el original
- * `enviando` es la última modificación de la entrada; con `enviado` es ahora (todos
- * los que lo recibieron). Se congela al crear la corrección (columna `corte`).
+ * es destinatario; quien lo recibe después ya lo recibe corregido. Sea P la última
+ * modificación de la entrada y F el primer envío del original (fecha_envio más
+ * antigua de la revisión 0 en `enviado`): si P >= F (hubo edición después de salir
+ * el primer correo) el corte es P; si no (entrada sin editar desde que empezó el
+ * envío) es ahora + 1 s, es decir, todos los que recibieron el original. Se usa
+ * para el recuento previo (pantalla y CLI) y se congela al crear (columna `corte`).
  *
  * @param int $post_id ID del comunicado.
  * @return string Fecha UTC `Y-m-d H:i:s`.
  */
 function asr_sus_corte_correccion( int $post_id ): string {
+	global $wpdb;
 	$post = get_post( $post_id );
-	if ( 'enviado' !== get_post_meta( $post_id, 'asr_sus_estado_envio', true ) && $post && '0000-00-00 00:00:00' !== $post->post_modified_gmt ) {
-		return $post->post_modified_gmt;
+	$p    = $post ? (string) $post->post_modified_gmt : '';
+	$f    = (string) $wpdb->get_var( $wpdb->prepare( 'SELECT MIN(fecha_envio) FROM ' . asr_sus_tabla_envios() . " WHERE comunicado_id = %d AND revision = 0 AND estado = 'enviado'", $post_id ) );
+	if ( '' !== $p && '0000-00-00 00:00:00' !== $p && '' !== $f && $p >= $f ) {
+		return $p;
 	}
-	// Con `enviado` ya no se envía más: +1 s para incluir lo enviado en este mismo segundo (la regla es `<`).
+	// Sin edición desde el primer envío: todos. +1 s para incluir lo enviado en este segundo (la regla es `<`).
 	return gmdate( 'Y-m-d H:i:s', time() + 1 );
 }
 
