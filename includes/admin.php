@@ -452,6 +452,12 @@ function asr_sus_pintar_ajustes(): void {
 						<?php if ( '' !== $campo['ayuda'] ) : ?>
 							<p class="description" id="asr_sus_<?php echo esc_attr( $clave ); ?>_ayuda"><?php echo esc_html( $campo['ayuda'] ); ?></p>
 						<?php endif; ?>
+						<?php
+						$asr_sus_dominios = 'remitente_email' === $clave ? asr_sus_dominios_remitente_distintos() : null;
+						if ( null !== $asr_sus_dominios ) :
+							?>
+							<p class="description"><strong><?php echo esc_html( asr_sus_texto_aviso_remitente( $asr_sus_dominios ) ); ?></strong></p>
+						<?php endif; ?>
 					</td>
 				</tr>
 			<?php endforeach; ?>
