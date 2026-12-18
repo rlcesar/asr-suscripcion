@@ -140,11 +140,11 @@ function asr_sus_puede_corregir( int $post_id, int $usuario = 0 ) {
 
 /**
  * Fragmento SQL (FROM…WHERE) de los destinatarios de una corrección: filas de
- * revisión 0 en `enviado` cuyo suscriptor sigue `activo` (el mismo ID). Con el
- * original en `enviando`, solo las enviadas antes de la última modificación de
- * la entrada (UTC).
+ * revisión 0 en `enviado` cuyo suscriptor sigue `activo` (el mismo ID) y que
+ * recibieron el original antes del corte (UTC).
  *
- * @param int $post_id ID del comunicado.
+ * @param int         $post_id ID del comunicado.
+ * @param string|null $corte   Corte guardado (UTC); null = el de ahora.
  * @return string Ya preparado.
  */
 function asr_sus_sql_destinatarios_correccion( int $post_id, ?string $corte = null ): string {
