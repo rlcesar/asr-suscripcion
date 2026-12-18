@@ -179,10 +179,10 @@ function asr_sus_corte_correccion( int $post_id ): string {
 	$post = get_post( $post_id );
 	$p    = $post ? (string) $post->post_modified_gmt : '';
 	$f    = (string) $wpdb->get_var( $wpdb->prepare( 'SELECT MIN(fecha_envio) FROM ' . asr_sus_tabla_envios() . " WHERE comunicado_id = %d AND revision = 0 AND estado = 'enviado'", $post_id ) );
-	if ( '' !== $p && '0000-00-00 00:00:00' !== $p && '' !== $f && $p >= $f ) {
+	if ( '' !== $p && '0000-00-00 00:00:00' !== $p && '' !== $f && $p > $f ) {
 		return $p;
 	}
-	// Sin edición desde el primer envío: todos. +1 s para incluir lo enviado en este segundo (la regla es `<`).
+	// Sin edición posterior al primer envío (P <= F, también si coinciden en el mismo segundo): todos. +1 s para incluir lo enviado en este segundo (la regla es `<`).
 	return gmdate( 'Y-m-d H:i:s', time() + 1 );
 }
 
