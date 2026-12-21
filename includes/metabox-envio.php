@@ -59,6 +59,9 @@ function asr_sus_pintar_metabox( WP_Post $post ): void {
 	} else {
 		echo '<p>' . esc_html__( 'Al publicar por primera vez se enviará a los suscriptores de este idioma. Actualizar después nunca reenvía.', 'asr-suscripcion' ) . '</p>';
 	}
+	if ( in_array( $estado, array( 'enviando', 'enviado' ), true ) && asr_sus_puede_gestionar_correccion( $post->ID ) ) {
+		asr_sus_enlace_correccion_metabox( $post->ID );
+	}
 	if ( $bloqueo ) {
 		return;
 	}
@@ -70,6 +73,21 @@ function asr_sus_pintar_metabox( WP_Post $post ): void {
 	</p>
 	<p><label><input type="radio" name="asr_sus_envio_modo" value="no" <?php checked( $eleccion['modo'], 'no' ); ?>> <?php esc_html_e( 'No enviar', 'asr-suscripcion' ); ?></label></p>
 	<?php
+}
+
+/**
+ * Enlace «Enviar corrección…» (o el motivo por el que no se puede). No envía
+ * nada: solo lleva a la pantalla, que pide confirmación.
+ *
+ * @param int $post_id ID.
+ */
+function asr_sus_enlace_correccion_metabox( int $post_id ): void {
+	$puede = asr_sus_puede_corregir( $post_id );
+	if ( is_wp_error( $puede ) && 'asr_sus_corr_abierta' !== $puede->get_error_code() ) {
+		echo '<p class="description">' . esc_html( $puede->get_error_message() ) . '</p>';
+		return;
+	}
+	echo '<p><a class="button" href="' . esc_url( asr_sus_url_correccion( $post_id ) ) . '">' . esc_html__( 'Enviar corrección…', 'asr-suscripcion' ) . '</a></p>';
 }
 
 add_action( 'save_post_post', 'asr_sus_guardar_metabox', 20 );

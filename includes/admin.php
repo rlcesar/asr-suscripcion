@@ -151,6 +151,15 @@ function asr_sus_avisos(): array {
 			/* translators: %d: número de filas. */
 			'texto' => __( 'Envío cancelado. Filas pendientes omitidas: %d.', 'asr-suscripcion' ),
 		),
+		'corr_cancelada' => array(
+			'tipo'  => 'success',
+			'texto' => __( 'Corrección cancelada.', 'asr-suscripcion' ),
+		),
+		'corr_reintento' => array(
+			'tipo'  => 'success',
+			/* translators: %d: número de filas. */
+			'texto' => __( 'Filas en error de la corrección devueltas a la cola: %d.', 'asr-suscripcion' ),
+		),
 		'cola_nada'      => array(
 			'tipo'  => 'warning',
 			'texto' => __( 'Esa acción no se puede aplicar a este comunicado en su estado actual.', 'asr-suscripcion' ),
@@ -241,6 +250,10 @@ function asr_sus_recuentos(): array {
 function asr_sus_avisos_cron(): array {
 	$av    = array();
 	$ahora = time();
+
+	if ( get_option( 'asr_sus_migracion_error' ) ) {
+		$av[] = __( 'La actualización de la base de datos ha fallado y no se ha aplicado. LOS ENVÍOS ESTÁN DETENIDOS hasta resolverlo (los comunicados programados se retomarán solos al arreglarse); revisa error_log y avisa al desarrollador.', 'asr-suscripcion' );
+	}
 
 	$proxima = wp_next_scheduled( 'asr_sus_procesar_cola' );
 	if ( asr_sus_hay_trabajo() ) {
@@ -377,7 +390,7 @@ function asr_sus_pintar_resumen(): void {
 	</table>
 	<p><?php echo esc_html( sprintf( /* translators: %d: número de bajas. */ __( 'Bajas en los últimos 30 días: %d.', 'asr-suscripcion' ), $bajas ) ); ?></p>
 
-	<h2><?php esc_html_e( 'Cola de envío', 'asr-suscripcion' ); ?></h2>
+	<h2><?php esc_html_e( 'Cola de envío (incluidas correcciones)', 'asr-suscripcion' ); ?></h2>
 	<p>
 		<?php
 		echo esc_html(

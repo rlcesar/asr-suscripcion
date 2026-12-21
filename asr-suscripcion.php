@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       ASR Racing — Suscripción a comunicados
  * Description:       Suscripción por correo a los comunicados de prensa de Kumho Motorsport Europe con doble confirmación (RGPD), por idioma.
- * Version:           0.5.3
+ * Version:           0.6.0-dev
  * Requires at least: 6.5
  * Requires PHP:      8.0
  * Author:            César Rodríguez López
@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ASR_SUS_VERSION', '0.5.3' );
+define( 'ASR_SUS_VERSION', '0.6.0-dev' );
 define( 'ASR_SUS_PLUGIN_FILE', __FILE__ );
 define( 'ASR_SUS_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'ASR_SUS_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
@@ -33,6 +33,7 @@ require_once ASR_SUS_PLUGIN_DIR . 'includes/correo-comunicado.php';
 require_once ASR_SUS_PLUGIN_DIR . 'includes/correo-baja.php';
 require_once ASR_SUS_PLUGIN_DIR . 'includes/retencion.php';
 require_once ASR_SUS_PLUGIN_DIR . 'includes/envio.php';
+require_once ASR_SUS_PLUGIN_DIR . 'includes/correcciones.php';
 require_once ASR_SUS_PLUGIN_DIR . 'includes/metabox-envio.php';
 require_once ASR_SUS_PLUGIN_DIR . 'includes/alta.php';
 require_once ASR_SUS_PLUGIN_DIR . 'includes/confirmacion.php';
@@ -43,6 +44,7 @@ if ( is_admin() ) {
 	require_once ASR_SUS_PLUGIN_DIR . 'includes/admin.php';
 	require_once ASR_SUS_PLUGIN_DIR . 'includes/admin-suscriptores.php';
 	require_once ASR_SUS_PLUGIN_DIR . 'includes/admin-envios.php';
+	require_once ASR_SUS_PLUGIN_DIR . 'includes/admin-correccion.php';
 	require_once ASR_SUS_PLUGIN_DIR . 'includes/admin-exportar.php';
 }
 

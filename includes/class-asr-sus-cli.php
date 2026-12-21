@@ -1,6 +1,7 @@
 <?php
 /**
- * Comandos WP-CLI: `wp asr suscripcion enviar-prueba`, `cola` e `importar`.
+ * Comandos WP-CLI: `wp asr suscripcion enviar-prueba`, `cola`, `importar` y las
+ * correcciones (`correcciones`, `corregir`, `cancelar-correccion`).
  *
  * @package Asr_Suscripcion
  */
@@ -28,6 +29,9 @@ class Asr_Sus_Cli {
 	 * [--idioma=<idioma>]
 	 * : es|en. Por defecto, el idioma de la entrada.
 	 *
+	 * [--correccion=<revision>]
+	 * : Envía el correo de esa corrección (ya creada) en lugar del original. Un solo correo, sin cola; no crea nada.
+	 *
 	 * @subcommand enviar-prueba
 	 *
 	 * @param array<int, string>    $args  Argumentos.
@@ -45,7 +49,14 @@ class Asr_Sus_Cli {
 		$idioma = asr_sus_idioma_valido( $assoc['idioma'] ?? asr_sus_idioma_de_entrada( $post->ID ) );
 		$sus    = asr_sus_obtener_por_email( $email );
 		$error  = '';
-		if ( asr_sus_enviar_comunicado( $post, $email, $idioma, $sus ? (int) $sus->id : 0, $error ) ) {
+		$corr   = null;
+		if ( isset( $assoc['correccion'] ) ) {
+			$corr = asr_sus_correccion_de( $post->ID, absint( $assoc['correccion'] ) );
+			if ( ! $corr ) {
+				WP_CLI::error( 'No existe esa corrección.' );
+			}
+		}
+		if ( asr_sus_enviar_comunicado( $post, $email, $idioma, $sus ? (int) $sus->id : 0, $error, $corr ) ) {
 			WP_CLI::success( sprintf( 'Prueba enviada (idioma %s).', $idioma ) );
 		} else {
 			WP_CLI::error( 'Fallo al enviar: ' . $error );
@@ -60,6 +71,9 @@ class Asr_Sus_Cli {
 	 * <post_id>
 	 * : ID del comunicado.
 	 *
+	 * [--revision=<n>]
+	 * : Revisión a mostrar: 0 (por defecto) = envío original; n = corrección n.
+	 *
 	 * [--simular]
 	 * : No envía ni encola: muestra los destinatarios por idioma (direcciones enmascaradas).
 	 *
@@ -73,10 +87,12 @@ class Asr_Sus_Cli {
 		if ( ! $post ) {
 			WP_CLI::error( 'No existe la entrada.' );
 		}
-		$idioma = asr_sus_idioma_de_entrada( $post_id );
-		$estado = (string) get_post_meta( $post_id, 'asr_sus_estado_envio', true );
-		$ts     = (int) get_post_meta( $post_id, 'asr_sus_envio_ts', true );
-		WP_CLI::log( sprintf( 'Entrada %d (%s), idioma %s, estado de envío: %s', $post_id, $post->post_status, $idioma, '' !== $estado ? $estado : '(sin decidir)' ) );
+		$idioma   = asr_sus_idioma_de_entrada( $post_id );
+		$estado   = (string) get_post_meta( $post_id, 'asr_sus_estado_envio', true );
+		$ts       = (int) get_post_meta( $post_id, 'asr_sus_envio_ts', true );
+		$revision = isset( $assoc['revision'] ) ? absint( $assoc['revision'] ) : 0;
+		WP_CLI::log( sprintf( 'Entrada %d (%s), idioma %s, estado de envío del original: %s', $post_id, $post->post_status, $idioma, '' !== $estado ? $estado : '(sin decidir)' ) );
+		WP_CLI::log( 0 === $revision ? 'Cola mostrada: revisión 0 (envío original). Usa --revision=<n> para una corrección.' : sprintf( 'Cola mostrada: revisión %d (corrección).', $revision ) );
 		if ( $ts ) {
 			WP_CLI::log( 'Envío programado: ' . wp_date( 'Y-m-d H:i:s', $ts ) );
 		}
@@ -95,7 +111,7 @@ class Asr_Sus_Cli {
 			WP_CLI\Utils\format_items( 'table', $filas, array( 'lista', 'activos', 'recibiria' ) );
 			return;
 		}
-		$cola = asr_sus_recuento_cola( $post_id );
+		$cola = $this->recuento_revision( $post_id, $revision );
 		if ( ! $cola ) {
 			WP_CLI::log( 'Cola vacía.' );
 			return;
@@ -108,13 +124,187 @@ class Asr_Sus_Cli {
 			);
 		}
 		WP_CLI\Utils\format_items( 'table', $filas, array( 'estado', 'n' ) );
-		$prox = $wpdb->get_var( $wpdb->prepare( 'SELECT MIN(proximo_intento) FROM ' . asr_sus_tabla_envios() . " WHERE comunicado_id = %d AND estado = 'pendiente'", $post_id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		$prox = $wpdb->get_var( $wpdb->prepare( 'SELECT MIN(proximo_intento) FROM ' . asr_sus_tabla_envios() . " WHERE comunicado_id = %d AND revision = %d AND estado = 'pendiente'", $post_id, $revision ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 		if ( $prox ) {
 			WP_CLI::log( 'Próximo reintento: ' . $prox . ' UTC' );
 		}
 		$sig = wp_next_scheduled( 'asr_sus_procesar_cola' );
 		if ( $sig ) {
 			WP_CLI::log( 'Próximo lote: ' . wp_date( 'Y-m-d H:i:s', $sig ) );
+		}
+	}
+
+	/**
+	 * Recuento de la cola de UNA revisión por estado.
+	 *
+	 * @param int $post_id  ID del comunicado.
+	 * @param int $revision Revisión (0 = original).
+	 * @return array<string, int>
+	 */
+	private function recuento_revision( int $post_id, int $revision ): array {
+		global $wpdb;
+		$r = array();
+		foreach ( (array) $wpdb->get_results( $wpdb->prepare( 'SELECT estado, COUNT(*) AS n FROM ' . asr_sus_tabla_envios() . ' WHERE comunicado_id = %d AND revision = %d GROUP BY estado', $post_id, $revision ) ) as $fila ) { // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+			$r[ $fila->estado ] = (int) $fila->n;
+		}
+		return $r;
+	}
+
+	/**
+	 * Lista las correcciones de un comunicado (sin emails ni textos completos).
+	 *
+	 * ## OPTIONS
+	 *
+	 * <post_id>
+	 * : ID del comunicado.
+	 *
+	 * @param array<int, string>    $args  Argumentos.
+	 * @param array<string, string> $assoc Opciones.
+	 */
+	public function correcciones( array $args, array $assoc ): void {
+		global $wpdb;
+		unset( $assoc );
+		$post_id = (int) $args[0];
+		if ( ! get_post( $post_id ) ) {
+			WP_CLI::error( 'No existe la entrada.' );
+		}
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		$corrs = (array) $wpdb->get_results( $wpdb->prepare( 'SELECT * FROM ' . asr_sus_tabla_correcciones() . ' WHERE comunicado_id = %d ORDER BY revision', $post_id ) );
+		if ( ! $corrs ) {
+			WP_CLI::log( 'Sin correcciones.' );
+			return;
+		}
+		$filas = array();
+		foreach ( $corrs as $c ) {
+			$q       = $this->recuento_revision( $post_id, (int) $c->revision );
+			$filas[] = array(
+				'id'            => (int) $c->id,
+				'revision'      => (int) $c->revision,
+				'estado'        => $c->estado,
+				'creada'        => $c->fecha_creacion,
+				'autor_id'      => (int) $c->autor_id,
+				'destinatarios' => (int) $c->destinatarios,
+				'pendientes'    => ( $q['pendiente'] ?? 0 ) + ( $q['enviando'] ?? 0 ),
+				'enviados'      => $q['enviado'] ?? 0,
+				'errores'       => $q['error'] ?? 0,
+				'omitidos'      => $q['omitido'] ?? 0,
+				'nota'          => mb_substr( preg_replace( '/\s+/u', ' ', (string) $c->nota ), 0, 40 ),
+			);
+		}
+		WP_CLI\Utils\format_items( 'table', $filas, array_keys( $filas[0] ) );
+	}
+
+	/**
+	 * Usuario autor de una acción de corrección: exige `--user` de WP-CLI.
+	 *
+	 * @return int
+	 */
+	private function usuario_autor(): int {
+		$uid = get_current_user_id();
+		if ( $uid < 1 ) {
+			WP_CLI::error( 'Indica el usuario autor con --user=<id|login> (necesita permiso para publicar y editar esa entrada).' );
+		}
+		return $uid;
+	}
+
+	/**
+	 * Crea y programa una corrección con las MISMAS reglas que la pantalla del admin.
+	 *
+	 * Simulación por defecto: valida todo (requisitos, destinatarios, una abierta
+	 * a la vez, textos) y muestra el recuento y el asunto sin escribir nada. Con
+	 * `--yes` crea la corrección (el envío empieza a los 10 min y se puede cancelar
+	 * con `cancelar-correccion`). Exige `--user` con permiso; desde la 2.ª
+	 * corrección o con más de 50 destinatarios exige `--destinatarios=<N>`.
+	 *
+	 * ## OPTIONS
+	 *
+	 * <post_id>
+	 * : ID del comunicado.
+	 *
+	 * --nota=<texto>
+	 * : Nota para los lectores (20-600 caracteres, solo texto).
+	 *
+	 * [--cambios=<texto>]
+	 * : Qué ha cambiado (opcional, máx. 600).
+	 *
+	 * [--destinatarios=<N>]
+	 * : Confirmación reforzada: el nº exacto de destinatarios mostrado en la simulación.
+	 *
+	 * [--yes]
+	 * : Confirma y crea la corrección.
+	 *
+	 * @param array<int, string>    $args  Argumentos.
+	 * @param array<string, string> $assoc Opciones.
+	 */
+	public function corregir( array $args, array $assoc ): void {
+		$uid     = $this->usuario_autor();
+		$post_id = (int) $args[0];
+		$post    = get_post( $post_id );
+		if ( ! $post || 'post' !== $post->post_type ) {
+			WP_CLI::error( 'El ID no es una entrada.' );
+		}
+		$puede = asr_sus_puede_corregir( $post_id, $uid );
+		if ( is_wp_error( $puede ) ) {
+			WP_CLI::error( $puede->get_error_message() );
+		}
+		$textos = asr_sus_validar_textos_correccion( (string) ( $assoc['nota'] ?? '' ), (string) ( $assoc['cambios'] ?? '' ) );
+		if ( is_wp_error( $textos ) ) {
+			WP_CLI::error( $textos->get_error_message() );
+		}
+		$dest     = asr_sus_destinatarios_correccion( $post_id );
+		$refuerzo = asr_sus_correccion_requiere_confirmacion( $post_id, $dest );
+		$idioma   = asr_sus_idioma_de_entrada( $post_id );
+		WP_CLI::log( sprintf( 'Entrada %d, idioma %s. Asunto: %s', $post_id, $idioma, asr_sus_asunto_correccion( get_the_title( $post ) ) ) );
+		$en_curso = 'enviando' === get_post_meta( $post_id, 'asr_sus_estado_envio', true );
+		WP_CLI::log( sprintf( 'Destinatarios: %d (quienes recibieron el original%s y siguen suscritos).', $dest, $en_curso ? ' ANTES de la última edición' : '' ) );
+		if ( $en_curso ) {
+			WP_CLI::log( 'El envío original sigue en curso: quien aún no lo ha recibido lo recibirá ya corregido y NO recibirá esta corrección.' );
+		}
+		if ( ! isset( $assoc['yes'] ) ) {
+			WP_CLI::log( 'SIMULACIÓN: no se ha creado nada. Repite con --yes' . ( $refuerzo ? ' --destinatarios=' . $dest : '' ) . ' para programar el envío (empieza a los 10 min).' );
+			return;
+		}
+		if ( $refuerzo && trim( (string) ( $assoc['destinatarios'] ?? '' ) ) !== (string) $dest ) {
+			WP_CLI::error( sprintf( 'Confirmación reforzada: añade --destinatarios=%d.', $dest ) );
+		}
+		$id = asr_sus_crear_correccion( $post_id, $textos['nota'], $textos['cambios'], $uid );
+		if ( is_wp_error( $id ) ) {
+			WP_CLI::error( $id->get_error_message() );
+		}
+		WP_CLI::success( sprintf( 'Corrección %d programada (envío en unos 10 min). Cancelar: wp asr suscripcion cancelar-correccion %d --user=%d', $id, $id, $uid ) );
+	}
+
+	/**
+	 * Cancela una corrección programada o en curso (mismas reglas que el admin).
+	 *
+	 * ## OPTIONS
+	 *
+	 * <correccion_id>
+	 * : ID de la corrección (columna `id` de `correcciones`).
+	 *
+	 * [--yes]
+	 * : Confirma la cancelación; sin él solo muestra qué se cancelaría.
+	 *
+	 * @subcommand cancelar-correccion
+	 *
+	 * @param array<int, string>    $args  Argumentos.
+	 * @param array<string, string> $assoc Opciones.
+	 */
+	public function cancelar_correccion( array $args, array $assoc ): void {
+		$uid  = $this->usuario_autor();
+		$corr = asr_sus_obtener_correccion( absint( $args[0] ) );
+		if ( ! $corr || ! asr_sus_puede_gestionar_correccion( (int) $corr->comunicado_id, $uid ) ) {
+			WP_CLI::error( 'No existe esa corrección o no tienes permiso.' );
+		}
+		WP_CLI::log( sprintf( 'Corrección %d (entrada %d, revisión %d), estado: %s.', (int) $corr->id, (int) $corr->comunicado_id, (int) $corr->revision, $corr->estado ) );
+		if ( ! isset( $assoc['yes'] ) ) {
+			WP_CLI::log( 'SIMULACIÓN: no se ha cancelado nada. Repite con --yes.' );
+			return;
+		}
+		if ( asr_sus_cancelar_correccion( (int) $corr->id ) ) {
+			WP_CLI::success( 'Corrección cancelada.' );
+		} else {
+			WP_CLI::error( 'Ya no se podía cancelar.' );
 		}
 	}
 

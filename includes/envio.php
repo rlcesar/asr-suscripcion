@@ -171,14 +171,17 @@ function asr_sus_contar_activos( string $idioma ): int {
 }
 
 /**
- * Recuento de la cola de un comunicado por estado.
+ * Recuento de la cola del envío original (revisión 0) de un comunicado por estado.
  *
  * @param int $post_id ID del comunicado.
  * @return array<string, int>
  */
 function asr_sus_recuento_cola( int $post_id ): array {
 	global $wpdb;
-	$filas = $wpdb->get_results( $wpdb->prepare( 'SELECT estado, COUNT(*) AS n FROM ' . asr_sus_tabla_envios() . ' WHERE comunicado_id = %d GROUP BY estado', $post_id ) );
+	if ( ! asr_sus_esquema_ok() ) {
+		return array();
+	}
+	$filas = $wpdb->get_results( $wpdb->prepare( 'SELECT estado, COUNT(*) AS n FROM ' . asr_sus_tabla_envios() . ' WHERE comunicado_id = %d AND revision = 0 GROUP BY estado', $post_id ) );
 	$r     = array();
 	foreach ( (array) $filas as $fila ) {
 		$r[ $fila->estado ] = (int) $fila->n;
@@ -200,15 +203,22 @@ function asr_sus_iniciar_envio( int $post_id ): void {
 	if ( 'programado' !== get_post_meta( $post_id, 'asr_sus_estado_envio', true ) ) {
 		return;
 	}
+	if ( ! asr_sus_esquema_ok() ) {
+		// Envíos detenidos: el comunicado sigue `programado` y se reintenta en 15 min.
+		if ( ! wp_next_scheduled( 'asr_sus_iniciar_envio', array( $post_id ) ) ) {
+			wp_schedule_single_event( time() + 15 * MINUTE_IN_SECONDS, 'asr_sus_iniciar_envio', array( $post_id ) );
+		}
+		return;
+	}
 	if ( ! $post || 'publish' !== $post->post_status ) {
 		update_post_meta( $post_id, 'asr_sus_estado_envio', 'cancelado' );
 		return;
 	}
 	update_post_meta( $post_id, 'asr_sus_estado_envio', 'enviando' );
-	// La clave única (comunicado, suscriptor) impide duplicados.
+	// La clave única (comunicado, revisión, suscriptor) impide duplicados.
 	$wpdb->query(
 		$wpdb->prepare(
-			'INSERT IGNORE INTO ' . asr_sus_tabla_envios() . ' (comunicado_id, suscriptor_id, estado, fecha_creacion) SELECT %d, id, %s, %s FROM ' . asr_sus_tabla() . " WHERE estado = 'activo' AND idioma = %s",
+			'INSERT IGNORE INTO ' . asr_sus_tabla_envios() . ' (comunicado_id, revision, suscriptor_id, estado, fecha_creacion) SELECT %d, 0, id, %s, %s FROM ' . asr_sus_tabla() . " WHERE estado = 'activo' AND idioma = %s",
 			$post_id,
 			'pendiente',
 			current_time( 'mysql', true ),
@@ -259,13 +269,17 @@ function asr_sus_comunicados_enviando(): array {
  */
 function asr_sus_cerrar_comunicados(): void {
 	global $wpdb;
+	if ( ! asr_sus_esquema_ok() ) {
+		return;
+	}
 	foreach ( asr_sus_comunicados_enviando() as $post_id ) {
-		$abiertas = (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM ' . asr_sus_tabla_envios() . " WHERE comunicado_id = %d AND estado IN ('pendiente','enviando')", $post_id ) );
+		$abiertas = (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM ' . asr_sus_tabla_envios() . " WHERE comunicado_id = %d AND revision = 0 AND estado IN ('pendiente','enviando')", $post_id ) );
 		if ( 0 === $abiertas ) {
 			update_post_meta( $post_id, 'asr_sus_estado_envio', 'enviado' );
 			update_post_meta( $post_id, 'asr_sus_envio_fin', time() );
 		}
 	}
+	asr_sus_cerrar_correcciones();
 }
 
 /**
@@ -326,7 +340,24 @@ function asr_sus_enviar_fila( object $fila ): void {
 			$wpdb->update( asr_sus_tabla_envios(), array( 'estado' => 'omitido' ), array( 'id' => $id ) );
 			return;
 		}
-		$ok = asr_sus_enviar_comunicado( $post, (string) $fila->email, (string) $fila->idioma, (int) $fila->suscriptor_id, $error );
+		$revision = (int) $fila->revision;
+		$corr     = null;
+		if ( $revision > 0 ) {
+			// Una corrección cancelada (o desaparecida) no envía nada más.
+			$corr = asr_sus_correccion_de( (int) $fila->comunicado_id, $revision );
+			if ( ! $corr || 'enviando' !== $corr->estado ) {
+				$wpdb->update(
+					asr_sus_tabla_envios(),
+					array(
+						'estado'       => 'omitido',
+						'ultimo_error' => 'cancelado',
+					),
+					array( 'id' => $id )
+				);
+				return;
+			}
+		}
+		$ok = asr_sus_enviar_comunicado( $post, (string) $fila->email, (string) $fila->idioma, (int) $fila->suscriptor_id, $error, $corr );
 	} catch ( Throwable $e ) {
 		$ok    = false;
 		$error = get_class( $e ) . ': ' . str_ireplace( (string) $fila->email, '[email]', $e->getMessage() );
@@ -361,6 +392,13 @@ add_action( 'asr_sus_procesar_cola', 'asr_sus_procesar_cola' );
  */
 function asr_sus_procesar_cola(): void {
 	global $wpdb;
+	if ( ! asr_sus_esquema_ok() ) {
+		// Envíos detenidos hasta resolver la migración; se reintenta en 15 min.
+		if ( ! wp_next_scheduled( 'asr_sus_procesar_cola' ) ) {
+			wp_schedule_single_event( time() + 15 * MINUTE_IN_SECONDS, 'asr_sus_procesar_cola' );
+		}
+		return;
+	}
 	$lote = asr_sus_ajustes_lote();
 	wp_clear_scheduled_hook( 'asr_sus_procesar_cola' );
 	wp_schedule_single_event( time() + $lote['pausa'], 'asr_sus_procesar_cola' );
@@ -372,7 +410,7 @@ function asr_sus_procesar_cola(): void {
 		$wpdb->query( $wpdb->prepare( 'UPDATE ' . asr_sus_tabla_envios() . " SET estado = 'pendiente', proximo_intento = NULL WHERE estado = 'enviando' AND proximo_intento < %s", gmdate( 'Y-m-d H:i:s', time() - 15 * MINUTE_IN_SECONDS ) ) );
 		$filas = $wpdb->get_results(
 			$wpdb->prepare(
-				'SELECT e.id, e.comunicado_id, e.suscriptor_id, e.intentos, s.email, s.idioma, s.estado AS estado_sus FROM ' . asr_sus_tabla_envios() . ' e JOIN ' . asr_sus_tabla() . " s ON s.id = e.suscriptor_id WHERE e.estado = 'pendiente' AND ( e.proximo_intento IS NULL OR e.proximo_intento <= %s ) ORDER BY e.id LIMIT %d",
+				'SELECT e.id, e.comunicado_id, e.revision, e.suscriptor_id, e.intentos, s.email, s.idioma, s.estado AS estado_sus FROM ' . asr_sus_tabla_envios() . ' e JOIN ' . asr_sus_tabla() . " s ON s.id = e.suscriptor_id WHERE e.estado = 'pendiente' AND ( e.proximo_intento IS NULL OR e.proximo_intento <= %s ) ORDER BY e.id LIMIT %d",
 				current_time( 'mysql', true ),
 				$lote['tamano']
 			)
@@ -400,13 +438,18 @@ function asr_sus_procesar_cola(): void {
 add_action( 'asr_sus_latido', 'asr_sus_latido' );
 
 /**
- * Hay trabajo de envío: comunicados en `enviando` o filas pendientes.
+ * Hay trabajo de envío: comunicados o correcciones en `enviando`, o filas abiertas.
  *
  * @return bool
  */
 function asr_sus_hay_trabajo(): bool {
 	global $wpdb;
-	return (bool) asr_sus_comunicados_enviando() || (int) $wpdb->get_var( 'SELECT COUNT(*) FROM ' . asr_sus_tabla_envios() . " WHERE estado IN ('pendiente','enviando')" ) > 0;
+	if ( ! asr_sus_esquema_ok() ) {
+		return (bool) asr_sus_comunicados_enviando() || (int) $wpdb->get_var( 'SELECT COUNT(*) FROM ' . asr_sus_tabla_envios() . " WHERE estado IN ('pendiente','enviando')" ) > 0;
+	}
+	return (bool) asr_sus_comunicados_enviando()
+		|| (int) $wpdb->get_var( 'SELECT COUNT(*) FROM ' . asr_sus_tabla_envios() . " WHERE estado IN ('pendiente','enviando')" ) > 0
+		|| (int) $wpdb->get_var( 'SELECT COUNT(*) FROM ' . asr_sus_tabla_correcciones() . " WHERE estado = 'enviando'" ) > 0;
 }
 
 /**

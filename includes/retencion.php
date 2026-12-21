@@ -294,7 +294,7 @@ function asr_sus_exportar_datos( string $email ): array {
 			__( 'Origen del alta', 'asr-suscripcion' )    => (string) $sus->origen,
 			__( 'Referencia del consentimiento', 'asr-suscripcion' ) => (string) $sus->consentimiento_ref,
 		);
-		$total  = (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM ' . asr_sus_tabla_envios() . " WHERE suscriptor_id = %d AND estado = 'enviado'", (int) $sus->id ) );
+		$total  = (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM ' . asr_sus_tabla_envios() . " WHERE suscriptor_id = %d AND revision = 0 AND estado = 'enviado'", (int) $sus->id ) );
 		$campos[ __( 'Comunicados recibidos (registro de envíos)', 'asr-suscripcion' ) ] = (string) $total;
 
 		$items = array();
@@ -305,6 +305,21 @@ function asr_sus_exportar_datos( string $email ): array {
 					'value' => $valor,
 				);
 			}
+		}
+
+		// Correcciones recibidas: solo el número de comunicado, la revisión y la fecha (sin texto de la nota).
+		$correcciones = (array) $wpdb->get_results( $wpdb->prepare( 'SELECT comunicado_id, revision, fecha_envio FROM ' . asr_sus_tabla_envios() . " WHERE suscriptor_id = %d AND revision > 0 AND estado = 'enviado' ORDER BY comunicado_id, revision", (int) $sus->id ) );
+		foreach ( $correcciones as $correccion ) {
+			$items[] = array(
+				'name'  => __( 'Corrección recibida', 'asr-suscripcion' ),
+				'value' => sprintf(
+					/* translators: 1: número de comunicado, 2: número de revisión, 3: fecha de envío (UTC). */
+					__( 'Comunicado %1$d, revisión %2$d, enviada el %3$s (UTC)', 'asr-suscripcion' ),
+					(int) $correccion->comunicado_id,
+					(int) $correccion->revision,
+					(string) $correccion->fecha_envio
+				),
+			);
 		}
 		$datos[] = array(
 			'group_id'          => 'asr-suscripcion',
