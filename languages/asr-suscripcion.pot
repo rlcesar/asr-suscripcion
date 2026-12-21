@@ -3,13 +3,13 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: ASR Racing — Suscripción a comunicados 0.6.0-dev\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/asr-suscripcion\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/asr-suscripcion-n4e\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-18T17:05:42+00:00\n"
+"POT-Creation-Date: 2026-12-18T18:00:40+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: asr-suscripcion\n"
@@ -734,11 +734,11 @@ msgstr ""
 msgid "No hay comunicados programados."
 msgstr ""
 
-#: includes/admin.php:459
+#: includes/admin.php:465
 msgid "Al desinstalar"
 msgstr ""
 
-#: includes/admin.php:463
+#: includes/admin.php:469
 msgid "Borrar también las tablas de suscriptores y envíos (la lista de supresión y su sal se conservan siempre)"
 msgstr ""
 
@@ -843,6 +843,12 @@ msgstr ""
 
 #: includes/alta.php:211
 msgid "Demasiados intentos. Prueba de nuevo más tarde."
+msgstr ""
+
+#. translators: 1: dominio del remitente de los comunicados, 2: dominio del remitente SMTP de la web.
+#: includes/aviso-remitente.php:54
+#, php-format
+msgid "El remitente de los comunicados usa el dominio %1$s y el envío SMTP de la web usa %2$s. Comprueba que el dominio del remitente (%1$s) está autorizado en el SPF/DKIM del servicio de envío; si no, los correos pueden llegar a spam o rechazarse. Es solo un aviso informativo."
 msgstr ""
 
 #: includes/baja.php:189

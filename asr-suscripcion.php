@@ -46,6 +46,7 @@ if ( is_admin() ) {
 	require_once ASR_SUS_PLUGIN_DIR . 'includes/admin-envios.php';
 	require_once ASR_SUS_PLUGIN_DIR . 'includes/admin-correccion.php';
 	require_once ASR_SUS_PLUGIN_DIR . 'includes/admin-exportar.php';
+	require_once ASR_SUS_PLUGIN_DIR . 'includes/aviso-remitente.php';
 }
 
 if ( defined( 'WP_CLI' ) && WP_CLI ) {
