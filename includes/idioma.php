@@ -26,7 +26,7 @@ function asr_sus_idiomas(): array {
 		),
 		'en' => array(
 			'locale' => 'en_GB',
-			'wpml'   => 'en-us', // Código WPML del inglés en este proyecto.
+			'wpml'   => 'en-gb', // Código WPML del inglés en este proyecto.
 		),
 	);
 }

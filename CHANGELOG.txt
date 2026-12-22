@@ -1,6 +1,7 @@
 # Registro de cambios
 
 ## [Sin publicar]
+- El código interno de WPML para el inglés pasa de `en-us` a `en-gb`. Necesita la base de datos con el idioma renombrado.
 - S6a · Esquema 5: columna `revision` (0 = original) en `asr_sus_envios` con índice único `comunicado_revision_suscriptor`, migración con `ALTER TABLE` y comprobación con `SHOW INDEX` (el esquema solo sube si sale bien; si no, aviso en el Resumen y `error_log`), y tabla `asr_sus_correcciones` (registro interno, solo panel). Versión 0.6.0-dev.
 - S6b · Recuentos y acciones de la cola (`asr_sus_recuento_cola`, `asr_sus_recuentos_cola`, canceladas, reintentar/reanudar/cancelar, cierre, CLI `cola`) solo sobre la revisión 0; el `INSERT` del original escribe `revision = 0`; el Resumen global se rotula «incluidas correcciones».
 - S6c · `includes/correcciones.php` (dominio, sin pantalla): `asr_sus_puede_corregir`, `asr_sus_destinatarios_correccion`, `asr_sus_crear_correccion` (bloqueo `GET_LOCK` por comunicado, revisión calculada por el servidor, inicio a +10 min con el evento `asr_sus_iniciar_correccion`), `asr_sus_cancelar_correccion`, `asr_sus_iniciar_correccion`.
