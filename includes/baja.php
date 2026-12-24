@@ -47,6 +47,10 @@ function asr_sus_servir_baja(): void {
 	$idioma = asr_sus_idioma_actual();
 	$codigo = 200;
 
+	// La página lleva datos del suscriptor: que no la guarde ninguna caché de página.
+	if ( ! defined( 'DONOTCACHEPAGE' ) ) {
+		define( 'DONOTCACHEPAGE', true ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound -- constante común de las cachés.
+	}
 	nocache_headers();
 	header( 'X-Robots-Tag: noindex, nofollow' );
 	header( 'Referrer-Policy: no-referrer' );
