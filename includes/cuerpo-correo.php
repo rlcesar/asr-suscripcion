@@ -15,8 +15,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-const ASR_SUS_FUENTE         = "-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
-const ASR_SUS_FUENTE_TITULAR = "'Arial Narrow','Helvetica Neue Condensed',Impact,'Arial Black',Arial,sans-serif";
+const ASR_SUS_FUENTE         = "Archivo,'Helvetica Neue',Arial,sans-serif";
+const ASR_SUS_FUENTE_TITULAR = "'Saira Extra Condensed','Arial Narrow','Helvetica Neue',Arial,sans-serif";
 
 /**
  * Bloques de texto que se conservan (los contenedores se recorren).
@@ -115,7 +115,7 @@ function asr_sus_href_absoluto( string $href, string $permalink ): ?string {
 }
 
 /**
- * Estilos en línea por etiqueta (y clase para el modo oscuro).
+ * Estilos en línea por etiqueta (y clase de titular para Outlook).
  *
  * @param string $etiqueta Etiqueta.
  * @return array{estilo:string, clase:string}|null
@@ -126,8 +126,8 @@ function asr_sus_estilo_etiqueta( string $etiqueta ): ?array {
 	switch ( $etiqueta ) {
 		case 'p':
 			return array(
-				'estilo' => "margin:0 0 16px;font-family:{$f};font-size:16px;line-height:25px;color:#3f4248",
-				'clase'  => 't-2',
+				'estilo' => "margin:0 0 16px;font-family:{$f};font-size:16px;line-height:26px;color:#d4d5d8",
+				'clase'  => '',
 			);
 		case 'h1':
 		case 'h2':
@@ -136,34 +136,34 @@ function asr_sus_estilo_etiqueta( string $etiqueta ): ?array {
 		case 'h5':
 		case 'h6':
 			return array(
-				'estilo' => "margin:28px 0 12px;font-family:{$t};font-weight:900;text-transform:uppercase;letter-spacing:.5px;font-size:22px;line-height:25px;color:#111111",
-				'clase'  => 't-i',
+				'estilo' => "margin:28px 0 12px;font-family:{$t};font-weight:800;text-transform:uppercase;font-size:26px;line-height:28px;color:#eceded",
+				'clase'  => 'ft',
 			);
 		case 'ul':
 		case 'ol':
 			return array(
-				'estilo' => "margin:0 0 16px;padding:0 0 0 24px;font-family:{$f};font-size:16px;line-height:25px;color:#3f4248",
-				'clase'  => 't-2',
+				'estilo' => "margin:0 0 16px;padding:0 0 0 24px;font-family:{$f};font-size:16px;line-height:26px;color:#d4d5d8",
+				'clase'  => '',
 			);
 		case 'li':
 			return array(
 				'estilo' => 'margin:0 0 6px;padding:0',
-				'clase'  => 't-2',
+				'clase'  => '',
 			);
 		case 'blockquote':
 			return array(
-				'estilo' => 'margin:0 0 16px;padding:2px 0 2px 16px;border-left:3px solid #b01a20',
+				'estilo' => 'margin:0 0 16px;padding:2px 0 2px 16px;border-left:3px solid #d8232a',
 				'clase'  => '',
 			);
 		case 'cite':
 			return array(
-				'estilo' => "font-family:{$f};font-style:normal;font-size:14px;line-height:22px;color:#3f4248",
-				'clase'  => 't-2',
+				'estilo' => "font-family:{$f};font-style:normal;font-size:14px;line-height:22px;color:#9a9ea6",
+				'clase'  => '',
 			);
 		case 'a':
 			return array(
-				'estilo' => 'color:#b01a20;text-decoration:underline',
-				'clase'  => 't-l',
+				'estilo' => 'color:#ff6a6f;text-decoration:underline',
+				'clase'  => '',
 			);
 		default:
 			return null;

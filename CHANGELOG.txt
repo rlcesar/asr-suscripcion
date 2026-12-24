@@ -1,6 +1,8 @@
 # Registro de cambios
 
 ## [Sin publicar]
+- I6 · Diseño oscuro de los correos (`correo-diseno.php`): comunicado, corrección, confirmación, ya suscrito y baja (confirmación y ya suscrito pasan a HTML con texto plano). El comunicado lleva barra campeonato · prueba y fecha, etiqueta del título logrado, ficha como la de la web y redes (datos de asr-nucleo, sin depender de él).
+- I6 · Imagen del correo: JPG de hasta 1.200 px y 200 KB generado desde el original (sin WebP), guardado como `<nombre>-correo.jpg` junto a él y registrado en la meta `_asr_sus_imagen_correo` del adjunto; se genera al preparar el correo si falta y se borra con el adjunto. La foto enlaza a la galería (o a la web) y su texto alternativo es el título del comunicado.
 - El código interno de WPML para el inglés pasa de `en-us` a `en-gb`. Necesita la base de datos con el idioma renombrado.
 - S6a · Esquema 5: columna `revision` (0 = original) en `asr_sus_envios` con índice único `comunicado_revision_suscriptor`, migración con `ALTER TABLE` y comprobación con `SHOW INDEX` (el esquema solo sube si sale bien; si no, aviso en el Resumen y `error_log`), y tabla `asr_sus_correcciones` (registro interno, solo panel). Versión 0.6.0-dev.
 - S6b · Recuentos y acciones de la cola (`asr_sus_recuento_cola`, `asr_sus_recuentos_cola`, canceladas, reintentar/reanudar/cancelar, cierre, CLI `cola`) solo sobre la revisión 0; el `INSERT` del original escribe `revision = 0`; el Resumen global se rotula «incluidas correcciones».
