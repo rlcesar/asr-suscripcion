@@ -1,6 +1,7 @@
 # Registro de cambios
 
 ## [Sin publicar]
+- N7: las páginas de confirmar y baja definen `DONOTCACHEPAGE` para que ninguna caché de página las guarde.
 - I6 · Diseño oscuro de los correos (`correo-diseno.php`): comunicado, corrección, confirmación, ya suscrito y baja (confirmación y ya suscrito pasan a HTML con texto plano). El comunicado lleva barra campeonato · prueba y fecha, etiqueta del título logrado, ficha como la de la web y redes (datos de asr-nucleo, sin depender de él).
 - I6 · Imagen del correo: JPG de hasta 1.200 px y 200 KB generado desde el original (sin WebP), guardado como `<nombre>-correo.jpg` junto a él y registrado en la meta `_asr_sus_imagen_correo` del adjunto; se genera al preparar el correo si falta y se borra con el adjunto. La foto enlaza a la galería (o a la web) y su texto alternativo es el título del comunicado.
 - El código interno de WPML para el inglés pasa de `en-us` a `en-gb`. Necesita la base de datos con el idioma renombrado.
