@@ -3,13 +3,13 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: ASR Racing — Suscripción a comunicados 0.6.0-dev\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/asr-suscripcion-n4e\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/asr-suscripcion\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-18T18:00:40+00:00\n"
+"POT-Creation-Date: 2026-12-24T12:06:37+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: asr-suscripcion\n"
@@ -401,7 +401,7 @@ msgid "Fin: %s"
 msgstr ""
 
 #: includes/admin-envios.php:454
-#: includes/correo-comunicado.php:410
+#: includes/correo-comunicado.php:387
 msgid "Qué ha cambiado"
 msgstr ""
 
@@ -852,7 +852,7 @@ msgid "El remitente de los comunicados usa el dominio %1$s y el envío SMTP de l
 msgstr ""
 
 #: includes/baja.php:189
-#: includes/correo-baja.php:72
+#: includes/correo-baja.php:57
 msgid "Te has dado de baja"
 msgstr ""
 
@@ -887,8 +887,8 @@ msgstr ""
 #. translators: %s: responsable del tratamiento.
 #: includes/baja.php:206
 #: includes/baja.php:225
-#: includes/correo-comunicado.php:230
-#: includes/correo-comunicado.php:280
+#: includes/correo-comunicado.php:193
+#: includes/correo-comunicado.php:257
 msgid "Darme de baja"
 msgstr ""
 
@@ -921,8 +921,8 @@ msgid "Enviar enlace de baja"
 msgstr ""
 
 #: includes/baja.php:241
-#: includes/correo-baja.php:53
-#: includes/correo-baja.php:84
+#: includes/correo-baja.php:37
+#: includes/correo-baja.php:69
 msgid "Volver a suscribirme"
 msgstr ""
 
@@ -987,6 +987,7 @@ msgid "Gracias. A partir de ahora recibirás los comunicados de prensa de Kumho 
 msgstr ""
 
 #: includes/confirmacion.php:115
+#: includes/correos.php:143
 msgid "Confirma tu suscripción"
 msgstr ""
 
@@ -999,6 +1000,7 @@ msgid "Este enlace ya se ha usado o ha caducado. Si quieres suscribirte, vuelve 
 msgstr ""
 
 #: includes/confirmacion.php:128
+#: includes/correos.php:140
 msgid "Confirmar suscripción"
 msgstr ""
 
@@ -1063,35 +1065,35 @@ msgstr ""
 msgid "No se ha podido registrar la corrección."
 msgstr ""
 
-#: includes/correo-baja.php:50
-#: includes/correo-baja.php:81
+#: includes/correo-baja.php:35
+#: includes/correo-baja.php:66
 msgid "Hemos eliminado esta dirección de la lista de comunicados de Kumho Motorsport Europe. No recibirás más correos."
 msgstr ""
 
-#: includes/correo-baja.php:51
-#: includes/correo-baja.php:82
+#: includes/correo-baja.php:36
+#: includes/correo-baja.php:67
 msgid "¿Ha sido un error? Puedes volver a suscribirte cuando quieras desde la web."
 msgstr ""
 
-#: includes/correo-baja.php:55
-#: includes/correo-baja.php:86
+#: includes/correo-baja.php:39
+#: includes/correo-baja.php:71
 msgid "Si no fuiste tú quien se dio de baja, no tienes que hacer nada."
 msgstr ""
 
-#: includes/correo-baja.php:71
+#: includes/correo-baja.php:56
 msgid "Te has dado de baja de Kumho Motorsport Europe"
 msgstr ""
 
-#: includes/correo-baja.php:73
+#: includes/correo-baja.php:58
 msgid "Te has dado de baja de los comunicados."
 msgstr ""
 
-#: includes/correo-baja.php:116
+#: includes/correo-baja.php:92
 msgid "Enlace para darte de baja de los comunicados de Kumho Motorsport Europe"
 msgstr ""
 
 #. translators: %s: enlace de baja.
-#: includes/correo-baja.php:119
+#: includes/correo-baja.php:95
 #, php-format
 msgid ""
 "Hola:\n"
@@ -1105,63 +1107,65 @@ msgid ""
 "Si no has sido tú, ignora este mensaje: seguirás suscrito."
 msgstr ""
 
-#: includes/correo-comunicado.php:108
-msgid "Kumho Motorsport Europe"
+#: includes/correo-comunicado.php:170
+#: includes/correo-comunicado.php:235
+msgid "Ficha"
 msgstr ""
 
-#: includes/correo-comunicado.php:197
-msgid "ASR Tyres & Motorsport"
-msgstr ""
-
-#: includes/correo-comunicado.php:216
-#: includes/correo-comunicado.php:270
+#: includes/correo-comunicado.php:183
+#: includes/correo-comunicado.php:242
 msgid "Ver la galería"
 msgstr ""
 
-#: includes/correo-comunicado.php:218
-#: includes/correo-comunicado.php:272
-msgid "Leer el comunicado en la web"
+#: includes/correo-comunicado.php:185
+#: includes/correo-comunicado.php:244
+msgid "Ver en la web"
 msgstr ""
 
-#: includes/correo-comunicado.php:225
-#: includes/correo-comunicado.php:226
-#: includes/correo-comunicado.php:282
+#: includes/correo-comunicado.php:188
+#: includes/correo-comunicado.php:189
+#: includes/correo-comunicado.php:259
+#: includes/correos.php:103
 msgid "Política de privacidad"
 msgstr ""
 
-#: includes/correo-comunicado.php:228
-#: includes/correo-comunicado.php:275
+#: includes/correo-comunicado.php:191
+#: includes/correo-comunicado.php:252
 msgid "Recibes este correo porque te suscribiste a los comunicados de Kumho Motorsport Europe."
 msgstr ""
 
 #. translators: %s: responsable del tratamiento.
-#: includes/correo-comunicado.php:229
-#: includes/correo-comunicado.php:278
+#: includes/correo-comunicado.php:192
+#: includes/correo-comunicado.php:255
 #, php-format
 msgid "Responsable del tratamiento: %s."
 msgstr ""
 
-#: includes/correo-comunicado.php:231
-#: includes/correo-comunicado.php:284
+#: includes/correo-comunicado.php:194
+#: includes/correo-comunicado.php:261
 msgid "¿Prefieres recibirlos en otro idioma? Responde a este correo."
 msgstr ""
 
 #. translators: %s: fecha de la corrección.
-#: includes/correo-comunicado.php:406
+#: includes/correo-comunicado.php:383
 #, php-format
 msgid "Corrección del %s"
 msgstr ""
 
-#: includes/correo-comunicado.php:407
+#: includes/correo-comunicado.php:384
 msgid "Este comunicado se ha corregido. Te enviamos la versión actualizada."
 msgstr ""
 
-#: includes/correos.php:57
+#: includes/correo-diseno.php:82
+msgid "ASR Tyres & Motorsport"
+msgstr ""
+
+#: includes/correos.php:118
 msgid "Confirma tu suscripción a los comunicados de Kumho Motorsport Europe"
 msgstr ""
 
 #. translators: 1: enlace de confirmación, 2: días de caducidad, 3: responsable, 4: política de privacidad.
-#: includes/correos.php:61
+#: includes/correos.php:123
 #, php-format
 msgid ""
 "Hola:\n"
@@ -1178,22 +1182,26 @@ msgid ""
 msgstr ""
 
 #. translators: %s: URL.
-#: includes/correos.php:68
+#: includes/correos.php:130
 #, php-format
 msgid "Política de privacidad: %s"
 msgstr ""
 
-#: includes/correos.php:87
+#: includes/correos.php:164
 msgid "Ya estás suscrito a los comunicados de Kumho Motorsport Europe"
 msgstr ""
 
-#: includes/correos.php:88
+#: includes/correos.php:165
 msgid ""
 "Hola:\n"
 "\n"
 "Has pedido suscribirte a los comunicados de prensa de Kumho Motorsport Europe, pero esta dirección ya estaba suscrita. No tienes que hacer nada.\n"
 "\n"
 "Si no has sido tú, ignora este mensaje."
+msgstr ""
+
+#: includes/correos.php:167
+msgid "Ya estás suscrito"
 msgstr ""
 
 #: includes/formulario.php:50
